@@ -18,7 +18,7 @@ class Links(unittest.TestCase):
 
     def build(self, data):
         source = self.folder / 'pagina.json'
-        source.write_text(json.dumps(data))
+        source.write_text(json.dumps(data), encoding='utf8')
         result = subprocess.run([sys.executable, SCRIPT, source], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         html = source.with_suffix('.html').read_text(encoding='utf8')

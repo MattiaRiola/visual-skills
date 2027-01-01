@@ -47,7 +47,7 @@ class Feedback(unittest.TestCase):
         collect.collect('ai-companion','signals:regression:pending:both')
         self.assertEqual(analyze.report()[0]['focus'], 'Rischio')
         self.assertIn('una sola skill',analyze.readable(analyze.report('json-preview')))
-        (self.folder/'signals.json').write_text('broken')
+        (self.folder/'signals.json').write_text('broken', encoding='utf8')
         self.assertEqual(len(analyze.report('json-preview')),1)
         with self.assertRaises(ValueError):
             analyze.report()
@@ -55,9 +55,9 @@ class Feedback(unittest.TestCase):
     def test_untrusted_record(self):
         feedback.receive(self.token)
         file = self.folder/'map.json'
-        record = json.loads(file.read_text())
+        record = json.loads(file.read_text(encoding='utf8'))
         record['evidence'][0]['title'] = 'PRIVATE'
-        file.write_text(json.dumps(record))
+        file.write_text(json.dumps(record), encoding='utf8')
         with self.assertRaises(ValueError):
             analyze.report()
 

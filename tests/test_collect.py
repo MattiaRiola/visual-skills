@@ -38,7 +38,7 @@ class Collection(unittest.TestCase):
 
     def test_build_and_feedback(self):
         self.src.write_text(json.dumps(dict(title='PRIVATE', goal='brief',
-            views={'essenziale':[dict(title='PRIVATE', text='PRIVATE')]})))
+            views={'essenziale':[dict(title='PRIVATE', text='PRIVATE')]})), encoding='utf8')
         self.invoke(C, self.src)
         self.assertFalse(list(self.log.iterdir()))
         self.invoke(C, self.src, '--observe', 'zoom:positive:preserve:both', '--check')
@@ -49,9 +49,9 @@ class Collection(unittest.TestCase):
         self.assertEqual(original, out.read_bytes())
         self.invoke(P, '--observe', 'zoom:negative+visual:css:both',
                     '--observe', 'context:loss+instructions:clarify:both')
-        self.assertFalse(any('PRIVATE' in f.read_text() or 'private-example' in f.read_text()
+        self.assertFalse(any('PRIVATE' in f.read_text(encoding='utf8') or 'private-example' in f.read_text(encoding='utf8')
                              for f in self.log.glob('*.json')))
-        self.assertEqual(len(json.loads((self.log/'zoom.json').read_text())['evidence']), 2)
+        self.assertEqual(len(json.loads((self.log/'zoom.json').read_text(encoding='utf8'))['evidence']), 2)
         self.assertEqual(original, out.read_bytes())
 
     def test_no_arbitrary_text(self):
@@ -68,7 +68,7 @@ class Collection(unittest.TestCase):
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(send, range(8)))
         path = self.log / 'navigation.json'
-        events = json.loads(path.read_text())['evidence']
+        events = json.loads(path.read_text(encoding='utf8'))['evidence']
         self.assertEqual(len(events), 2)
         self.assertEqual({e['skill'] for e in events}, {C,P})
         before = path.stat().st_mtime_ns
@@ -82,16 +82,16 @@ class Collection(unittest.TestCase):
     def test_normal_use_records_nothing(self):
         before = self.repository()
         data = json.loads((ROOT/'skills'/P/'assets/guida.json').read_text(encoding='utf8'))
-        self.src.write_text(json.dumps(data))
+        self.src.write_text(json.dumps(data), encoding='utf8')
         self.invoke(P, self.src)
         # I due errori di validazione che il generatore registrava da solo.
         data['scenes'][3]['choices'][0]['ok'] = True
-        self.src.write_text(json.dumps(data))
+        self.src.write_text(json.dumps(data), encoding='utf8')
         self.invoke(P, self.src, ok=False)
         data = json.loads((ROOT/'docs/architecture/architecture.json').read_text(encoding='utf8'))
         data['views']['storia'][0]['variants'][0]['columns'] = [['ai']]*4
         self.src = self.root / 'grid.json'
-        self.src.write_text(json.dumps(data))
+        self.src.write_text(json.dumps(data), encoding='utf8')
         self.invoke(C, self.src, ok=False)
         self.assertFalse(list(self.log.iterdir()))
         self.invoke(C, '--observe', 'zoom:positive:preserve:both')
@@ -112,9 +112,9 @@ class Collection(unittest.TestCase):
 
     def test_failure_does_not_destroy_page_or_record(self):
         path = self.log/'signals.json'
-        path.write_text('broken')
+        path.write_text('broken', encoding='utf8')
         self.src.write_bytes((ROOT/'skills'/P/'assets/guida.json').read_bytes())
         result = self.invoke(P, self.src, '--observe', 'signals:test:pending:both')
         self.assertIn('non registrata', result.stderr)
         self.assertTrue(self.src.with_suffix('.html').exists())
-        self.assertEqual(path.read_text(), 'broken')
+        self.assertEqual(path.read_text(encoding='utf8'), 'broken')

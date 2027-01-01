@@ -42,7 +42,7 @@ class Versions(unittest.TestCase):
         for skill, source in self.each():
             model = self.build(skill, source)
             self.assertNotIn('versions', model)
-            self.assertEqual(model['engineVersion'], (ROOT / 'engine/VERSION').read_text().strip())
+            self.assertEqual(model['engineVersion'], (ROOT / 'engine/VERSION').read_text(encoding='utf8').strip())
             model = self.build(skill, source, versions=GOOD, custom=['Una mappa in più'])
             self.assertEqual((model['versions'], model['custom']), (GOOD, ['Una mappa in più']))
 

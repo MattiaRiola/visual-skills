@@ -27,7 +27,7 @@ class Companion(unittest.TestCase):
         self.assertNotIn('Traceback',result.stderr)
 
     def data(self):
-        return json.loads(self.out.read_text().split('<script id="data" type="application/json">')[1].split('</script>')[0])
+        return json.loads(self.out.read_text(encoding='utf8').split('<script id="data" type="application/json">')[1].split('</script>')[0])
 
     def test_review_coverage(self):
         self.src.write_bytes((self.folder/'review-completa.json').read_bytes())
@@ -45,9 +45,9 @@ class Companion(unittest.TestCase):
             self.assertEqual(list(self.data()['views']),[key])
 
     def test_review_missing_branch(self):
-        d=json.loads((self.folder/'review-completa.json').read_text())
+        d=json.loads((self.folder/'review-completa.json').read_text(encoding='utf8'))
         d['views']['schema']['cases'][0]['outcomes'].pop()
-        self.src.write_text(json.dumps(d))
+        self.src.write_text(json.dumps(d),encoding='utf8')
         self.build(ok=False)
 
     def test_review_layout_with_custom_data(self):
@@ -59,12 +59,12 @@ class Companion(unittest.TestCase):
         plan['nodes'][0][-1]=2
         for n in range(3):
             plan['nodes'].append(['writer'+str(n),'p',1,3+2*n,2])
-        self.src.write_text(json.dumps(d))
+        self.src.write_text(json.dumps(d),encoding='utf8')
         self.build()
-        self.assertNotIn('VAR-12',self.out.read_text())
-        self.assertNotIn('Elio',self.out.read_text())
+        self.assertNotIn('VAR-12',self.out.read_text(encoding='utf8'))
+        self.assertNotIn('Elio',self.out.read_text(encoding='utf8'))
         plan['nodes'][0][-1]=3
-        self.src.write_text(json.dumps(d))
+        self.src.write_text(json.dumps(d),encoding='utf8')
         self.build(ok=False)
 
     def test_review_story_example_and_labels(self):
@@ -73,11 +73,11 @@ class Companion(unittest.TestCase):
         first,step=[json.loads(part.split('```')[0]) for part in manual.split('```json')[1:3]]
         first['views']['storia']=[step]
         first['labels']={'read':'Vai alla storia'}
-        self.src.write_text(json.dumps(first))
+        self.src.write_text(json.dumps(first),encoding='utf8')
         self.build()
         self.assertEqual(self.data()['labels'],{'read':'Vai alla storia'})
         first['labels']={'altro':'x'}
-        self.src.write_text(json.dumps(first))
+        self.src.write_text(json.dumps(first),encoding='utf8')
         self.build(ok=False)
 
     def test_primary(self):
@@ -92,15 +92,15 @@ class Companion(unittest.TestCase):
         self.assertEqual(len(self.data()['views']),3)
 
     def test_goals(self):
-        d=json.loads(self.src.read_text())
+        d=json.loads(self.src.read_text(encoding='utf8'))
         d['goal']='process'
         d['also']=['schema']
-        self.src.write_text(json.dumps(d))
+        self.src.write_text(json.dumps(d),encoding='utf8')
         self.build('--mode','auto')
         self.assertEqual(list(self.data()['views']),['storia','schema'])
         d['goal']='decision'
         d.pop('also')
-        self.src.write_text(json.dumps(d))
+        self.src.write_text(json.dumps(d),encoding='utf8')
         self.build('--mode','auto')
         self.assertEqual(list(self.data()['views']),['simula'])
 
@@ -108,7 +108,7 @@ class Companion(unittest.TestCase):
         self.src.write_bytes((self.folder/'ripresa.json').read_bytes())
         self.build()
         first=self.data()['views']['essenziale']
-        self.assertNotIn('function sprite',self.out.read_text())
+        self.assertNotIn('function sprite',self.out.read_text(encoding='utf8'))
         args=['--extend',self.folder/'estensione.json']
         self.build(*args,'--check')
         self.assertNotIn('storia',self.data()['views'])
@@ -122,29 +122,29 @@ class Companion(unittest.TestCase):
 
     def test_manual_changes(self):
         self.build()
-        self.out.write_text('<p>Manuale</p>')
+        self.out.write_text('<p>Manuale</p>',encoding='utf8')
         self.build(ok=False)
-        self.assertEqual(self.out.read_text(),'<p>Manuale</p>')
+        self.assertEqual(self.out.read_text(encoding='utf8'),'<p>Manuale</p>')
 
     def test_escaping(self):
-        d=json.loads(self.src.read_text())
+        d=json.loads(self.src.read_text(encoding='utf8'))
         d['title']='</script><img src=x>'
-        self.src.write_text(json.dumps(d))
+        self.src.write_text(json.dumps(d),encoding='utf8')
         self.build()
-        self.assertNotIn(d['title'],self.out.read_text())
+        self.assertNotIn(d['title'],self.out.read_text(encoding='utf8'))
         self.assertEqual(d['title'],self.data()['title'])
 
     def test_invalid_inputs(self):
         for key,value in [('refs',['missing']),('status',{'x':'ok'}),('nodes',[['m','m']]),
                           ('edges',[['m','owner','bad']]),('chart',[['x',101]]),('choices',[['x',99]])]:
-            d=json.loads((ROOT/'examples/conflitto.json').read_text())
+            d=json.loads((ROOT/'examples/conflitto.json').read_text(encoding='utf8'))
             d['views']['schema'][0][key]=value
-            self.src.write_text(json.dumps(d))
+            self.src.write_text(json.dumps(d),encoding='utf8')
             self.build(ok=False)
 
-        d=json.loads((ROOT/'examples/conflitto.json').read_text())
+        d=json.loads((ROOT/'examples/conflitto.json').read_text(encoding='utf8'))
         d['sources']['case'].append('javascript:alert(1)')
-        self.src.write_text(json.dumps(d))
+        self.src.write_text(json.dumps(d),encoding='utf8')
         self.build(ok=False)
         self.assertFalse(self.out.exists())
 
