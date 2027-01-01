@@ -1,0 +1,20 @@
+{
+  "topic": "json-preview",
+  "need": "Mostrare un campo JSON e il suo effetto visivo nello stesso dettaglio.",
+  "constraint": "Manca un componente dichiarativo che sincronizzi evidenziazione, modifica e anteprima.",
+  "evidence": [
+    {
+      "engine": "1.4.0",
+      "skill": "ai-companion",
+      "types": [
+        "component",
+        "custom",
+        "missing",
+        "schema",
+        "test"
+      ],
+      "solution": "python-js-css",
+      "reuse": "both"
+    }
+  ]
+}

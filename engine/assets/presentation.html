@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guida interattiva</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{width:min(1140px,94%);margin:3vh auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+button{color:inherit;background:var(--card);border:1px solid var(--line);font:600 15px system-ui;border-radius:12px;padding:12px;cursor:pointer}
+button:hover{background:var(--raise)}button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:3px solid var(--pine)}
+.primary,[aria-pressed=true]{background:var(--solid)!important;color:var(--on-solid)}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.045em;line-height:1.09;margin:20px 0 12px}
+p{margin:8px 0 18px;max-width:76ch}small{font-weight:600;color:var(--muted)}#phase{font-weight:700;color:var(--pine)}#phase.old{color:var(--wait-ink)}
+article{display:grid;grid-template-columns:1.8fr 1fr;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}
+section{padding:20px;background:var(--soft) radial-gradient(var(--line) 1px,transparent 1px) center/20px 20px}
+aside{padding:24px;border-left:1px solid var(--line)}#map{display:flex;position:relative;align-items:center;justify-content:space-between;min-height:210px}
+#map:before{content:'';position:absolute;left:12%;right:12%;border-top:2px dashed var(--edge2)}
+.node{position:relative;width:35%;min-height:105px;overflow-wrap:anywhere;box-shadow:0 6px var(--line)}
+.node span{display:block;font-size:30px}.node.idle{animation:idle 3s ease-in-out infinite alternate}.node.busy{background:var(--mint);animation:work 1.4s infinite alternate}
+.node.you{background:var(--wait-bg);box-shadow:0 0 0 2px var(--wait-edge),0 0 26px #e4b45880}
+#mail{position:absolute;left:36%;width:28%;text-align:center;pointer-events:none;font-size:30px;color:var(--pine)}
+#state,#status,.note{background:var(--raise);padding:13px;border-radius:12px}#state{min-height:74px}#choices{display:grid;gap:10px}#feedback{font-size:15px}
+main .deck>footer{justify-content:center}progress::-webkit-progress-bar{background:var(--track)}progress::-webkit-progress-value{background:var(--pine)}progress::-moz-progress-bar{background:var(--pine)}progress{display:block;width:100%;margin-top:8px;appearance:none;border:0;border-radius:5px;overflow:hidden;background:var(--track);height:6px}
+dialog{width:min(94%,560px);border:0;border-radius:20px;color:inherit;padding:22px}dialog::backdrop{background:#102e2a66;backdrop-filter:blur(3px)}
+summary{cursor:pointer;font-weight:600;padding:10px 0}details{border-top:1px solid var(--line)}
+@keyframes idle{to{transform:translateY(-3px)}}@keyframes work{to{box-shadow:0 0 0 4px var(--ok-edge),0 0 20px var(--ok-edge)}}
+.paused *{animation-play-state:paused!important}@media(max-width:740px){article{grid-template-columns:1fr}#map{min-height:158px}aside,section{padding:14px}.node{font-size:14px;padding:6px}footer{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#hint{position:fixed;max-width:min(310px,90vw);border-radius:9px;padding:8px 12px;color:var(--tip-ink);background:var(--tip);font-size:14px;z-index:10;pointer-events:none}
+.node svg{display:block;width:min(100%,115px);margin:auto}
+#mail{pointer-events:auto}
+#mail svg{width:38px;background:var(--card);border-radius:10px;padding:5px;border:1px solid var(--line)}
+#feedback:not(:empty){border-left:4px solid var(--bad-edge);background:var(--bad-bg);padding:10px;color:var(--bad-ink)}
+#status.done{background:var(--ok-bg);color:var(--ok-ink);font-weight:650}
+main{overflow-wrap:anywhere}article>*{min-width:0}
+@media(max-width:740px){main .deck>footer{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}main .deck>footer button{grid-column:span 2;min-width:0;padding:8px 2px}main .deck>footer #auto,main .deck>footer #reset{grid-column:span 3;padding:5px 2px}}
+</style>
+<main><header><b id="brand"></b><button id="inspect">Dietro le quinte</button></header>
+<div class="row"><span id="phase"></span><small id="count"></small></div>
+<h1></h1><p id="intro"></p>
+<article><section><small id="route"></small><p id="message"></p>
+<div id="map"><button id="left" class="node"></button><span id="mail"></span><button id="right" class="node"></button></div>
+<div id="status" role="status"></div></section>
+<aside><b id="record"></b><p id="state"></p><div id="choices"></div><p id="feedback" aria-live="polite"></p></aside></article>
+<div class="deck"><progress aria-label="Avanzamento"></progress><footer><button id="prev">← Indietro</button><button id="play" class="play"></button><button id="next" class="primary">Avanti →</button><button id="auto" aria-pressed="false">Manuale</button><button id="reset">Ricomincia</button></footer></div></main>
+<dialog><div class="row"><b id="heading"></b><button id="close">Chiudi</button></div><div id="detail"></div></dialog>
+<script id="data" type="application/json"><!--CONTENT--></script>
+<script>
+const story=JSON.parse(document.getElementById('data').textContent)
+/*ENGINE*/
+</script></html>

@@ -1,0 +1,11 @@
+.jsonLab{min-width:0;display:grid;gap:12px;line-height:1.45}
+.jsonLab pre{background:#152e38;color:#e6f4f3;padding:14px;border-radius:12px;font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.jsonLab mark{background:#ffe5a0;color:#253934;border-radius:4px;padding:1px 0}
+.jsonLab .preview{border:1px solid var(--edge);border-radius:13px;padding:14px;display:grid;gap:6px;background:var(--soft)}
+.jsonLab .flowSample{display:flex;align-items:center;justify-content:space-around;gap:6px}
+.jsonLab .flowSample span{text-align:center;font-size:13px}
+#detail .flowSample svg{display:block;width:68px;margin:auto}
+#detail .flowSample .packet svg{width:26px}
+.jsonLab .packet{display:flex;align-items:center;gap:3px}
+#detail:has(.jsonLab){grid-template-columns:minmax(0,1fr)}
+.jsonLab button{justify-self:start}

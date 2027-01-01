@@ -1,0 +1,126 @@
+{
+  "release": {
+    "version": "1.0.0",
+    "services": {
+      "Catalogo simulato": "2.3.0",
+      "Coda simulata": "1.1.0-beta.2"
+    }
+  },
+  "name": "Biblioteca · Una prenotazione, due lettori",
+  "record": "Registro simulato",
+  "initial": "Una copia disponibile. Due richieste in arrivo.",
+  "nodes": {
+    "reader": [
+      "Lettore",
+      "user",
+      "Chiede un libro e riceve una conferma personale. Non vede i dati degli altri lettori."
+    ],
+    "desk": [
+      "Bibliotecaria",
+      "user",
+      "Controlla la disponibilità e decide come gestire le eccezioni.",
+      "alt"
+    ],
+    "queue": [
+      "Coda",
+      "queue",
+      "Ordina le richieste per ora di arrivo. Conserva la posizione finché un lettore ottiene la copia o rinuncia."
+    ],
+    "book": [
+      "Catalogo",
+      "file",
+      "Riceve la prima richiesta e riserva una sola copia. Restituisce la disponibilità aggiornata."
+    ]
+  },
+  "scenes": [
+    {
+      "phase": "AS IS · Oggi",
+      "title": "Due richieste per l’ultima copia",
+      "intro": "Oggi le richieste arrivano per email. Due colleghi possono promettere lo stesso libro prima di aggiornare il registro.",
+      "from": "reader",
+      "to": "desk",
+      "kind": "Richiesta",
+      "message": "Posso ritirare il libro oggi?",
+      "work": "Confronta le email con il registro",
+      "state": "Due promesse per una sola copia.",
+      "detail": "I colleghi leggono lo stesso dato prima che uno dei due abbia registrato la prenotazione.",
+      "signal": "request",
+      "services": []
+    },
+    {
+      "phase": "TO BE · Proposta",
+      "title": "Una coda conserva l’ordine",
+      "intro": "La proposta assegna una posizione a ogni richiesta. Seguiamo la stessa coppia di lettori.",
+      "from": "reader",
+      "to": "queue",
+      "kind": "Richiesta",
+      "message": "Due richieste alle 9.02 e alle 9.05.",
+      "work": "Ordina le richieste",
+      "state": "Prima A alle 9.02, poi B alle 9.05.",
+      "detail": "Nell’esempio vale l’ordine di arrivo. Gli orari sono simulati.",
+      "signal": "request",
+      "services": [
+        "Coda simulata"
+      ]
+    },
+    {
+      "phase": "TO BE · Simulazione",
+      "title": "La prima richiesta riserva il libro",
+      "intro": "Il catalogo registra la prenotazione prima di dare una risposta al secondo lettore.",
+      "from": "queue",
+      "to": "book",
+      "kind": "Scrittura",
+      "message": "Riserva l’ultima copia per A.",
+      "work": "Controlla e aggiorna la disponibilità",
+      "state": "Copia riservata ad A. Nessuna copia libera.",
+      "detail": "Il controllo e la prenotazione devono riuscire insieme. È un requisito della proposta.",
+      "signal": "file",
+      "services": [
+        "Catalogo simulato",
+        "Coda simulata"
+      ]
+    },
+    {
+      "phase": "TO BE · Missione",
+      "title": "Cosa rispondi a B?",
+      "intro": "Interpreti la bibliotecaria. Scegli una risposta che rispetti la coda e la disponibilità.",
+      "from": "book",
+      "to": "desk",
+      "kind": "Decisione",
+      "message": "La copia è già riservata.",
+      "work": "Controlla la posizione di B",
+      "detail": "La posizione è distinta dalla disponibilità. Puoi proporre l’attesa senza promettere una data.",
+      "choices": [
+        {
+          "label": "Conferma il ritiro",
+          "result": "Si creerebbe una seconda promessa. Riprova."
+        },
+        {
+          "label": "Proponi la lista di attesa",
+          "ok": true,
+          "result": "B riceve una proposta di attesa. La copia resta assegnata ad A."
+        }
+      ],
+      "signal": "hand",
+      "services": [
+        "Catalogo simulato"
+      ]
+    },
+    {
+      "phase": "TO BE · Esito",
+      "title": "Una sola conferma di ritiro",
+      "intro": "Il secondo lettore può decidere se aspettare. Prima di adottare il sistema, il team deve provare due richieste simultanee.",
+      "from": "desk",
+      "to": "reader",
+      "kind": "Risposta",
+      "message": "Vuoi essere avvisato quando rientra il libro?",
+      "work": "Legge la proposta",
+      "state": "Una prenotazione confermata. B attende di rispondere.",
+      "detail": "La simulazione illustra il risultato previsto. Non dimostra che il sistema sia già in uso.",
+      "signal": "ok",
+      "services": [
+        "Coda simulata"
+      ]
+    }
+  ]
+}

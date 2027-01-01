@@ -1,0 +1,39 @@
+{
+ "title":"Chi scopre le regole incompatibili?",
+ "intro":"Elio e Nico preparano gli inviti per un festival immaginario. La stessa email è usata in due sale. La pagina autorizza il secondo invito, il registro lo rifiuta. Quale regola deve valere?",
+ "goal":"structure",
+ "actors":{
+  "task":["ticket","VAR-12","Verifica accesso"],
+  "m":["user","Elio","Pagina degli inviti","Ammette un invito per sala."],
+  "d":["user","Nico","Registro degli inviti","Il registro cerca l’email senza distinguere la sala."],
+  "p":["file","Pagina","Un invito per sala"],
+  "r":["file","Registro","Un invito per email"],
+  "gate":["rule","Controllo comune","Regole dichiarate"],
+  "lead":["global","AI centrale","Piano comune"],
+  "owner":["user","Responsabile","Decisione di prodotto","Decide il comportamento da garantire. La simulazione non modifica alcun sistema reale."],
+  "gates":["ticket","VAR-12","Accesso verificato"],
+  "assistant":["personal","Assistente","Controllo degli accessi"]
+ },
+ "sources":{"review":["Festival immaginario · compatibilità degli inviti"],"case":["Esempio illustrativo degli inviti · gli esiti dei modelli sono ipotesi"]},
+ "views":{
+  "schema":[
+   {"title":"A · Persone","summary":"Elio e Nico si interrompono","text":"I due autori devono confrontare le regole prima di coinvolgere il responsabile. Lavorare su file distinti può nascondere la contraddizione.","detail":"Il confronto umano è economico se le sovrapposizioni sono rare. Qui sono necessarie una domanda e una risposta per capire la causa.","nodes":[["m","d"],["p","r"],["owner"]],"edges":[["m","p","file"],["d","r","file"],["p","owner","alert"],["r","owner","alert"]],"status":{"p":"alert","r":"alert","owner":"wait"},"refs":["review","case"]},
+   {"title":"B · Regole","summary":"Il progetto blocca l’unione","text":"Se i due incarichi dichiarano la regola interessata, un controllo può rilevare l’incompatibilità. Il responsabile decide quale versione accettare.","detail":"È l’ipotesi preferita nella review. Se gli incarichi omettono la regola, il controllo può mancare il conflitto.","nodes":[["p","r"],["gate"],["owner"]],"edges":[["p","gate","file"],["r","gate","file"],["gate","owner","alert"]],"status":{"gate":"alert","owner":"wait"},"refs":["review","case"]},
+   {"title":"C · AI unica","summary":"L’agente prepara la domanda","text":"Un agente con accesso a entrambe le richieste potrebbe individuare la divergenza. Il responsabile conserva la decisione.","detail":"La regia unica concentra accessi e lavoro. Il riconoscimento del problema non è garantito.","nodes":[["p","r"],["lead"],["owner"]],"edges":[["p","lead","file"],["r","lead","file"],["lead","owner","chat"]],"status":{"owner":"wait"},"refs":["case"]}
+  ],
+  "storia":[
+   {"title":"Accesso riuscito","text":"Il controllo degli accessi termina correttamente. Il problema comparirà in un altro progetto.","nodes":[["m"],["assistant"],["gates"]],"edges":[["m","assistant","ticket"],["assistant","gates","ok"]],"status":{"gates":"ok"},"action":"Prova il secondo invito"},
+   {"title":"Il rifiuto","text":"La pagina accetta l’invito. Il registro trova l’email già usata e lo respinge.","nodes":[["p"],["r"]],"edges":[["p","r","test","Secondo invito"]],"status":{"r":"alert"}},
+   {"title":"La domanda","text":"Elio interrompe Nico per capire il rifiuto.","nodes":[["m"],["d"]],"edges":[["m","d","chat","Perché il registro blocca Lia?"]],"status":{"d":"wait"}},
+   {"title":"La risposta","text":"Nico conferma che conta solo l’email. Ora si può chiedere al responsabile quale regola applicare.","nodes":[["d"],["m"],["owner"]],"edges":[["d","m","chat","Cerco solo per email"],["m","owner","request"]],"refs":["review","case"]}
+  ],
+  "simula":[
+   {"title":"Fai partire il controllo","text":"Assegna VAR-12 a Elio. Poi prova il secondo invito di Lia nel modulo Inviti. È un esempio simulato.","nodes":[["task"],["m","d"]],"choices":[["Consegna VAR-12 a Elio",1,"task","m"]]},
+   {"title":"Accesso riuscito","text":"Varchi ha finito. Verifica ora se Lia può ricevere un secondo invito nella nuova sala.","nodes":[["m"],["gates"]],"status":{"gates":"ok"},"edges":[["m","gates","ok"]],"choices":[["Prova il secondo invito",2]]},
+   {"title":"La pagina dice sì, il registro no","text":"Chiedi a Nico come riconosce un duplicato.","nodes":[["m"],["d"]],"edges":[["m","d","chat","Come cerchi i duplicati?"]],"status":{"d":"wait"},"choices":[["Nico risponde",3,"d"]]},
+   {"title":"Quale promessa tenere?","text":"Nico cerca solo per email. Simula la decisione del responsabile del prodotto.","nodes":[["d"],["m"],["owner"]],"edges":[["d","m","chat","Un solo invito per email"],["m","owner","alert"]],"choices":[["Uno per sala",4],["Uno per email",5]]},
+   {"title":"Secondo invito accettato","text":"Nico aggiorna il registro. Il secondo invito in una nuova sala ora passa entrambi i controlli.","nodes":[["d"],["r"]],"edges":[["d","r","test"]],"status":{"r":"ok"},"refs":["case"]},
+   {"title":"Secondo invito rifiutato","text":"Elio aggiorna la pagina. La seconda richiesta viene fermata subito. I due componenti sono coerenti.","nodes":[["m"],["p"]],"edges":[["m","p","test"]],"status":{"p":"ok"},"refs":["case"]}
+  ]
+ }
+}

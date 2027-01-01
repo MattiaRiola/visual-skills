@@ -1,0 +1,111 @@
+/* Vista livelli: caricata solo dalle pagine che la usano. */
+#atlas .heading{margin-bottom:10px}#atlasTabs{gap:4px}#atlasTabs button{padding:7px 13px;font-size:14px}
+#atlasTabs [aria-pressed=true],#atlasSides [aria-pressed=true]{background:var(--solid);color:var(--on-solid)}
+#atlasBar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:8px 0;background:var(--bg)}
+#atlasUp{padding:7px 13px}#atlasPath{list-style:none;display:flex;align-items:center;margin:0;padding:0;flex:1 1 220px;min-width:0;overflow-x:auto;scrollbar-width:none;font-size:15px}
+#atlasPath li{display:flex;align-items:center;flex:none}#atlasPath li+li:before{content:'›';color:var(--muted);margin:0 3px}
+#atlasPath button{border:0;background:none;padding:7px 8px;color:var(--pine);text-decoration:underline;text-underline-offset:3px}#atlasPath b{padding:7px 8px;background:none;color:var(--ink)}
+#atlasFind{position:relative;flex:0 1 230px}#atlasQuery{width:100%;font:inherit;font-size:16px;padding:7px 12px;border:1px solid var(--edge);border-radius:11px;background:var(--card);color:var(--ink)}
+#atlasQuery::placeholder{color:var(--muted);opacity:1}#atlasQuery:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#atlasFound{position:absolute;z-index:6;right:0;top:calc(100% + 5px);width:min(92vw,360px);max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--edge);border-radius:13px;padding:6px;box-shadow:0 10px 30px #0c232633}
+#atlasFound button{display:block;width:100%;text-align:left;border:0;padding:8px 10px}#atlasFound small{display:block;font-size:13px}#atlasFound>small{padding:8px 10px}
+#atlasSides,#atlasGrain{display:flex}#atlasSides button,#atlasGrain button{padding:7px 12px;font-size:14px;border-radius:0;margin-left:-1px}
+#atlasSides button:first-child,#atlasGrain button:first-child{border-radius:11px 0 0 11px;margin:0}#atlasSides button:last-child,#atlasGrain button:last-child{border-radius:0 11px 11px 0}
+#atlasRoutes{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}#atlasRoutes button{display:flex;align-items:center;gap:7px;padding:6px 12px;font-size:14px}#atlasRoutes [aria-current]{border-color:var(--pine)}#atlasRoutes svg{width:20px;height:20px}
+#atlas .layout{grid-template-columns:minmax(0,2.35fr) minmax(320px,1fr);align-items:start}
+#atlas.onPath .layout{grid-template-columns:minmax(0,1fr) 335px}#atlasStage[hidden]{display:none!important}#atlasStage{scroll-margin-top:70px}#atlasStage article{overflow:hidden}#atlasStrip{padding:9px 16px;font-size:14px}
+/* I livelli sono strati sovrapposti: durante il viaggio ce ne sono due. Misure e passaggio del mouse come nella vista luoghi. */
+#atlasField{position:relative;overflow:hidden;background:var(--soft);min-height:300px;overflow-wrap:break-word}
+#atlasField .bot,#atlasField .breath{animation:none}
+.layer{position:relative;transform-origin:0 0;min-height:300px;display:flex;flex-direction:column}
+.layer.ghost{position:absolute;inset:0 0 auto;pointer-events:none}.layer>.skin{display:none}
+.layer .wires,.layer .flying{position:absolute;inset:0;pointer-events:none;overflow:visible}.layer .wires{z-index:1}.layer .flying{z-index:3}
+.band{position:relative;padding:10px 16px 26px;display:grid;gap:30px;align-content:start}.band:last-of-type{flex:1}.band+.band{border-top:1px solid var(--edge)}
+.tone{position:absolute;inset:0}.tone.tint0{background:var(--zone0)}.tone.tint1{background:var(--zone1)}.tone.tint2{background:var(--zone2)}
+.band>.zoneName{position:relative;width:max-content;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:-20px;color:var(--zone1-ink)}.zoneName.tint0{color:var(--zone0-ink)}.zoneName.tint2{color:var(--zone2-ink)}
+/* Le colonne sono le stesse in tutte le righe: così le linee possono scendere dritte. */
+#atlasField .row{position:relative;display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:40px 44px;align-items:center;padding:0 16px}
+#atlasField .wallRow{background:linear-gradient(var(--zone0) 50%,var(--zone1) 50%);padding:0 32px;z-index:1}.wallRow+.band{border-top:0}
+.wallRow:first-child{border-top:12px solid var(--zone0);background-clip:padding-box!important}
+.wall{position:absolute;left:0;right:0;top:calc(50% - 4px);height:8px;background:repeating-linear-gradient(90deg,var(--edge2) 0 16px,var(--edge2) 16px 18px)}
+.frame{position:relative;min-width:0;padding:8px 0 28px}.skin{position:absolute;inset:0;border:2px solid var(--edge2);border-radius:16px;background:var(--card)}
+.frameHead{position:relative;z-index:2;display:flex;align-items:center;gap:9px;width:max-content;max-width:calc((100% - 32px - (var(--columns) - 1)*44px)/var(--columns));margin:0 0 26px 14px;outline-offset:4px;border-radius:12px;transform-origin:0 0;line-height:1.2}
+.frameHead .portrait svg{width:40px}.frameHead b{font-size:16px}.frameHead .words small{font-size:12.5px}
+.single{padding:12px 20px 18px}.single .frameHead{margin:0 0 8px;max-width:100%}.single .portrait svg{width:62px}.single b{font-size:18px}
+.about{position:relative;font-size:15.5px}.tech{position:relative;font:13px/1.45 ui-monospace,monospace!important;color:var(--muted)!important;overflow-wrap:anywhere}
+.card{position:relative;z-index:2;display:flex;align-items:center;gap:8px;text-align:left;line-height:1.18;min-width:0;min-height:46px;padding:5px 9px;border:1px solid var(--edge);background:var(--card);border-radius:12px}
+.card:hover{background:var(--raise)}.card .portrait,.frameHead .portrait{flex:none;line-height:0}.card .portrait svg{width:31px}
+.layer .words{min-width:0}.card .words{flex:1}.card .words b,.frameHead .words b{display:block}.card b{font-size:13.5px}.card .words small,.frameHead .words small{display:block;font-weight:500;line-height:1.2;color:var(--muted)}.card .words small{font-size:12px}
+.card .words .tech{font-size:11.5px!important;margin-top:3px}
+/* Un gruppo ha il bordo di un contenitore e mostra in piccolo che cosa c'è dentro. */
+.card.group:not(.out){border:2px solid var(--edge2);border-radius:16px;padding:7px 11px 9px;flex-wrap:wrap}.card.group:not(.out) b{font-size:15px}.card.group:not(.out) .portrait svg{width:36px}
+.holds{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:3px 5px;padding-top:7px;border-top:1px solid var(--line);line-height:0}.holds svg{width:19px;height:19px}
+.card.out{min-height:42px;padding:3px 9px;background:var(--card)}.card.out .portrait svg{width:25px}.card.out b{font-size:13px;font-weight:600}
+.card.lead{justify-self:center;width:min(100%,250px)}
+.probe{position:absolute;inset:0 0 auto;visibility:hidden;pointer-events:none}
+#atlasMissing{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:9px 16px;font-size:13.5px;color:var(--ink);border-top:1px solid var(--line)}#atlasMissing[hidden]{display:none}#atlasMissing button{display:inline-flex;gap:6px;align-items:center;padding:4px 9px;font-size:13.5px}#atlasMissing .mark{width:13px;height:13px;flex:none}#atlasMissing .risk{border-color:var(--bad-edge);color:var(--bad-ink)}.undrawn{font-style:italic}
+.card.gate{border:2px solid var(--edge2);border-radius:14px}
+.chip{display:inline-flex;white-space:nowrap;align-items:center;gap:5px;font-size:12px;font-weight:680;line-height:1.25;color:var(--muted)}.chip .mark{width:12px;height:12px;flex:none}.words .chip{margin-top:2px}.card .chip{white-space:normal}
+.chip.is-ok{color:var(--ok-ink)}.chip.is-wait{color:var(--wait-ink)}.chip.is-alert{color:var(--bad-ink)}.chip.is-new{color:var(--blue-ink)}
+.wire .line{stroke-width:2}.wire.risk .line,.wire.new .line{stroke-width:2.4}.wire.new .line{stroke-dasharray:8 5}
+.wire .target{pointer-events:stroke;cursor:pointer;outline:none}.wire .target:hover,.wire .target:focus{stroke:transparent}.wire .target:focus-visible{stroke:var(--focus);stroke-opacity:.45}
+.choosing .wire:not(.lit){opacity:.5}.choosing .wire.risk:not(.lit){opacity:.68}.wire.lit .line{stroke-width:3.4}
+.says{position:absolute;z-index:3;width:max-content;max-width:min(260px,70%);padding:3px 9px;border-radius:9px;font-size:12.5px;font-weight:600;line-height:1.3;background:var(--card);border:1px solid var(--edge2);color:var(--ink)}
+.choosing .card:not(.near)>*{opacity:.66}
+/* Un riquadro con collegamenti ma nessuna linea disegnata lo dice sul bordo, senza cambiare misura. */
+.card>.aside{position:absolute;right:8px;bottom:-14px;padding:0 6px;border-radius:7px;border:1px dashed var(--edge2);background:var(--card);color:var(--muted);font-size:11px;font-weight:600;line-height:15px;white-space:nowrap}.card>.aside.left{right:auto;left:8px}.card>.aside.up{bottom:auto;top:-14px}
+#atlasMissing details{flex:1 1 100%}#atlasMissing summary{cursor:pointer;padding:3px 0}#atlasMissing .names{display:flex;flex-wrap:wrap;gap:6px;padding-top:6px}
+#atlasUp[hidden],#atlasPath[hidden],#atlasGrain[hidden]{display:none}
+.layer .row,.about,.tech,.zoneName,.layer .wires,.layer .flying{transform-origin:0 0}
+/* Da dove si è usciti, dove si è entrati: un alone del tema che sfuma. */
+.card.came,.frame.came>.skin{animation:glow 1.5s ease-out both}
+@keyframes glow{0%,35%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 3px transparent}}
+.card.changed{box-shadow:0 0 0 2px var(--blue-edge)}
+.card.touch,.frameHead.touch{border-color:var(--pine);box-shadow:0 0 0 1px var(--pine)}
+.reached{animation:land .5s ease-out}.reached.got-ok{background:var(--ok-bg);border-color:var(--ok-edge)}.reached.got-wait{background:var(--wait-bg);border-color:var(--wait-edge)}.reached.got-alert{background:var(--bad-bg);border-color:var(--bad-edge)}
+.held{animation:hold .4s ease-out}@keyframes hold{25%{transform:translateX(-5px)}60%{transform:translateX(4px)}}@keyframes land{40%{transform:translateY(-5px) scale(1.04)}}
+/* Scena di un percorso: posti assoluti, fermi per tutti i passi. Fatto: tenue ma leggibile; futuro: appena accennato. */
+#atlasField.asScene{min-height:0}.scene{min-height:0;display:block}.scene .band{position:absolute;padding:0;display:block;border:0}.scene .zoneName{position:absolute;left:12px;top:9px;margin:0}
+.scene .wall{right:auto}.scene:not(.down) .wall{background:repeating-linear-gradient(var(--edge2) 0 16px,color-mix(in srgb,var(--edge2) 70%,var(--card)) 16px 18px)}
+.nest{position:absolute;border:1.5px solid var(--edge2);border-radius:14px;background:var(--card)}.nest.deep{background:var(--soft)}
+.frameHead.mini{position:absolute;margin:0;padding:0;gap:5px;max-width:none;width:max-content;height:auto;white-space:nowrap}.frameHead.mini svg{width:20px;height:20px;flex:none}.frameHead.mini b{font-size:12.5px;color:var(--muted)}
+.scene .card,.probe>.card{position:absolute;min-height:44px;padding:5px 7px;gap:6px}.scene .card .portrait svg,.probe>.card .portrait svg{width:26px}.scene .card b,.probe>.card b{font-size:13px}.scene .card .where,.probe>.card .where{font-size:11.5px}
+.scene .card.todo{border-style:dashed}.scene .card.todo>*{opacity:.6}.scene .card.open{outline:3px solid var(--focus);outline-offset:2px}
+.scene .wire .line{stroke-width:2.2;stroke-dasharray:none}.scene .wire.now .line{stroke-width:3.4}.scene .wire.past{opacity:.7}.scene .wire.todo{opacity:.34}.scene .wire.todo .line{stroke-width:1.6;stroke-dasharray:2 5}.scene .is-stop .line{stroke-dasharray:6 5!important}.halt.past{opacity:.75}.scene .is-stop path:not(.line){display:none}
+.stepList{list-style:none;margin:0;padding:0;display:grid;gap:4px}.stepList li>button{display:block;position:relative;width:100%;text-align:left;padding:6px 11px 6px 30px;font-size:14px;line-height:1.3;border-color:transparent;background:none}.stepList li>button:before{content:'';position:absolute;left:11px;top:calc(6px + .65em - 6px);width:8px;height:8px;border-radius:50%;border:2px solid var(--edge2)}
+.stepList .past>button:before{background:var(--track-done);border-color:var(--track-done)}.stepList .now{border:1px solid var(--pine);border-radius:12px;background:var(--raise)}.stepList .now>button{font-size:16px}.stepList .now>button:before{background:var(--pine);border-color:var(--pine)}.stepList .todo b{font-weight:500}
+.stepBody{display:grid;gap:8px;padding:0 12px 11px 30px}.stepBody .turn{border-left:3px solid var(--edge2);padding-left:8px;font-size:13.5px;color:var(--text)}.told .place{font-size:13.5px;color:var(--pine);font-weight:650}
+#atlas.onPath #atlasKey{display:none}#atlasKey{display:flex;flex-wrap:wrap;gap:4px 16px;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.stroke:before{content:'';display:inline-block;width:22px;border-top:3px solid var(--bad-edge);vertical-align:middle;margin-right:6px}.stroke.new:before{border-top:3px dashed var(--blue-edge)}
+#atlasTell{padding:20px;gap:12px}.told{display:grid;gap:11px;align-content:start}.told h2{font-size:23px}.told h3{font-size:15px;margin:6px 0 0}.told p{font-size:16px}
+.told ul,.block ul{margin:0;padding-left:20px;display:grid;gap:7px;color:var(--text)}
+.versus{display:grid;gap:8px}.versus>div{border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:15px;display:grid;gap:3px;color:var(--text)}.versus .now{border-color:var(--pine);background:var(--raise)}.versus b{font-size:13px;color:var(--ink)}
+.joins{display:grid;gap:5px}.joins button{text-align:left;padding:7px 11px;font-size:14px;line-height:1.3}.joins small{display:block;font-weight:450;font-size:13px}.joins .risk{border-left:4px solid var(--bad-edge)}.joins .new{border-left:4px solid var(--blue-edge)}
+.enter{justify-self:start;padding:7px 12px;font-size:14px}.tally{display:grid;gap:4px}.tally summary{cursor:pointer;padding:4px 0}.tally .chip{font-size:14px}.who{display:flex;flex-wrap:wrap;gap:5px;padding:4px 0 8px}.who button{padding:4px 9px;font-size:13.5px}
+.linkBar{display:flex;align-items:center;justify-content:space-between}.linkBar button{padding:5px 11px}
+.passage{border:1px solid var(--line);border-left:4px solid var(--edge2);border-radius:12px;padding:9px 12px;display:grid;gap:5px}.passage.risk{border-left-color:var(--bad-edge)}.passage.new{border-left-color:var(--blue-edge)}
+.ends{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px}.ends button{padding:3px 8px;font-size:14px}.passage small{font-size:13px}
+#atlasProgress{display:flex;gap:4px}#atlasProgress button{border:0;background:transparent;flex:1;padding:9px 0}
+#atlasProgress button:before{content:'';display:block;height:5px;border-radius:4px;background:var(--track)}#atlasProgress button.past:before{background:var(--track-done)}#atlasProgress [aria-current]:before,#atlasProgress button:hover:before{background:var(--pine)}
+#atlasSheet{display:grid;gap:12px}#atlasSheet .lead{max-width:80ch}.blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:14px;align-items:start}
+.block{padding:16px 18px;gap:10px;border-radius:16px}.block.wide{grid-column:1/-1}.block.is-alert{border-left:5px solid var(--bad-edge)}.block.is-wait{border-left:5px solid var(--wait-edge)}.block.is-ok{border-left:5px solid var(--ok-edge)}.block.is-new{border-left:5px solid var(--blue-edge)}
+.blockHead{display:flex;align-items:center;gap:10px}.blockHead h3{margin:0;font-size:17px;line-height:1.25;flex:1}.blockHead .portrait svg{width:38px}.stamp{font-size:13px;font-weight:680;color:var(--pine-ink);background:var(--mint);border-radius:9px;padding:3px 10px}
+.block p{font-size:16px}.block dl{margin:0;display:grid;gap:3px}.block dt{font-size:13px;font-weight:700;color:var(--pine)}.block dd{margin:0 0 6px;color:var(--text);font-size:15.5px}.block>button{justify-self:start;align-self:flex-start;text-align:left;padding:8px 12px;font-size:14px}
+@media(max-width:850px){
+ #atlas .heading h1{font-size:22px}#atlas .heading{gap:6px;margin-bottom:4px}#atlasTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}#atlasTabs button{flex:none;padding:7px 11px;font-size:13.5px}
+ /* Resta fissa solo l’ultima riga, il percorso: il resto scorre via. */
+ #atlasBar{gap:6px;padding:4px 0;top:-83px}#atlasPath{order:5;flex-basis:calc(100% - 60px);font-size:14px}#atlasUp{order:4;padding:6px 12px}#atlasFind{flex:1 1 100%}#atlasSides{flex:1 1 33%}#atlasGrain{flex:1 1 60%}#atlasSides button,#atlasGrain button{flex:1;padding:6px 4px;font-size:13px}#atlasFound{left:0;width:100%}
+ #atlasRoutes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#atlasRoutes button{flex:none;font-size:13px;padding:6px 10px}
+ .band{padding:8px 8px 20px;gap:26px}#atlasField .row{gap:32px var(--gap,28px);padding:0 13px}#atlasField .wallRow{padding:0 21px}.wallRow .card{max-width:230px}.frame{padding:6px 0 22px}.frameHead{margin:0 0 26px 7px;max-width:calc(50% - 6px - var(--gap,28px)/2);gap:6px}.frameHead .portrait svg{width:31px}.frameHead b{font-size:15px}.single .frameHead{max-width:100%}.lead{width:190px!important}.single{padding:10px 14px 14px}
+ .card{padding:5px 6px;gap:6px}.card .portrait svg{width:27px}.card.group:not(.out){padding:6px 7px;gap:5px}.card.group:not(.out) .portrait svg{width:26px}.card.group:not(.out) b{font-size:13.5px}.card b{font-size:13px}.card.out b{font-size:12.5px}.card.out .portrait svg{width:21px}.holds svg{width:17px;height:17px}
+ .wallRow .card{justify-self:center}
+ #atlasKey{padding:9px 12px;font-size:12.5px}#atlasStage .told{gap:8px}
+ /* Senza un collegamento aperto né un percorso il testo sta sotto la mappa, non in un pannello fisso. */
+ #atlas:not(.picked,.onPath) .tell{display:block;position:static;max-height:none;border:0;box-shadow:none;background:none;padding:10px 0 0;border-radius:0}
+ #atlas:not(.picked,.onPath) .tell>aside{border:1px solid var(--line);border-radius:18px;overflow:visible;padding:15px;mask-image:none;-webkit-mask-image:none}
+ #atlasStage .told h2{font-size:19px}
+ /* Nei percorsi il pannello resta basso: l'elenco scorre e il passo attuale sta in cima. */
+ #atlas.onPath .tell{max-height:42dvh}#atlas.onPath #atlasBar{position:static}.stepList .now>button{font-size:15px}.stepList li>button{padding:6px 9px 6px 27px;font-size:13.5px}.stepList li>button:before{left:9px;top:calc(6px + .65em - 6px)}.stepBody{padding:0 10px 9px 27px;gap:5px}
+ .joins button,.ends button{padding:8px 10px}
+}
+@media(max-width:350px){.scene .zoneName{font-size:10px;letter-spacing:.02em;left:7px}}

@@ -1,0 +1,103 @@
+/* Colori di tutte le pagine. Nel resto dello stile si usano solo questi nomi.
+   Il ruolo è uno, uguale in ogni tema; un tema assegna solo la tonalità.
+   zone0 esterno (azzurro) · zone1 interno (verde) · zone2 terza zona (sabbia) · ok, wait, bad: stati (verde, ambra, rosso), sempre con icona e parola
+   blue: novità · pine, mint, solid: scelta e comandi · accent: arrivo · bg, card, soft, raise, idle: superfici · line, edge, edge2, wire: bordi e linee
+   k: tratto dei simboli · fig: riempimento delle figure · paper: trama del fondo. Un tema nuovo va anche in theme-head.js e theme.js. */
+:root,[data-theme=light]{color-scheme:light;
+--bg:#f4f6f5;--card:#fff;--soft:#fafcfb;--raise:#eef7f4;--mint:#e1f3ed;--idle:#eceff0;--tip:#163639;--tip-ink:#fff;
+--ink:#193438;--text:#395257;--muted:#516669;--pine:#086356;--pine-ink:#154f47;
+--solid:#086356;--solid-hover:#08483f;--on-solid:#fff;--wait-solid:#aa5508;--bad-solid:#b62327;
+--line:#d7e2e0;--edge:#c0d3ce;--edge2:#8fa9a3;--edge-blue:#9fb4c8;--track:#d6e0de;--track-done:#79b4aa;--focus:#c4731d;--wire:#6c8882;
+--ok-bg:#d8f6df;--ok-ink:#165530;--ok-edge:#3b8d62;
+--wait-bg:#fff0d6;--wait-ink:#7d4006;--wait-edge:#bc6a1a;
+--bad-bg:#ffe4e1;--bad-ink:#981f23;--bad-edge:#be2828;
+--blue-bg:#e3f1fe;--blue-ink:#19496f;--blue-edge:#3585b6;--violet-bg:#e9e3fc;--violet-ink:#493b7d;
+--zone0:#e4eef8;--zone0-ink:#35597a;--zone1:#eaf5ec;--zone1-ink:#2b6243;--zone2:#f7f2e8;--zone2-ink:#76551c;
+--bar:#187d70;--bar2:#6173a7;--bar3:#aa6932;
+--k-green:#08685d;--k-blue:#245991;--k-violet:#6750a1;--k-rust:#ae451f;--k-amber:#96540c;
+--draw:#344f50;--open:#344f50;--tile:#fff;--accent:#4fa596;--paper:none;
+--fig-teal:#a2dfcf;--fig-violet:#cabdfa;--fig-gold:#ffd581;--fig-blue:#a6d4fa;--fig-rust:#f7bba4;--fig-sky:#b4e8f3;
+--fig-grey:#c9d3d6;--fig-paper:#eef1da;--fig-red:#ffafa4;--fig-orange:#ffc194;--fig-slate:#9fb4de;--fig-ink:#264955;--fig-screen:#faffff}
+[data-theme=dark]{color-scheme:dark;
+--bg:#1d2125;--card:#272c31;--soft:#22272b;--raise:#30363c;--mint:#343d43;--idle:#24292d;--tip:#dfe4e7;--tip-ink:#20262a;
+--ink:#dde3e6;--text:#bfc8cd;--muted:#a3aeb5;--pine:#a5c4c6;--pine-ink:#cfe0e1;
+--solid:#456a70;--solid-hover:#385860;--on-solid:#fff;--wait-solid:#8f5f2b;--bad-solid:#a4504c;
+--line:#363d43;--edge:#434c53;--edge2:#66727a;--edge-blue:#566d82;--track:#3d454b;--track-done:#6f9395;--focus:#d9a566;--wire:#84929a;
+--ok-bg:#2b3b32;--ok-ink:#aed6bb;--ok-edge:#6b9c7e;
+--wait-bg:#40372a;--wait-ink:#e6c793;--wait-edge:#b08a54;
+--bad-bg:#432f2f;--bad-ink:#eeb5af;--bad-edge:#c07b75;
+--blue-bg:#2c3a48;--blue-ink:#b7d0e6;--blue-edge:#6f9abd;--violet-bg:#37344a;--violet-ink:#cdc5e8;
+--zone0:#232e39;--zone0-ink:#a3bdd3;--zone1:#243029;--zone1-ink:#a5c7b0;--zone2:#302c24;--zone2-ink:#d3bd92;
+--bar:#5f9490;--bar2:#8792b8;--bar3:#b3855f;
+--k-green:#93c2ac;--k-blue:#9dbcd8;--k-violet:#b8add8;--k-rust:#dba48d;--k-amber:#d3b27c;
+--draw:#b3c0c6;--open:#aebbc1;--tile:#3b444a;--accent:#8fb4b7;--paper:none;
+--fig-teal:#4c7568;--fig-violet:#645d87;--fig-gold:#86703f;--fig-blue:#48688a;--fig-rust:#875f50;--fig-sky:#4b7482;
+--fig-grey:#5f6a70;--fig-paper:#6f7263;--fig-red:#8a5552;--fig-orange:#89664a;--fig-slate:#56658a;--fig-ink:#c3ced3;--fig-screen:#2c353b}
+[data-theme=pastello]{color-scheme:light;
+--bg:#faf7f4;--card:#fffdfb;--soft:#f8f4f2;--raise:#f3eef7;--mint:#ebe4f5;--idle:#f1edea;--tip:#473f58;--tip-ink:#fff;
+--ink:#3b3547;--text:#544d60;--muted:#665f70;--pine:#66548f;--pine-ink:#4f4075;
+--solid:#75639f;--solid-hover:#614f8b;--on-solid:#fff;--wait-solid:#96622a;--bad-solid:#b04a57;
+--line:#e9e1e3;--edge:#d6ccd6;--edge2:#b0a3b8;--edge-blue:#a5b9d6;--track:#e3dbe6;--track-done:#b5a5d3;--focus:#b8703c;--wire:#8c8298;
+--ok-bg:#dff2e1;--ok-ink:#2f6343;--ok-edge:#4d8d65;
+--wait-bg:#fdeed6;--wait-ink:#7b5117;--wait-edge:#a8722e;
+--bad-bg:#fce3e3;--bad-ink:#96394a;--bad-edge:#bb5667;
+--blue-bg:#e2ecfa;--blue-ink:#37577f;--blue-edge:#4a7cb8;--violet-bg:#ece5f8;--violet-ink:#5a4785;
+--zone0:#e2ecf9;--zone0-ink:#405f87;--zone1:#e6f4e6;--zone1-ink:#3d6b4b;--zone2:#fbf0de;--zone2-ink:#7a5a26;
+--bar:#8dbb9f;--bar2:#9aa9d8;--bar3:#dba882;
+--k-green:#3f7a5c;--k-blue:#45699b;--k-violet:#7a62ab;--k-rust:#b0573f;--k-amber:#93652a;
+--draw:#6b6279;--open:#6b6279;--tile:#fff;--accent:#b19cd9;--paper:none;
+--fig-teal:#c3e8d5;--fig-violet:#dccff5;--fig-gold:#fde3b0;--fig-blue:#c6dcf7;--fig-rust:#f9d0c2;--fig-sky:#cdebf2;
+--fig-grey:#dcdae3;--fig-paper:#f5f1df;--fig-red:#f9c4c6;--fig-orange:#fbd5b5;--fig-slate:#bccaea;--fig-ink:#5b5269;--fig-screen:#fff}
+[data-theme=pastello-scuro]{color-scheme:dark;
+--bg:#272430;--card:#322e3d;--soft:#2c2936;--raise:#3c3749;--mint:#443d56;--idle:#2f2b39;--tip:#e9e3f1;--tip-ink:#2f2a3b;
+--ink:#ebe6f0;--text:#cdc6d6;--muted:#b3abbf;--pine:#cdbdec;--pine-ink:#dfd4f5;
+--solid:#75639f;--solid-hover:#655390;--on-solid:#fff;--wait-solid:#94622f;--bad-solid:#a94e5c;
+--line:#423c4f;--edge:#514a60;--edge2:#7a7090;--edge-blue:#6880a3;--track:#4a4359;--track-done:#9080b8;--focus:#efb98c;--wire:#9d93b0;
+--ok-bg:#33473f;--ok-ink:#b9e6c8;--ok-edge:#7fb795;
+--wait-bg:#4b4034;--wait-ink:#f5d6a4;--wait-edge:#c9a06a;
+--bad-bg:#50353f;--bad-ink:#f9c0c4;--bad-edge:#d58a94;
+--blue-bg:#364560;--blue-ink:#c5dbf7;--blue-edge:#86a9d8;--violet-bg:#463d5f;--violet-ink:#ddd0f8;
+--zone0:#2c3549;--zone0-ink:#b2c8e8;--zone1:#2d3d39;--zone1-ink:#b2d9c1;--zone2:#40382f;--zone2-ink:#e8cfa2;
+--bar:#7fb39a;--bar2:#98a5d3;--bar3:#cf9f7c;
+--k-green:#a5d8bd;--k-blue:#adcaf0;--k-violet:#cdbbf0;--k-rust:#f2b5a2;--k-amber:#ecca92;
+--draw:#cbc1da;--open:#c5bcd3;--tile:#4a4459;--accent:#bba6e6;--paper:none;
+--fig-teal:#5b8c7b;--fig-violet:#7b6ba6;--fig-gold:#a08555;--fig-blue:#5a7bab;--fig-rust:#a5716a;--fig-sky:#5a8b9c;
+--fig-grey:#746e84;--fig-paper:#827d72;--fig-red:#a4646f;--fig-orange:#a67b5c;--fig-slate:#6675a5;--fig-ink:#e0d8ec;--fig-screen:#3d374b}
+[data-theme=tecnico]{color-scheme:light;
+--bg:#eef1f4;--card:#fff;--soft:#f6f8fa;--raise:#eaf0f6;--mint:#dfe9f3;--idle:#eceff2;--tip:#1b2733;--tip-ink:#fff;
+--ink:#1b2733;--text:#3a4957;--muted:#536270;--pine:#1f4e79;--pine-ink:#173d60;
+--solid:#1f4e79;--solid-hover:#163a5b;--on-solid:#fff;--wait-solid:#8c5a10;--bad-solid:#a82c2c;
+--line:#d3dae1;--edge:#b3bfca;--edge2:#7d8d9c;--edge-blue:#86a0b9;--track:#d0d8e0;--track-done:#7f9fbd;--focus:#c05a12;--wire:#5c6f81;
+--ok-bg:#e3efe6;--ok-ink:#23583a;--ok-edge:#4f8a66;
+--wait-bg:#f7eeda;--wait-ink:#70490a;--wait-edge:#ad7b2c;
+--bad-bg:#f8e4e2;--bad-ink:#8e2323;--bad-edge:#b84a44;
+--blue-bg:#e1ebf5;--blue-ink:#1f4a72;--blue-edge:#4b7fae;--violet-bg:#e8e6f1;--violet-ink:#453d70;
+--zone0:#e0e9f2;--zone0-ink:#34536f;--zone1:#e6eee6;--zone1-ink:#3b5c45;--zone2:#f1ede2;--zone2-ink:#69542a;
+--bar:#4d7a6b;--bar2:#5b769b;--bar3:#9a6f45;
+--k-green:#2f6350;--k-blue:#1f4e79;--k-violet:#544a85;--k-rust:#96442a;--k-amber:#7a5318;
+--draw:#33485c;--open:#33485c;--tile:#fff;--accent:#5b8dbb;
+--paper:linear-gradient(#1f4e7910 1px,#0000 1px) 0 0/24px 24px,linear-gradient(90deg,#1f4e7910 1px,#0000 1px) 0 0/24px 24px;
+--fig-teal:#dce9e5;--fig-violet:#e2e0ee;--fig-gold:#f0e7cf;--fig-blue:#d8e5f1;--fig-rust:#efded6;--fig-sky:#dfecf1;
+--fig-grey:#e2e6ea;--fig-paper:#f3f2ea;--fig-red:#f0d8d5;--fig-orange:#f0e0d0;--fig-slate:#d3dcea;--fig-ink:#33485c;--fig-screen:#fff}
+html body{background:var(--paper),var(--bg)}
+/* Fine dei colori. */
+@media(min-width:851px){header{gap:7px}header button{padding:8px 11px;font-size:14px}}
+#temi{position:relative;flex:none}#tema{padding:8px;line-height:0}#tema svg{width:22px;height:22px}
+#temi>div{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:max-content;padding:6px;display:grid;gap:2px;background:var(--card);border:1px solid var(--edge2);border-radius:14px;box-shadow:0 10px 30px #0c232633}
+#temi>div[hidden]{display:none}#temi>div button{display:flex;align-items:center;gap:11px;width:100%;padding:9px 13px 9px 9px;border:0;background:none;color:var(--ink);font-size:15px;text-align:left}
+#temi>div button:hover{background:var(--raise)}#temi>div [aria-checked=true]{background:var(--mint)}
+.swatch{display:flex;flex:none;width:46px;height:24px;border:1px solid var(--edge2);border-radius:7px;overflow:hidden}.swatch i{flex:1}
+.swatch i:nth-child(1){background:var(--zone0)}.swatch i:nth-child(2){background:var(--zone1)}.swatch i:nth-child(3){background:var(--solid)}
+.swatch.both i:nth-child(1){background:#f4f6f5}.swatch.both i:nth-child(2){background:#272c31}
+/* Versione in fondo alla pagina */
+#versions{margin:22px 4px 14px;color:var(--muted);font-size:14px;line-height:1.45;border:0}
+#versions summary{cursor:pointer;width:fit-content;font-weight:550;padding:8px 0}
+#versions p,#versions b{font-size:14px;margin:8px 0 2px;color:inherit;max-width:none}#versions b{display:block;margin-top:14px;color:var(--ink)}
+#versions ul{margin:0;padding-left:20px}
+/* Comandi del racconto: sempre nello stesso punto dello schermo, qualunque sia l'altezza di disegno e testo. */
+.deck{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -5px 18px #0c232617;padding:0 max(3%,(100% - 1320px)/2) max(8px,env(safe-area-inset-bottom))}
+.deck:not(:has(button)){display:none}
+.deck>footer{display:flex;align-items:center;gap:9px;margin:0;padding:8px 0 0}
+.deck button{white-space:nowrap}.deck .play{min-width:128px}.deck .primary{min-width:128px}
+.deck small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media print{.deck{display:none}}

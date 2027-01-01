@@ -1,0 +1,671 @@
+{
+ "profile": "review",
+ "title": "La stazione meteo del rifugio",
+ "subtitle": "Esempio inventato",
+ "date": "Mappa a livelli",
+ "goal": "structure",
+ "actors": {
+  "fuori": [
+   "globe",
+   "Fuori dal rifugio",
+   "chi guarda da lontano",
+   "Tutto ciò che arriva da internet: escursionisti, centro valanghe e chi prova porte a caso."
+  ],
+  "escursionista": [
+   "phone",
+   "Escursionisti",
+   "guardano meteo e webcam",
+   "Aprono il sito prima di partire, di solito dal telefono."
+  ],
+  "valanghe": [
+   "bank",
+   "Centro valanghe",
+   "riceve i dati della neve",
+   "Legge ogni mattina l’altezza della neve per il bollettino."
+  ],
+  "curiosi": [
+   "spy",
+   "Sconosciuti",
+   "scansioni automatiche",
+   "Programmi che provano tutti gli indirizzi in cerca di porte aperte."
+  ],
+  "rifugio": [
+   "home",
+   "Rifugio",
+   "la rete dei gestori",
+   "I dispositivi di chi lavora al rifugio, più il router."
+  ],
+  "router": [
+   "router",
+   "Router",
+   "il confine",
+   "Dà il Wi-Fi e decide che cosa entra da internet."
+  ],
+  "gestore": [
+   "pc",
+   "PC dei gestori",
+   "prenotazioni e turni",
+   "Il computer dell’ufficio."
+  ],
+  "stampante": [
+   "printer",
+   "Stampante",
+   "avvisi in bacheca",
+   "Stampa il bollettino del mattino."
+  ],
+  "ospiti": [
+   "wifi",
+   "Wi-Fi ospiti",
+   "internet sì, rifugio no",
+   "Una rete a parte per chi dorme al rifugio."
+  ],
+  "stazione": [
+   "compass",
+   "Stazione meteo",
+   "misura e pubblica",
+   "Il cuore del sistema: sensori sul tetto e un piccolo server in soffitta."
+  ],
+  "sensori": [
+   "gauge",
+   "Sensori",
+   "sul tetto",
+   "Misurano e mandano un dato al minuto."
+  ],
+  "vento": [
+   "snow",
+   "Vento",
+   "anemometro",
+   "Velocità e direzione del vento."
+  ],
+  "neve": [
+   "blind",
+   "Neve",
+   "asta a ultrasuoni",
+   "Altezza della neve al suolo."
+  ],
+  "webcam": [
+   "photo",
+   "Webcam",
+   "una foto ogni dieci minuti",
+   "Guarda il passo verso nord."
+  ],
+  "server": [
+   "server",
+   "Server in soffitta",
+   "raccoglie e mostra",
+   "Riceve le misure, le conserva e fa funzionare il sito."
+  ],
+  "raccolta": [
+   "filter",
+   "Raccolta",
+   "riceve le misure",
+   "Controlla ogni misura e scarta quelle impossibili."
+  ],
+  "archivio": [
+   "disk",
+   "Archivio",
+   "dieci anni di dati",
+   "Le misure dal primo giorno."
+  ],
+  "sito": [
+   "globe",
+   "Sito pubblico",
+   "meteo e webcam",
+   "La pagina che vedono tutti."
+  ],
+  "pannello": [
+   "gear",
+   "Pannello",
+   "taratura dei sensori",
+   "Da qui si tarano gli strumenti."
+  ],
+  "filtro": [
+   "wall",
+   "Filtro",
+   "decide chi apre che cosa",
+   "Lascia passare il sito e chiude il resto."
+  ],
+  "copia": [
+   "cloud",
+   "Copia in valle",
+   "una al giorno",
+   "Una copia dell’archivio fuori dal rifugio."
+  ]
+ },
+ "sources": {
+  "q": [
+   "Quaderno della soffitta",
+   "quaderno.md",
+   "Schema degli strumenti e delle porte"
+  ]
+ },
+ "views": {
+  "livelli": {
+   "title": "Dal passo innevato al telefono",
+   "text": "Parti dall’insieme e tocca un gruppo per entrarci: dentro trovi i suoi componenti, fino al singolo sensore.",
+   "root": "Tutto il rifugio",
+   "refs": [
+    "q"
+   ],
+   "compare": [
+    {
+     "id": "oggi",
+     "label": "Oggi",
+     "heading": "Oggi in due righe",
+     "lines": [
+      "Le misure arrivano e il sito funziona.",
+      "Il pannello si apre da internet e l’archivio ha una copia sola."
+     ]
+    },
+    {
+     "id": "proposta",
+     "label": "Proposta",
+     "heading": "La proposta in due righe",
+     "lines": [
+      "Un filtro lascia passare solo il sito.",
+      "Ogni notte una copia dell’archivio scende in valle."
+     ]
+    }
+   ],
+   "zones": [
+    [
+     "fuori",
+     "Fuori"
+    ],
+    [
+     "quota",
+     "Al rifugio"
+    ]
+   ],
+   "gate": "router",
+   "nodes": {
+    "fuori": {
+     "zone": "fuori"
+    },
+    "rifugio": {
+     "zone": "quota"
+    },
+    "stazione": {
+     "zone": "quota"
+    },
+    "escursionista": {
+     "in": "fuori"
+    },
+    "valanghe": {
+     "in": "fuori"
+    },
+    "curiosi": {
+     "in": "fuori"
+    },
+    "router": {
+     "state": {
+      "oggi": "wait",
+      "proposta": "ok"
+     },
+     "note": {
+      "oggi": "Una rete sola per gestori, ospiti e sensori.",
+      "proposta": "Gli ospiti hanno la loro rete."
+     },
+     "tech": "modello inventato · canale 11"
+    },
+    "gestore": {
+     "in": "rifugio"
+    },
+    "stampante": {
+     "in": "rifugio"
+    },
+    "ospiti": {
+     "in": {
+      "oggi": null,
+      "proposta": "rifugio"
+     },
+     "state": {
+      "proposta": "new"
+     },
+     "note": {
+      "proposta": "Chi dorme al rifugio esce su internet e basta."
+     }
+    },
+    "sensori": {
+     "in": "stazione"
+    },
+    "server": {
+     "in": "stazione"
+    },
+    "vento": {
+     "in": "sensori",
+     "state": "ok",
+     "tech": "un dato al minuto"
+    },
+    "neve": {
+     "in": "sensori",
+     "state": "ok",
+     "tech": "precisione 2 cm"
+    },
+    "webcam": {
+     "in": "sensori",
+     "state": {
+      "oggi": "wait",
+      "proposta": "ok"
+     },
+     "note": {
+      "oggi": "Risponde anche senza password.",
+      "proposta": "Parla solo con la raccolta."
+     }
+    },
+    "raccolta": {
+     "in": "server",
+     "state": "ok"
+    },
+    "archivio": {
+     "in": "server",
+     "state": {
+      "oggi": "alert",
+      "proposta": "ok"
+     },
+     "note": {
+      "oggi": "Una copia sola, nella stessa soffitta.",
+      "proposta": "Ogni notte una copia scende in valle."
+     },
+     "tech": "12 GB, cresce di 1 GB l’anno"
+    },
+    "sito": {
+     "in": "server",
+     "state": "ok"
+    },
+    "pannello": {
+     "in": "server",
+     "state": {
+      "oggi": "alert",
+      "proposta": "ok"
+     },
+     "note": {
+      "oggi": "Si apre da internet con la password di fabbrica.",
+      "proposta": "Si apre solo dal PC dei gestori."
+     }
+    },
+    "filtro": {
+     "in": {
+      "oggi": null,
+      "proposta": "server"
+     },
+     "state": {
+      "proposta": "new"
+     },
+     "note": {
+      "oggi": "Chiunque arriva al pannello.",
+      "proposta": "Tutto chiuso, tranne il sito."
+     }
+    },
+    "copia": {
+     "in": {
+      "oggi": null,
+      "proposta": "fuori"
+     },
+     "state": {
+      "proposta": "new"
+     }
+    }
+   },
+   "links": [
+    [
+     "escursionista",
+     "router",
+     "apre il sito",
+     {
+      "guard": "passa solo la porta del sito",
+      "main": true
+     }
+    ],
+    [
+     "curiosi",
+     "router",
+     "prova le porte",
+     {
+      "kind": "risk"
+     }
+    ],
+    [
+     "router",
+     "sito",
+     "richieste del sito",
+     {
+      "in": "oggi",
+      "main": true
+     }
+    ],
+    [
+     "router",
+     "filtro",
+     "richieste da internet",
+     {
+      "kind": "new",
+      "in": "proposta"
+     }
+    ],
+    [
+     "filtro",
+     "sito",
+     "solo le pagine pubbliche",
+     {
+      "kind": "new",
+      "guard": "il resto viene respinto",
+      "in": "proposta"
+     }
+    ],
+    [
+     "router",
+     "pannello",
+     "pannello aperto a tutti",
+     {
+      "kind": "risk",
+      "guard": "password di fabbrica",
+      "in": "oggi"
+     }
+    ],
+    [
+     "gestore",
+     "pannello",
+     "taratura",
+     {
+      "guard": "solo dal PC dei gestori",
+      "in": "proposta"
+     }
+    ],
+    [
+     "vento",
+     "raccolta",
+     "velocità del vento",
+     {
+      "main": true
+     }
+    ],
+    [
+     "neve",
+     "raccolta",
+     "altezza della neve",
+     {
+      "main": true
+     }
+    ],
+    [
+     "webcam",
+     "raccolta",
+     "foto",
+     {
+      "signal": "file"
+     }
+    ],
+    [
+     "raccolta",
+     "archivio",
+     "misure controllate",
+     {
+      "signal": "ok",
+      "main": true
+     }
+    ],
+    [
+     "archivio",
+     "sito",
+     "ultimi dati",
+     {
+      "main": true
+     }
+    ],
+    [
+     "sito",
+     "valanghe",
+     "altezza della neve",
+     {
+      "signal": "file",
+      "main": true
+     }
+    ],
+    [
+     "archivio",
+     "copia",
+     "copia della notte",
+     {
+      "kind": "new",
+      "signal": "file",
+      "guard": "copia cifrata",
+      "in": "proposta"
+     }
+    ],
+    [
+     "gestore",
+     "stampante",
+     "bollettino",
+     {
+      "signal": "file"
+     }
+    ],
+    [
+     "gestore",
+     "router",
+     "prenotazioni"
+    ],
+    [
+     "ospiti",
+     "router",
+     "solo internet",
+     {
+      "kind": "new",
+      "in": "proposta"
+     }
+    ]
+   ],
+   "paths": [
+    {
+     "icon": "snow",
+     "label": "Una misura diventa pagina",
+     "text": "Dal tetto al telefono",
+     "steps": {
+      "oggi": [
+       [
+        "neve",
+        "raccolta",
+        "L’asta manda l’altezza della neve.",
+        "ok"
+       ],
+       [
+        "raccolta",
+        "archivio",
+        "La misura è plausibile: si conserva.",
+        "ok",
+        "ok"
+       ],
+       [
+        "archivio",
+        "sito",
+        "Il sito prende l’ultimo dato.",
+        "ok"
+       ],
+       [
+        "sito",
+        "valanghe",
+        "Il centro valanghe legge il valore del mattino.",
+        "ok",
+        "file"
+       ]
+      ],
+      "proposta": [
+       [
+        "neve",
+        "raccolta",
+        "Uguale a oggi.",
+        "ok"
+       ],
+       [
+        "raccolta",
+        "archivio",
+        "Uguale a oggi.",
+        "ok",
+        "ok"
+       ],
+       [
+        "archivio",
+        "copia",
+        "In più, di notte una copia scende in valle.",
+        "ok",
+        "file"
+       ]
+      ]
+     }
+    },
+    {
+     "icon": "spy",
+     "label": "Uno sconosciuto ci prova",
+     "text": "Ipotesi, non un fatto",
+     "steps": {
+      "oggi": [
+       [
+        "curiosi",
+        "router",
+        "Trova aperta la porta del sito.",
+        "wait"
+       ],
+       [
+        "router",
+        "pannello",
+        "E anche il pannello, con la password di fabbrica.",
+        "alert",
+        "key"
+       ]
+      ],
+      "proposta": [
+       [
+        "curiosi",
+        "router",
+        "Trova solo la porta del sito.",
+        "ok"
+       ],
+       [
+        "router",
+        "filtro",
+        "Ogni richiesta passa dal filtro.",
+        "ok"
+       ],
+       [
+        "filtro",
+        "pannello",
+        "Verso il pannello la strada è chiusa.",
+        "stop",
+        "lock",
+        {"attempt":"chi arriva da internet prova la porta del pannello, che non è prevista"}
+       ]
+      ]
+     }
+    }
+   ],
+   "sheets": [
+    {
+     "label": "Che cosa cambia",
+     "icon": "patch",
+     "title": "Tre cambiamenti",
+     "text": "Dal più urgente.",
+     "blocks": [
+      {
+       "title": "Il pannello si apre da internet",
+       "state": "alert",
+       "node": "pannello",
+       "rows": [
+        [
+         "Oggi",
+         "Password di fabbrica, raggiungibile da chiunque."
+        ],
+        [
+         "Proposta",
+         "Solo dal PC dei gestori."
+        ],
+        [
+         "Impatto",
+         "Due minuti di fermo."
+        ]
+       ]
+      },
+      {
+       "title": "Una sola copia dell’archivio",
+       "state": "alert",
+       "node": "archivio",
+       "rows": [
+        [
+         "Oggi",
+         "Se si rompe il disco si perdono dieci anni."
+        ],
+        [
+         "Proposta",
+         "Una copia al giorno in valle."
+        ]
+       ]
+      },
+      {
+       "title": "Ospiti sulla stessa rete",
+       "state": "wait",
+       "node": "ospiti",
+       "rows": [
+        [
+         "Oggi",
+         "Vedono la stampante e i sensori."
+        ],
+        [
+         "Proposta",
+         "Una rete a parte."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Piano",
+     "title": "In che ordine",
+     "blocks": [
+      {
+       "title": "1 · Prima della neve",
+       "tag": "Un pomeriggio",
+       "items": [
+        "Cambiare la password",
+        "Montare il filtro"
+       ]
+      },
+      {
+       "title": "2 · Con calma",
+       "tag": "Quando c’è linea",
+       "items": [
+        "Prima copia in valle",
+        "Wi-Fi per gli ospiti"
+       ],
+       "text": "La prima copia è la più lunga."
+      },
+      {
+       "title": "Che cosa non è stato verificato",
+       "wide": true,
+       "icon": "search",
+       "items": [
+        "La durata della batteria con il gelo.",
+        "La linea verso valle durante un temporale."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "versions": [
+  {
+   "version": 2,
+   "date": "2026-12-30",
+   "changes": [
+    "Aggiunta la proposta con filtro e copia in valle"
+   ]
+  },
+  {
+   "version": 1,
+   "date": "2026-12-12",
+   "changes": [
+    "Prima mappa della stazione"
+   ]
+  }
+ ]
+}

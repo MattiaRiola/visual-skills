@@ -1,0 +1,537 @@
+{
+ "profile": "review",
+ "title": "Un quadro in prestito",
+ "subtitle": "Dove si trova e chi può toccarlo",
+ "date": "Esempio fittizio",
+ "goal": "structure",
+ "actors": {
+  "prest": [
+   "project",
+   "Museo prestatore",
+   "proprietario del quadro",
+   "Presta il quadro per tre mesi e chiede prove sul viaggio e sul clima della sala."
+  ],
+  "corr": [
+   "hand",
+   "Corriere",
+   "porta la cassa",
+   "Trasportatore specializzato. Consegna solo al varco e non entra nei depositi."
+  ],
+  "meteo": [
+   "cloud",
+   "Previsioni",
+   "servizio esterno",
+   "Dice se nei prossimi giorni l’aria sarà umida. Se manca, il clima si regola solo sui sensori."
+  ],
+  "varco": [
+   "lock",
+   "Ingresso merci",
+   "l’unico passaggio",
+   "Ogni cassa entra e esce da qui, con un controllo del sigillo."
+  ],
+  "dep": [
+   "project",
+   "Deposito",
+   "climatizzato",
+   "Stanza chiusa dove le casse riposano prima dell’apertura."
+  ],
+  "res": [
+   "user",
+   "Ines",
+   "restauratrice",
+   "Apre le casse e scrive lo stato del quadro. Decide se può essere esposto."
+  ],
+  "carr": [
+   "bot",
+   "Carrello A",
+   "sposta le casse",
+   "Robot che trasporta le casse in piano. Si muove solo tra deposito e sala."
+  ],
+  "clima": [
+   "bot",
+   "Carrello B",
+   "misura l’aria",
+   "Robot che gira tra le stanze e misura umidità e temperatura."
+  ],
+  "reg": [
+   "disk",
+   "Registro",
+   "schede e foto",
+   "Archivio con lo stato di ogni opera, dalla consegna alla restituzione."
+  ],
+  "quad": [
+   "file",
+   "Cassa 7",
+   "il quadro",
+   "Contiene il quadro in prestito. Va aperta dopo 24 ore di riposo."
+  ],
+  "sala": [
+   "project",
+   "Sala mostre",
+   "aperta al pubblico",
+   "La sala dove il quadro resta esposto."
+  ],
+  "par": [
+   "ticket",
+   "Parete nord",
+   "posto assegnato",
+   "Il punto dove il quadro va appeso, lontano dalle finestre."
+  ],
+  "cust": [
+   "user",
+   "Teo",
+   "custode",
+   "Sorveglia la sala. Non ha la chiave del deposito."
+  ],
+  "uff": [
+   "pc",
+   "Ufficio mostre",
+   "coordina",
+   "Il computer da cui si programmano prestiti e turni."
+  ],
+  "guida": [
+   "phone",
+   "Audioguida",
+   "per i visitatori",
+   "Telefono in prestito ai visitatori. Racconta le opere già esposte."
+  ]
+ },
+ "emblems": {
+  "carr": "hand",
+  "clima": "cloud"
+ },
+ "portraits": {
+  "Teo": "third"
+ },
+ "labels": {
+  "places": "Il museo"
+ },
+ "sources": {
+  "man": [
+   "Manuale dei prestiti",
+   "manuale-prestiti.md",
+   "Esempio inventato: consegna, riposo, esposizione"
+  ]
+ },
+ "views": {
+  "luoghi": {
+   "title": "Il quadro si ferma in tre posti",
+   "text": "Ogni riquadro è un luogo, con dentro persone, robot e cose. Tutto ciò che arriva da fuori passa dall’ingresso merci e riposa in deposito prima di andare in sala.",
+   "refs": [
+    "man"
+   ],
+   "why": "Perché una sosta in deposito",
+   "detail": "Una cassa fredda aperta in una stanza calda fa condensa. In questo esempio il riposo dura 24 ore.",
+   "note": "Non sono in mappa la biglietteria e gli altri depositi.",
+   "zones": [
+    [
+     "fuori",
+     "Fuori dal museo"
+    ],
+    [
+     "dentro",
+     "Dentro il museo"
+    ]
+   ],
+   "gate": "varco",
+   "status": {
+    "par": [
+     "idle",
+     "ancora vuota"
+    ]
+   },
+   "places": [
+    {
+     "actor": "prest",
+     "zone": "fuori"
+    },
+    {
+     "actor": "corr",
+     "zone": "fuori"
+    },
+    {
+     "actor": "meteo",
+     "zone": "fuori"
+    },
+    {
+     "actor": "dep",
+     "zone": "dentro",
+     "groups": [
+      {
+       "label": "Persone e robot",
+       "actors": [
+        "res",
+        "carr",
+        "clima"
+       ]
+      },
+      {
+       "label": "Oggetti",
+       "actors": [
+        "quad",
+        "reg"
+       ]
+      }
+     ]
+    },
+    {
+     "actor": "sala",
+     "zone": "dentro",
+     "groups": [
+      {
+       "actors": [
+        "par",
+        "cust"
+       ]
+      }
+     ]
+    },
+    {
+     "actor": "uff",
+     "zone": "dentro"
+    },
+    {
+     "actor": "guida",
+     "zone": "dentro"
+    }
+   ],
+   "cases": [
+    {
+     "label": "Arrivo",
+     "icon": "hand",
+     "title": "Arriva il quadro",
+     "text": "Dalla consegna alla parete.",
+     "steps": [
+      {
+       "title": "La cassa parte",
+       "text": "Il museo prestatore affida la cassa al corriere, con un sigillo numerato.",
+       "refs": [
+        "man"
+       ],
+       "moves": [
+        [
+         "prest",
+         "corr",
+         "file",
+         "cassa sigillata"
+        ]
+       ],
+       "status": {
+        "corr": [
+         "work",
+         "in viaggio"
+        ]
+       }
+      },
+      {
+       "title": "Si entra da un solo punto",
+       "text": "Il corriere consegna all’ingresso merci. Il sigillo viene controllato prima di aprire la porta interna.",
+       "refs": [
+        "man"
+       ],
+       "why": "Che cosa dice il sigillo",
+       "detail": "Un sigillo rotto ferma la consegna e avvisa il prestatore.",
+       "moves": [
+        [
+         "corr",
+         "quad",
+         "hand",
+         "consegna"
+        ]
+       ],
+       "status": {
+        "quad": [
+         "wait",
+         "riposa 24 ore"
+        ]
+       },
+       "notice": [
+        "wait",
+        "Aprire subito rovinerebbe il quadro"
+       ]
+      },
+      {
+       "title": "Ines controlla e scrive",
+       "text": "Dopo il riposo apre la cassa, guarda la superficie e salva foto e note.",
+       "refs": [
+        "man"
+       ],
+       "moves": [
+        [
+         "res",
+         "quad",
+         "review",
+         "controllo"
+        ],
+        [
+         "res",
+         "reg",
+         "file",
+         "scheda e foto"
+        ]
+       ],
+       "status": {
+        "quad": [
+         "ok",
+         "integro"
+        ],
+        "reg": [
+         "ok",
+         "aggiornato"
+        ]
+       }
+      },
+      {
+       "title": "Il carrello porta il quadro in sala",
+       "text": "Il percorso è in piano e resta dentro il museo.",
+       "refs": [
+        "man"
+       ],
+       "moves": [
+        [
+         "res",
+         "carr",
+         "ticket",
+         "incarico"
+        ],
+        [
+         "carr",
+         "par",
+         "hand",
+         "il quadro"
+        ]
+       ],
+       "status": {
+        "par": [
+         "ok",
+         "occupata"
+        ],
+        "carr": [
+         "idle",
+         "libero"
+        ]
+       },
+       "notice": [
+        "ok",
+        "Il quadro è al suo posto"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Chi entra",
+     "icon": "key",
+     "title": "Chi raggiunge il deposito",
+     "text": "Un punto di partenza per passo: dove si arriva e dove no.",
+     "note": "Le chiavi si cambiano in ufficio.",
+     "steps": [
+      {
+       "title": "Da Ines",
+       "text": "Ha la chiave: raggiunge oggetti e robot del deposito, e anche la sala.",
+       "refs": [
+        "man"
+       ],
+       "moves": [
+        [
+         "res",
+         "reg",
+         "key",
+         "apre"
+        ],
+        [
+         "res",
+         "sala",
+         "key",
+         "apre"
+        ]
+       ],
+       "status": {
+        "quad": [
+         "ok",
+         "raggiunta"
+        ],
+        "reg": [
+         "ok",
+         "raggiunto"
+        ],
+        "sala": [
+         "ok",
+         "raggiunta"
+        ]
+       }
+      },
+      {
+       "title": "Da Teo",
+       "text": "Raggiunge tutta la sala. Il deposito resta chiuso, perché il suo turno riguarda solo il pubblico.",
+       "refs": [
+        "man"
+       ],
+       "moves": [
+        [
+         "cust",
+         "par",
+         "key",
+         "sorveglia"
+        ],
+        [
+         "cust",
+         "dep",
+         "key",
+         "senza chiave",
+         "stop"
+        ]
+       ],
+       "status": {
+        "par": [
+         "ok",
+         "raggiunta"
+        ],
+        "quad": [
+         "idle",
+         "non raggiunta"
+        ],
+        "reg": [
+         "idle",
+         "non raggiunto"
+        ]
+       },
+       "notice": [
+        "danger",
+        "Teo non entra in deposito"
+       ]
+      },
+      {
+       "title": "Dal corriere",
+       "text": "La cassa passa dal varco, lui no: il deposito gli resta chiuso, quindi consegna e torna indietro.",
+       "refs": [
+        "man"
+       ],
+       "moves": [
+        [
+         "corr",
+         "dep",
+         "hand",
+         "portare dentro la cassa",
+         "stop"
+        ]
+       ],
+       "status": {
+        "dep": [
+         "idle",
+         "non raggiunto"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "label": "Umidità",
+     "icon": "alert",
+     "title": "L’aria diventa umida",
+     "text": "Un allarme che parte da un robot.",
+     "steps": [
+      {
+       "title": "Il carrello sente il cambiamento",
+       "text": "Nella sala l’umidità supera il limite scelto dal prestatore.",
+       "refs": [
+        "man"
+       ],
+       "status": {
+        "clima": [
+         "alert",
+         "umidità alta"
+        ],
+        "sala": [
+         "alert",
+         "aria umida"
+        ]
+       },
+       "notice": [
+        "danger",
+        "Il quadro è a rischio"
+       ]
+      },
+      {
+       "title": "L’ufficio chiede se durerà",
+       "text": "L’allarme arriva in ufficio, che consulta le previsioni.",
+       "refs": [
+        "man"
+       ],
+       "moves": [
+        [
+         "clima",
+         "uff",
+         "alert",
+         "fuori limite"
+        ],
+        [
+         "uff",
+         "meteo",
+         "request",
+         "quanto dura?"
+        ],
+        [
+         "meteo",
+         "uff",
+         "chat",
+         "due giorni"
+        ]
+       ],
+       "status": {
+        "uff": [
+         "work",
+         "decide"
+        ],
+        "sala": [
+         "alert",
+         "aria umida"
+        ]
+       }
+      },
+      {
+       "title": "Il quadro torna in deposito",
+       "text": "La decisione va al carrello. L’audioguida avvisa i visitatori.",
+       "refs": [
+        "man"
+       ],
+       "moves": [
+        [
+         "uff",
+         "carr",
+         "ticket",
+         "riportalo"
+        ],
+        [
+         "par",
+         "dep",
+         "hand",
+         "il quadro"
+        ],
+        [
+         "uff",
+         "guida",
+         "chat",
+         "avviso"
+        ]
+       ],
+       "status": {
+        "dep": [
+         "ok",
+         "ospita il quadro"
+        ],
+        "par": [
+         "idle",
+         "vuota"
+        ]
+       },
+       "notice": [
+        "ok",
+        "Nessun danno"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,2938 @@
+{
+  "profile": "review",
+  "title": "Due skill, un motore grafico",
+  "subtitle": "Visual Skills  ·  Architettura e scelte",
+  "date": "Skill 1.10.0  ·  Motore 1.8.0",
+  "versions": [
+    {
+      "version": 4,
+      "date": "2027-01-01",
+      "changes": [
+        "Percorsi e installazione del repository autonomo"
+      ]
+    },
+    {
+      "version": 3,
+      "date": "2026-12-31",
+      "changes": [
+        "Motore 1.8.0 con la mappa a livelli"
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-31",
+      "changes": [
+        "Indietro del browser torna alla vista precedente",
+        "Comandi della lettura fermi in basso",
+        "Tema scuro",
+        "Versione in fondo alla pagina"
+      ]
+    },
+    {
+      "version": 1,
+      "date": "2026-12-03",
+      "changes": [
+        "Struttura delle due skill e del motore comune"
+      ]
+    }
+  ],
+  "custom": [
+    "Esempi JSON modificabili nel dettaglio di Dati privati e Dati guida"
+  ],
+  "goal": "structure",
+  "actors": {
+    "me": [
+      "user",
+      "Tu",
+      "Domanda privata",
+      "Puoi fornire una risposta lunga, un dubbio o una conversazione da riprendere. La pagina mantiene la prospettiva del lettore originale."
+    ],
+    "team": [
+      "team",
+      "Colleghi",
+      "Pubblico",
+      "La guida deve funzionare per chi non conosce la conversazione. I colleghi possono leggerla senza installare le skill."
+    ],
+    "ai": [
+      "bot",
+      "Agente",
+      "Interpreta",
+      "L’assistente legge le istruzioni della skill, consulta le fonti e scrive i dati. I robot rappresentano ruoli logici, non servizi in esecuzione."
+    ],
+    "c": [
+      "personal",
+      "Companion",
+      "Capire",
+      "ai-companion organizza una risposta per te. Può conservare dubbi, scelte scartate, dettagli personali pertinenti e fonti locali."
+    ],
+    "p": [
+      "review",
+      "Presentazioni",
+      "Spiegare",
+      "presentazioni-interattive costruisce una guida autosufficiente per chi incontra il progetto per la prima volta."
+    ],
+    "chat": [
+      "chat",
+      "Chat",
+      "Contesto",
+      "Per capire una review parti dal messaggio esatto. Mantieni distinte prove, interpretazioni e proposte."
+    ],
+    "src": [
+      "project",
+      "Progetto",
+      "Codice e documenti",
+      "Prima di insegnare un processo, verifica il comportamento descritto e lo stato di adozione nelle fonti del progetto."
+    ],
+    "jc": [
+      "file",
+      "Dati privati",
+      "JSON personale",
+      "Il JSON è un file di testo che l’agente scrive per ricordare cosa mostrarti. Il generatore lo legge e crea la pagina HTML che apri nel browser. Per aggiornare la spiegazione, l’agente modifica i dati e rigenera la pagina."
+    ],
+    "jp": [
+      "file",
+      "Dati guida",
+      "JSON di progetto",
+      "Questo JSON è il copione della guida. Elenca i personaggi e descrive ogni scambio. Il motore disegna le figure, anima il messaggio e mostra il nuovo stato del registro. Il progetto conserva copione e pagina insieme."
+    ],
+    "bc": [
+      "machine",
+      "Genera la review",
+      "companion.py",
+      "L’ingresso della skill richiama engine.companion. Valida i dati, sceglie le viste e include i moduli necessari. Per il profilo avanzato delega anche a review.py."
+    ],
+    "bp": [
+      "machine",
+      "Genera la guida",
+      "presentation.py",
+      "L’ingresso della guida richiama engine.presentation. Verifica gli scambi e le scelte, legge la versione del motore e prepara la pagina."
+    ],
+    "core": [
+      "global",
+      "Motore",
+      "Nucleo comune",
+      "engine/core.py gestisce tipi di icona, segnali, composizione HTML e scrittura del file. I due generatori lo usano localmente, in momenti indipendenti."
+    ],
+    "gfx": [
+      "specialist",
+      "Grafica",
+      "graphics.js",
+      "Un’unica libreria disegna personaggi, oggetti e simboli vettoriali. I due percorsi decidono quali funzioni usare e come animare le scene."
+    ],
+    "lib": [
+      "specialist",
+      "Lettore privato",
+      "Viste e zoom",
+      "Il profilo base usa viewer.js. La review usa review.js e guide.js, con panorama.js per la mappa e workshop.js per il caso a due autori."
+    ],
+    "show": [
+      "specialist",
+      "Regia guida",
+      "presentation.js",
+      "La regia gestisce invio, elaborazione, aggiornamento del registro, decisione e riproduzione. Mostra una coppia di interlocutori alla volta."
+    ],
+    "hc": [
+      "session",
+      "Pagina privata",
+      "HTML offline",
+      "Il file contiene il codice grafico e i dati selezionati. Un link alle fonti può comunque dipendere dal computer o dalla rete."
+    ],
+    "hp": [
+      "session",
+      "Guida team",
+      "HTML offline",
+      "La pagina è leggibile da sola. Per modificarla conserva il sorgente accanto all’HTML nel repository secondo le convenzioni del progetto."
+    ],
+    "local": [
+      "lock",
+      "Area privata",
+      "Sul tuo computer",
+      "La destinazione abituale è ~/.local/share/visual-skills/ai-companion/<progetto>/. È una collocazione locale, non una garanzia di cifratura."
+    ],
+    "repo": [
+      "git",
+      "Git del team",
+      "Storia condivisa",
+      "Git conserva le modifiche a sorgente e pagina del progetto. La pubblicazione e i permessi di accesso sono decisioni separate."
+    ],
+    "pers": [
+      "git",
+      "Visual Skills",
+      "Git personale",
+      "Il repository contiene motore, skill, esempi e test. Puoi collegare ciascuna skill alla tua installazione locale."
+    ],
+    "rules": [
+      "rule",
+      "Regole team",
+      "Quando intervenire",
+      "La Definition of Done raccoglie i criteri condivisi per dichiarare conclusa un’attività. Il team decide se e come includere la manutenzione delle guide."
+    ],
+    "check": [
+      "test",
+      "Verifica",
+      "Controlli tecnici",
+      "Il comando --check controlla struttura e riferimenti senza scrivere. I test nel browser esercitano interazioni. Nessuno dei due stabilisce se la storia è ancora vera."
+    ],
+    "human": [
+      "user",
+      "Revisore",
+      "Giudizio",
+      "Confronta ciò che il lettore vede con ciò che il sistema fa. Può essere un collega, anche senza le skill personali."
+    ],
+    "warn": [
+      "alert",
+      "Rischio",
+      "Contesto perso",
+      "Un diagramma può funzionare perfettamente e omettere il motivo di una scelta. Verifica la copertura rispetto alla domanda originale."
+    ],
+    "exp": [
+      "request",
+      "Esplora",
+      "Richiesta locale",
+      "Prepara un testo da copiare nella chat dell’agente per estendere una pagina. Il browser non manda la conversazione a un servizio."
+    ],
+    "map": [
+      "project",
+      "Mappa",
+      "Relazioni",
+      "Mantieni stabili gli attori e cambia il caso. Le differenze di struttura o di esito diventano visibili nello stesso spazio."
+    ],
+    "story": [
+      "queue",
+      "Percorso",
+      "Un passo per volta",
+      "Capitoli e varianti suddividono un ragionamento lungo. Clicca un elemento per leggerne la funzione e risalire alle fonti."
+    ],
+    "sim": [
+      "hand",
+      "Decisione",
+      "Scelta ed esito",
+      "Nel formato base le risposte possono puntare a scene successive diverse. Il laboratorio avanzato è specializzato sul coordinamento tra due autori."
+    ],
+    "ver": [
+      "git",
+      "Motore 1.8.0",
+      "Generatore",
+      "Il valore proviene da engine/VERSION e viene incorporato come engineVersion nelle guide generate. Una pagina già prodotta conserva il proprio codice."
+    ],
+    "guide": [
+      "file",
+      "Guida 1.0.0",
+      "Esempio fittizio",
+      "release.version descrive l’edizione della guida della biblioteca. È un valore scelto per l’esempio, indipendente dal motore."
+    ],
+    "cat": [
+      "service",
+      "Catalogo",
+      "2.3.0 simulato",
+      "Il catalogo registra una prenotazione. Il suo nome è una chiave di release.services e può essere associato a più scene."
+    ],
+    "queue": [
+      "queue",
+      "Coda",
+      "1.1.0-beta.2",
+      "Servizio simulato che ordina due richieste. Può evolvere indipendentemente dal catalogo."
+    ],
+    "book": [
+      "ticket",
+      "Prenotazione",
+      "Scena 3",
+      "Nel modello della biblioteca la prima richiesta riserva il libro. Questa scena richiama entrambi i servizi."
+    ],
+    "future": [
+      "wait",
+      "Proposta",
+      "Oltre la 1.6",
+      "La roadmap è un’intenzione. La conversione automatica e la parità completa con le missioni a più ruoli non sono dimostrate dalla versione corrente."
+    ],
+    "preview": [
+      "machine",
+      "Anteprima",
+      "JSON interattivo",
+      "Tocca Dati privati o Dati guida nella panoramica. Cambiando un campo del JSON, il formato che descrive la pagina, cambia anche il risultato simulato."
+    ],
+    "adapt": [
+      "specialist",
+      "Adattamento",
+      "Codice locale",
+      "Python inserisce il dettaglio. JavaScript collega la scelta alla riga evidenziata e al risultato. CSS impagina codice e anteprima."
+    ],
+    "gap": [
+      "alert",
+      "Limite invisibile",
+      "Nessuna traccia",
+      "Per scoprire che la funzione manca nel motore dovevi esaminare i sorgenti della guida."
+    ],
+    "filter": [
+      "rule",
+      "Solo tecnica",
+      "Codici ammessi",
+      "La skill descrive il problema con un tema generico, categorie, soluzione e riuso. Non trascrive la richiesta né conserva il JSON mostrato."
+    ],
+    "log": [
+      "file",
+      "Osservazione",
+      "Un solo tema",
+      "La scheda json-preview raccoglie le evidenze distinte. Una seconda generazione identica lascia il file invariato."
+    ],
+    "proposal": [
+      "review",
+      "Candidata",
+      "Da valutare",
+      "Un componente nativo potrebbe mostrare il dato e il risultato nello stesso dettaglio, senza aggiungere codice per ogni guida."
+    ],
+    "owner": [
+      "user",
+      "Tu",
+      "Decidi",
+      "Solo il proprietario autorizza modifiche al motore e rilasci. Una proposta può essere accettata, rimandata o scartata."
+    ],
+    "gate": [
+      "lock",
+      "In attesa",
+      "Motore 1.8.0",
+      "Registrare una necessità non modifica le funzionalità grafiche. Anche il rilascio richiede approvazione esplicita."
+    ],
+    "reader": [
+      "user",
+      "Lettore",
+      "Giudizio esplicito",
+      "Il lettore sceglie un giudizio e il motivo più vicino alla sua esperienza. Può sempre chiudere senza condividere."
+    ],
+    "view": [
+      "machine",
+      "Vista attiva",
+      "Contesto locale",
+      "Il titolo aiuta a riconoscere il punto mentre leggi. Il codice conserva la posizione tecnica. Per esempio mappa-1-3.nodo-2.zoom-1 indica il secondo nodo della mappa #mappa-1-3 al primo livello di dettaglio."
+    ],
+    "code": [
+      "ticket",
+      "Codice",
+      "Sette campi",
+      "ps2 indica la versione 2 del formato di feedback. Seguono motore, skill, vista, aspetto, giudizio e posizione nella pagina. I codici ps1 restano validi senza posizione."
+    ],
+    "analysis": [
+      "review",
+      "Analisi",
+      "Su richiesta",
+      "Le evidenze sono raggruppate per tema e versione del motore. L’ordine di esame parte da perdite e regressioni. I risultati non sono voti o statistiche di utilizzo."
+    ],
+    "keep": [
+      "ok",
+      "Da preservare",
+      "Riscontro positivo",
+      "Se un elemento ha reso chiaro il flusso, controlla che la prossima iterazione lo mantenga."
+    ],
+    "issue": [
+      "alert",
+      "Da verificare",
+      "Difficoltà",
+      "Un giudizio negativo è un segnale da approfondire. Potrebbe dipendere dal contenuto, dalle istruzioni o dalla rappresentazione."
+    ],
+    "trial": [
+      "test",
+      "Seconda prova",
+      "Ipotesi di riuso",
+      "La scheda riguarda il Companion. Serve una prova separata nella guida per il team prima di concludere che le due skill hanno bisogno della stessa soluzione."
+    ]
+  },
+  "sources": {
+    "history": [
+      "Panoramica e installazione",
+      "../../README.md",
+      "Obiettivi, componenti ed esempi riproducibili."
+    ],
+    "c": [
+      "Istruzioni del Companion",
+      "../../skills/ai-companion/SKILL.md",
+      "Scelta delle viste, privacy ed estensioni."
+    ],
+    "p": [
+      "Istruzioni delle presentazioni",
+      "../../skills/presentazioni-interattive/SKILL.md",
+      "Pubblico, progressione, missioni e verifica."
+    ],
+    "core": [
+      "Nucleo comune",
+      "../../engine/core.py",
+      "Assemblaggio HTML, icone e scrittura atomica."
+    ],
+    "gfx": [
+      "Libreria visiva",
+      "../../engine/assets/graphics.js",
+      "Personaggi, messaggi e indicazioni sulle linee."
+    ],
+    "bc": [
+      "Generatore personale",
+      "../../engine/companion.py",
+      "Modalità, controlli ed estensioni."
+    ],
+    "bp": [
+      "Generatore di progetto",
+      "../../engine/presentation.py",
+      "Validazione delle scene e metadati."
+    ],
+    "base": [
+      "Formato base",
+      "../../skills/ai-companion/references/format.md",
+      "Scelte e destinatari."
+    ],
+    "rev": [
+      "Profilo review",
+      "../../skills/ai-companion/references/review.md",
+      "Gerarchie e limiti del laboratorio."
+    ],
+    "ver": [
+      "Versionamento",
+      "../../skills/presentazioni-interattive/references/versioni.md",
+      "Dati dichiarati e gestione degli aggiornamenti."
+    ],
+    "demo": [
+      "Prova la biblioteca",
+      "../../examples/guida.html",
+      "Apri Presentazione in fondo e cambia scena."
+    ],
+    "json": [
+      "Dati della biblioteca",
+      "../../skills/presentazioni-interattive/assets/guida.json",
+      "Esempio fittizio con due servizi."
+    ],
+    "js": [
+      "Regia della guida",
+      "../../engine/assets/presentation.js",
+      "Cronologia, ricezione e pause."
+    ],
+    "test": [
+      "Test delle presentazioni",
+      "../../tests/test_presentation.py",
+      "Validità, compatibilità e protezione degli interventi manuali."
+    ],
+    "par": [
+      "Confronto con la pagina di riferimento",
+      "../../tests/parity.cjs",
+      "Compara struttura, testi e percorsi in Chrome."
+    ],
+    "pilot": [
+      "Manutenzione di una guida",
+      "../../skills/presentazioni-interattive/references/versioni.md",
+      "Versioni della guida e dei servizi rappresentati."
+    ],
+    "full": [
+      "Simulazione del festival",
+      "../../examples/review-completa.html",
+      "Confronto tra tre strategie di coordinamento."
+    ],
+    "self": [
+      "Il JSON di questa pagina",
+      "architecture.json",
+      "Cerca jc e jp dentro actors, poi schema e storia dentro views."
+    ],
+    "generator": [
+      "Personalizzazione di questa guida",
+      "build.py",
+      "Il generatore locale aggiunge gli esempi interattivi sul JSON."
+    ],
+    "protocol": [
+      "Protocollo delle skill",
+      "../../learning/README.md",
+      "Quando e come registrare un segnale."
+    ],
+    "collector": [
+      "Raccolta locale",
+      "../../learning/collect.py",
+      "Codici consentiti, blocco delle scritture concorrenti e deduplicazione."
+    ],
+    "first": [
+      "Prima osservazione",
+      "../../learning/observations/json-preview.json",
+      "Scheda tecnica, senza contenuti della pagina."
+    ],
+    "candidate": [
+      "Ipotesi di componente",
+      "../../learning/proposals/json-preview.md",
+      "Proposta da valutare separatamente."
+    ],
+    "decisions": [
+      "Decisioni",
+      "../../learning/decisions/README.md",
+      "Perimetro delle autorizzazioni."
+    ],
+    "feedback": [
+      "Codice del feedback",
+      "../../learning/feedback.py",
+      "Temi, giudizi ammessi e controllo prima della registrazione."
+    ],
+    "widget": [
+      "Pannello offline",
+      "../../learning/feedback.js",
+      "La vista attiva aiuta il lettore a scegliere un motivo."
+    ],
+    "analysis": [
+      "Analisi delle opportunità",
+      "../../learning/analyze.py",
+      "Regole di confronto in sola lettura."
+    ],
+    "proof": [
+      "Prove del feedback",
+      "../../tests/test_feedback.py",
+      "Giudizi contrastanti, versioni e isolamento delle informazioni."
+    ],
+    "festival": [
+      "Dati del festival",
+      "../../examples/review-completa.json",
+      "Regole, personaggi e alternative del caso fittizio."
+    ]
+  },
+  "portraits": {
+    "Revisore": "alt"
+  },
+  "views": {
+    "schema": {
+      "layout": [
+        {
+          "label": "Insieme",
+          "icon": "global",
+          "heading": "Due percorsi, una base grafica",
+          "trade": "Una correzione grafica può servire entrambe le skill. Ciascuna mantiene i propri controlli e tempi di lettura.",
+          "nodes": [
+            [
+              "c",
+              "c",
+              1,
+              1,
+              3
+            ],
+            [
+              "p",
+              "p",
+              1,
+              4,
+              3
+            ],
+            [
+              "jc",
+              "jc",
+              2,
+              1,
+              3
+            ],
+            [
+              "jp",
+              "jp",
+              2,
+              4,
+              3
+            ],
+            [
+              "bc",
+              "bc",
+              3,
+              1,
+              3
+            ],
+            [
+              "bp",
+              "bp",
+              3,
+              4,
+              3
+            ],
+            [
+              "core",
+              "core",
+              4,
+              1,
+              6
+            ],
+            [
+              "hc",
+              "hc",
+              5,
+              1,
+              3
+            ],
+            [
+              "hp",
+              "hp",
+              5,
+              4,
+              3
+            ]
+          ],
+          "links": [
+            [
+              "c",
+              "jc",
+              "file"
+            ],
+            [
+              "p",
+              "jp",
+              "file"
+            ],
+            [
+              "jc",
+              "bc",
+              "file"
+            ],
+            [
+              "jp",
+              "bp",
+              "file"
+            ],
+            [
+              "bc",
+              "core",
+              "request"
+            ],
+            [
+              "bp",
+              "core",
+              "request"
+            ],
+            [
+              "core",
+              "hc",
+              "file"
+            ],
+            [
+              "core",
+              "hp",
+              "file"
+            ]
+          ],
+          "columns": 6
+        },
+        {
+          "label": "Personale",
+          "icon": "personal",
+          "heading": "Dalla domanda alla pagina privata",
+          "trade": "Puoi conservare tutti i dettagli utili a te. Prima di riusarli per il team occorre controllare fonti e riservatezza.",
+          "nodes": [
+            [
+              "me",
+              "me",
+              1,
+              1,
+              3
+            ],
+            [
+              "chat",
+              "chat",
+              1,
+              4,
+              3
+            ],
+            [
+              "c",
+              "c",
+              2,
+              1,
+              6
+            ],
+            [
+              "jc",
+              "jc",
+              3,
+              1,
+              6
+            ],
+            [
+              "bc",
+              "bc",
+              4,
+              1,
+              6
+            ],
+            [
+              "core",
+              "core",
+              5,
+              1,
+              6
+            ],
+            [
+              "hc",
+              "hc",
+              6,
+              1,
+              6
+            ]
+          ],
+          "links": [
+            [
+              "me",
+              "c",
+              "chat"
+            ],
+            [
+              "chat",
+              "c",
+              "chat"
+            ],
+            [
+              "c",
+              "jc",
+              "file"
+            ],
+            [
+              "jc",
+              "bc",
+              "file"
+            ],
+            [
+              "bc",
+              "core",
+              "request"
+            ],
+            [
+              "core",
+              "hc",
+              "file"
+            ]
+          ],
+          "columns": 6
+        },
+        {
+          "label": "Team",
+          "icon": "team",
+          "heading": "Dal progetto alla guida autonoma",
+          "trade": "La guida spiega il contesto da zero. Chi la mantiene deve verificare il contenuto quando cambia il progetto.",
+          "nodes": [
+            [
+              "team",
+              "team",
+              1,
+              1,
+              3
+            ],
+            [
+              "src",
+              "src",
+              1,
+              4,
+              3
+            ],
+            [
+              "p",
+              "p",
+              2,
+              1,
+              6
+            ],
+            [
+              "jp",
+              "jp",
+              3,
+              1,
+              6
+            ],
+            [
+              "bp",
+              "bp",
+              4,
+              1,
+              6
+            ],
+            [
+              "core",
+              "core",
+              5,
+              1,
+              6
+            ],
+            [
+              "hp",
+              "hp",
+              6,
+              1,
+              6
+            ]
+          ],
+          "links": [
+            [
+              "team",
+              "p",
+              "request"
+            ],
+            [
+              "src",
+              "p",
+              "request"
+            ],
+            [
+              "p",
+              "jp",
+              "file"
+            ],
+            [
+              "jp",
+              "bp",
+              "file"
+            ],
+            [
+              "bp",
+              "core",
+              "request"
+            ],
+            [
+              "core",
+              "hp",
+              "file"
+            ]
+          ],
+          "columns": 6
+        }
+      ],
+      "cases": [
+        {
+          "label": "Panoramica",
+          "question": "Vuoi capire una decisione o insegnarla ai colleghi? Scegli un percorso. Tocca i personaggi per scoprire che cosa fanno.",
+          "outcomes": [
+            {
+              "summary": "Due skill, un motore",
+              "text": "La skill è una serie di istruzioni per l’agente. Il motore è il codice che trasforma i contenuti in una pagina. Segui i due rami dall’alto. Si incontrano nel motore e producono pagine indipendenti.",
+              "notice": [
+                "ok",
+                "Il motore gira in locale quando generi la pagina."
+              ],
+              "status": {
+                "core": "ok"
+              }
+            },
+            {
+              "summary": "Capire una review",
+              "text": "Parti dalla tua domanda. L’assistente recupera le alternative e le prove, poi organizza la lettura in una pagina privata come questa.",
+              "notice": [
+                "ok",
+                "Il lettore sei tu."
+              ],
+              "status": {
+                "hc": "ok"
+              }
+            },
+            {
+              "summary": "Formare un collega",
+              "text": "Parti dalle fonti del progetto e dalle esigenze del pubblico. La guida si legge anche senza la chat e senza l’agente.",
+              "notice": [
+                "ok",
+                "Il risultato può accompagnare il progetto."
+              ],
+              "status": {
+                "hp": "ok"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Cambia un servizio",
+          "question": "Esempio ipotetico. Il catalogo della biblioteca ora consente due prenotazioni. La guida ne promette ancora una sola.",
+          "outcomes": [
+            {
+              "summary": "La guida è superata",
+              "text": "Una pagina personale può documentare la vecchia decisione. La guida che descrive il presente deve riallineare la scena interessata.",
+              "notice": [
+                "danger",
+                "Il motore non rileva da solo la contraddizione."
+              ],
+              "status": {
+                "hp": "alert",
+                "p": "wait",
+                "hc": "idle"
+              },
+              "returns": [
+                [
+                  "hp",
+                  "p",
+                  "alert",
+                  "Rivedere la prenotazione descritta"
+                ]
+              ]
+            },
+            {
+              "summary": "Conserva il contesto",
+              "text": "La vecchia review racconta una decisione datata. Se la riprendi oggi, ricontrolla il catalogo prima di riutilizzare le conclusioni.",
+              "notice": [
+                "wait",
+                "Distingui lo storico dallo stato attuale."
+              ],
+              "status": {
+                "chat": "wait"
+              }
+            },
+            {
+              "summary": "Correggi scena ed esito",
+              "text": "Verifica la nuova regola. Aggiorna il registro simulato, le risposte corrette e le versioni dichiarate. Riprova il percorso.",
+              "notice": [
+                "danger",
+                "Intervento da concordare secondo le regole del team."
+              ],
+              "status": {
+                "hp": "alert",
+                "jp": "wait"
+              },
+              "returns": [
+                [
+                  "hp",
+                  "jp",
+                  "review",
+                  "La scena non corrisponde al catalogo"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Cambia la grafica",
+          "question": "Il robot di revisione è poco riconoscibile. Cosa succede se correggiamo il disegno condiviso?",
+          "outcomes": [
+            {
+              "summary": "Una modifica alla libreria",
+              "text": "Entrambi i generatori possono incorporare il nuovo disegno. Gli HTML già distribuiti conservano quello precedente.",
+              "notice": [
+                "wait",
+                "Rigenera solo le pagine da aggiornare."
+              ],
+              "status": {
+                "core": "ok",
+                "hc": "wait",
+                "hp": "wait"
+              }
+            },
+            {
+              "summary": "Riusa i dati privati",
+              "text": "Rigenera dal JSON, il file con i contenuti. Controlla che il nuovo disegno rimanga leggibile nello schema.",
+              "notice": [
+                "ok",
+                "Puoi mantenere le viste già presenti."
+              ],
+              "status": {
+                "jc": "ok",
+                "hc": "ok"
+              }
+            },
+            {
+              "summary": "Verifica la guida",
+              "text": "Rigenera e prova la scena nel browser. Il cambio di disegno non impone una nuova versione del catalogo.",
+              "notice": [
+                "ok",
+                "La versione del motore segue il generatore."
+              ],
+              "status": {
+                "core": "ok",
+                "hp": "ok"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Dalla chat al team",
+          "question": "Hai scelto una soluzione dopo una review. Puoi consegnare ai colleghi la pagina privata così com’è?",
+          "outcomes": [
+            {
+              "summary": "Serve un passaggio editoriale",
+              "text": "La review contiene ipotesi e informazioni private. Ricostruisci la guida dalle fonti verificate. La trasformazione assistita è un’idea per una versione futura.",
+              "notice": [
+                "wait",
+                "Nessun trasferimento automatico tra i rami."
+              ],
+              "status": {
+                "hc": "wait",
+                "jp": "wait"
+              }
+            },
+            {
+              "summary": "Proteggi il materiale",
+              "text": "Il file può includere nomi e percorsi locali anche negli approfondimenti. Conserva la review personale nella sua cartella.",
+              "notice": [
+                "danger",
+                "Evita di inoltrare il file privato."
+              ],
+              "status": {
+                "hc": "alert"
+              }
+            },
+            {
+              "summary": "Riparti dal progetto",
+              "text": "Riusa solo esempi autorizzati. Verifica ciò che è davvero implementato e spiega le proposte come tali.",
+              "notice": [
+                "ok",
+                "La guida resta indipendente dalla chat."
+              ],
+              "status": {
+                "src": "ok",
+                "hp": "ok"
+              }
+            }
+          ]
+        }
+      ],
+      "title": "Due skill, un motore grafico",
+      "conclusion": "Apri la lettura guidata per seguire un esempio e provare le due pagine reali.",
+      "why": "Dove si incontrano i due percorsi?",
+      "detail": "Il disegno riassume dipendenze logiche. Ogni skill richiama il proprio programma Python. Entrambi usano engine/core.py e la libreria di disegno graphics.js. Ogni pagina incorpora una copia delle risorse che le servono. Nessun server centrale riceve i due documenti.",
+      "refs": [
+        "history",
+        "c",
+        "p",
+        "core",
+        "gfx",
+        "ver",
+        "demo",
+        "full",
+        "base",
+        "self",
+        "json"
+      ]
+    },
+    "storia": [
+      {
+        "chapter": "Scopo",
+        "title": "La stessa domanda ha due lettori",
+        "text": "Dopo una review vuoi ricordare perché avete scelto una soluzione. Un nuovo collega vuole sapere come usarla. Il punto di partenza cambia.",
+        "why": "Quali dettagli conservare?",
+        "detail": "La pagina personale ricostruisce anche i dubbi. Una guida di progetto esplicita ciò che il collega deve conoscere, con esempi condivisibili e una distinzione chiara tra comportamento reale e proposta.",
+        "refs": [
+          "c",
+          "p"
+        ],
+        "variants": [
+          {
+            "label": "Per te",
+            "caption": "La conversazione conserva il perché della decisione.",
+            "columns": [
+              [
+                "chat"
+              ],
+              [
+                "c"
+              ],
+              [
+                "hc"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "chat",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Per il team",
+            "caption": "Le fonti del progetto spiegano ciò che il lettore può fare oggi.",
+            "columns": [
+              [
+                "src"
+              ],
+              [
+                "p"
+              ],
+              [
+                "hp"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Scopo",
+        "title": "Perché tenere due skill?",
+        "text": "Una sola regola per ogni pubblico rischia di esporre contesto privato. Due motori separati obbligherebbero a mantenere due volte gli stessi disegni.",
+        "why": "Che cosa abbiamo separato?",
+        "detail": "Confronto di progetto. I primi due schemi illustrano alternative concettuali. Quello scelto mantiene indipendenti istruzioni, dati e regia. Si riusano libreria grafica e strumenti di generazione. Il risparmio di token non è stato misurato.",
+        "refs": [
+          "c",
+          "p",
+          "core"
+        ],
+        "variants": [
+          {
+            "label": "Un solo percorso",
+            "caption": "Con un flusso indistinto diventa facile confondere le destinazioni.",
+            "columns": [
+              [
+                "chat",
+                "src"
+              ],
+              [
+                "ai"
+              ],
+              [
+                "hc",
+                "hp"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ],
+              [
+                2,
+                3,
+                "file",
+                false
+              ],
+              [
+                2,
+                4,
+                "file",
+                false
+              ]
+            ],
+            "notice": [
+              "wait",
+              "Controllare cosa può uscire dalla chat."
+            ]
+          },
+          {
+            "label": "Due soluzioni isolate",
+            "caption": "Se ciascuna copiasse la grafica, una correzione andrebbe ripetuta.",
+            "columns": [
+              [
+                "c",
+                "p"
+              ],
+              [
+                "bc",
+                "bp"
+              ],
+              [
+                "hc",
+                "hp"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "file",
+                false
+              ],
+              [
+                1,
+                3,
+                "file",
+                false
+              ],
+              [
+                2,
+                4,
+                "file",
+                false
+              ],
+              [
+                3,
+                5,
+                "file",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Scelta attuale",
+            "caption": "Due generatori usano lo stesso nucleo. Ogni esecuzione produce una sola pagina.",
+            "columns": [
+              [
+                "bc",
+                "bp"
+              ],
+              [
+                "core"
+              ],
+              [
+                "hc",
+                "hp"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "request",
+                false
+              ],
+              [
+                1,
+                2,
+                "request",
+                false
+              ],
+              [
+                2,
+                3,
+                "file",
+                false
+              ],
+              [
+                2,
+                4,
+                "file",
+                false
+              ]
+            ],
+            "notice": [
+              "ok",
+              "Il codice comune si mantiene in un punto."
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Scopo",
+        "title": "La lezione della 0.8",
+        "text": "La prima dimostrazione della 1.0 mostrava solo una parte della review. Il lettore vedeva il conflitto, ma faticava a capire l’architettura che lo causava.",
+        "why": "Perché la 1.1 ha introdotto il profilo review?",
+        "detail": "La 0.8 aveva mostrato il valore del dialogo fra autori. La 1.0 separava grafica e dati. Con la 1.1 si recuperano gerarchie e varianti. Ora la prima vista orienta il lettore e le altre conservano il ragionamento. Il formato base resta adatto a dubbi circoscritti.",
+        "refs": [
+          "history",
+          "rev",
+          "full"
+        ],
+        "variants": [
+          {
+            "label": "Esempio ridotto",
+            "caption": "Un singolo caso non basta a spiegare una decisione architetturale.",
+            "columns": [
+              [
+                "chat"
+              ],
+              [
+                "jc"
+              ],
+              [
+                "warn"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "alert",
+                true
+              ]
+            ],
+            "notice": [
+              "danger",
+              "La causa rischia di sparire."
+            ]
+          },
+          {
+            "label": "Lettura progressiva",
+            "caption": "Mostra prima i ruoli, poi segui gli eventi. Le prove si aprono su richiesta.",
+            "columns": [
+              [
+                "chat"
+              ],
+              [
+                "map",
+                "story"
+              ],
+              [
+                "hc"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "file",
+                false
+              ],
+              [
+                0,
+                2,
+                "file",
+                false
+              ],
+              [
+                1,
+                3,
+                "file",
+                false
+              ],
+              [
+                2,
+                3,
+                "file",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Motore",
+        "title": "Dove vivono le due skill?",
+        "text": "Nel repository trovi due cartelle di istruzioni e un motore. Gli agenti raggiungono le cartelle tramite un collegamento locale.",
+        "why": "Che cosa viene installato?",
+        "detail": "Le istruzioni stanno nella cartella skills del repository, il motore in engine. Nella cartella dell’agente basta un collegamento a ciascuna skill. Muovere soltanto una cartella della skill romperebbe il percorso verso il motore. Le guide finite possono invece essere spostate da sole.",
+        "refs": [
+          "history",
+          "c",
+          "p"
+        ],
+        "variants": [
+          {
+            "label": "Sul tuo computer",
+            "caption": "Puoi richiamare separatamente ai-companion e presentazioni-interattive.",
+            "columns": [
+              [
+                "pers"
+              ],
+              [
+                "c",
+                "p"
+              ],
+              [
+                "ai"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "git",
+                false
+              ],
+              [
+                0,
+                2,
+                "git",
+                false
+              ],
+              [
+                1,
+                3,
+                "request",
+                false
+              ],
+              [
+                2,
+                3,
+                "request",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Motore",
+        "title": "Chi scrive la storia?",
+        "text": "L’agente scrive i contenuti in un file di testo chiamato JSON. Tocca «Dati privati» o passa a «Guida» e tocca «Dati guida» per vedere come una riga cambia la pagina.",
+        "why": "Perché due formati dati?",
+        "detail": "Nel Companion il campo views raccoglie le viste da esplorare. Questa stessa pagina usa il profilo review con una mappa, attori, fonti e passi guidati. Nella guida di progetto nodes definisce i personaggi e scenes ordina gli eventi. Ogni generatore cerca campi diversi. Il browser legge una copia incorporata nella pagina, quindi cambiare il JSON richiede una nuova generazione. Per leggere basta il file HTML. Per aggiornare conviene conservare anche il JSON.",
+        "refs": [
+          "base",
+          "rev",
+          "json",
+          "self",
+          "demo",
+          "generator"
+        ],
+        "variants": [
+          {
+            "label": "Review",
+            "caption": "Ogni conclusione deve avere una vista o un dettaglio raggiungibile.",
+            "columns": [
+              [
+                "chat"
+              ],
+              [
+                "ai"
+              ],
+              [
+                "jc"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "chat",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Guida",
+            "caption": "Ogni passaggio deve avere un effetto osservabile per il collega.",
+            "columns": [
+              [
+                "src"
+              ],
+              [
+                "ai"
+              ],
+              [
+                "jp"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Motore",
+        "title": "Come nasce un file autonomo?",
+        "text": "Il comando build.py della skill avvia il generatore Python. Prima controlla i dati. Poi il nucleo inserisce contenuti e codice in una pagina HTML che il browser può aprire offline.",
+        "why": "Cosa protegge la rigenerazione?",
+        "detail": "Il generatore scrive prima un file temporaneo. Un’impronta del contenuto permette di riconoscere una pagina modificata a mano e fermarsi prima di sovrascriverla. Serve contro le sovrascritture accidentali. Per le personalizzazioni conserva il sorgente originale.",
+        "refs": [
+          "bc",
+          "bp",
+          "core",
+          "test"
+        ],
+        "variants": [
+          {
+            "label": "Percorso privato",
+            "caption": "companion.py sceglie le viste e i moduli richiesti.",
+            "columns": [
+              [
+                "jc"
+              ],
+              [
+                "bc"
+              ],
+              [
+                "core"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "request",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Percorso condiviso",
+            "caption": "presentation.py verifica nodi, scelte e riferimenti ai servizi.",
+            "columns": [
+              [
+                "jp"
+              ],
+              [
+                "bp"
+              ],
+              [
+                "core"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "request",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Errore simulato",
+            "caption": "Se una scena cita un servizio assente dal suo elenco, il programma si ferma.",
+            "columns": [
+              [
+                "jp"
+              ],
+              [
+                "bp"
+              ],
+              [
+                "warn"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "alert",
+                true
+              ]
+            ],
+            "notice": [
+              "danger",
+              "Correggi il riferimento prima di generare."
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Motore",
+        "title": "Cosa si muove nel browser?",
+        "text": "La libreria grafica disegna persone, robot e simboli. Due regie distinte decidono quando inviare il messaggio, fermarsi o mostrare il risultato.",
+        "why": "Che cosa significa motore comune?",
+        "detail": "graphics.js contiene disegni vettoriali e funzioni per i messaggi. La review sceglie i moduli per mappa, luoghi, livelli e percorso. La guida usa presentation.js e il suo modello HTML. Un motore comune non rende intercambiabili tutte le interazioni.",
+        "refs": [
+          "gfx",
+          "bc",
+          "js"
+        ],
+        "variants": [
+          {
+            "label": "Grafica in comune",
+            "caption": "Il lettore riceve una pagina completa. Per consultarla non avvia Python né un agente.",
+            "columns": [
+              [
+                "gfx"
+              ],
+              [
+                "lib",
+                "show"
+              ],
+              [
+                "hc",
+                "hp"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "file",
+                false
+              ],
+              [
+                0,
+                2,
+                "file",
+                false
+              ],
+              [
+                1,
+                3,
+                "file",
+                false
+              ],
+              [
+                2,
+                4,
+                "file",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Companion",
+        "title": "Da quale vista cominciare?",
+        "text": "L’obiettivo guida l’ingresso. Per un termine basta una spiegazione essenziale. Per una decisione complessa possono servire più viste complementari.",
+        "why": "Come funzionano le modalità?",
+        "detail": "Nel formato base auto seleziona la vista principale e al massimo una complementare. Nel profilo review conserva tutte quelle preparate, comprese la mappa dei luoghi e quella a livelli. Completo apre tutte le viste presenti nei dati. La modalità seleziona ciò che è stato scritto, non inventa il contenuto mancante.",
+        "refs": [
+          "c",
+          "base",
+          "rev"
+        ],
+        "variants": [
+          {
+            "label": "Schema",
+            "caption": "Chi fa cosa? Confronta ruoli, dipendenze e conseguenze a parità di scenario.",
+            "columns": [
+              [
+                "c"
+              ],
+              [
+                "map"
+              ],
+              [
+                "hc"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "request",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Storia",
+            "caption": "Perché è successo? Un passaggio alla volta ricostruisce il flusso.",
+            "columns": [
+              [
+                "c"
+              ],
+              [
+                "story"
+              ],
+              [
+                "hc"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "request",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Simula",
+            "caption": "Che cosa cambia se scelgo diversamente? Il formato base può condurre a finali distinti.",
+            "columns": [
+              [
+                "c"
+              ],
+              [
+                "sim"
+              ],
+              [
+                "hc"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "hand",
+                false
+              ],
+              [
+                1,
+                2,
+                "ok",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Companion",
+        "title": "Prova lo zoom su questa scena",
+        "text": "Tocca la mappa. Leggi la funzione, entra nel dettaglio e apri le fonti. Puoi poi tornare alla stessa scena.",
+        "why": "Quanto è generale il laboratorio?",
+        "detail": "Nella review del festival puoi consegnare tre ticket, vedere un successo indipendente e seguire il dialogo quando due regole entrano in conflitto. Confronti A, B e C e provi due risoluzioni. Il laboratorio richiede proprio questa struttura. Apri la review personale tra le fonti per provarlo.",
+        "refs": [
+          "full",
+          "rev"
+        ],
+        "variants": [
+          {
+            "label": "Dal quadro alle prove",
+            "caption": "Tre livelli di zoom separano elemento, ragionamento e fonti. La simulazione è nell’esempio del festival.",
+            "columns": [
+              [
+                "map"
+              ],
+              [
+                "story"
+              ],
+              [
+                "sim"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "review",
+                false
+              ],
+              [
+                1,
+                2,
+                "hand",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Companion",
+        "title": "Come riprendi il filo?",
+        "text": "Esplora prepara una richiesta con la posizione corrente. Sei tu a copiarla nella chat. L’assistente può aggiungere una vista oppure approfondire solo quella selezionata.",
+        "why": "Quali dati restano disponibili?",
+        "detail": "La pagina e il JSON restano locali. --include mostra una vista esistente, --extend aggiunge dati evitando collisioni. Per una nota di memoria serve una richiesta esplicita. Nessun aggiornamento avviene in background.",
+        "refs": [
+          "c",
+          "bc"
+        ],
+        "variants": [
+          {
+            "label": "Ritorno alla chat",
+            "caption": "Il browser non invia nulla da solo.",
+            "columns": [
+              [
+                "hc"
+              ],
+              [
+                "exp"
+              ],
+              [
+                "me"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "request",
+                false
+              ],
+              [
+                1,
+                2,
+                "hand",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Nuova edizione",
+            "caption": "Conserva i dati e rigenera per mantenere le viste pubblicate.",
+            "columns": [
+              [
+                "me"
+              ],
+              [
+                "ai"
+              ],
+              [
+                "jc"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "chat",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Guida",
+        "title": "Una biblioteca, due promesse",
+        "text": "Esempio fittizio. Due lettori chiedono l’ultima copia. Se due colleghi consultano lo stesso registro prima di aggiornarlo, entrambi possono promettere il libro.",
+        "why": "Come si insegna un cambiamento?",
+        "detail": "La guida ripete lo stesso caso prima e dopo la proposta. Distingue sempre una simulazione dal comportamento già adottato. Qui la coda stabilisce l’ordine e il catalogo riserva la copia. Serve ancora verificare nella realtà le richieste simultanee.",
+        "refs": [
+          "demo",
+          "json",
+          "p"
+        ],
+        "variants": [
+          {
+            "label": "Prima",
+            "caption": "Due promesse per una copia.",
+            "columns": [
+              [
+                "me",
+                "human"
+              ],
+              [
+                "cat"
+              ],
+              [
+                "warn"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "request",
+                false
+              ],
+              [
+                1,
+                2,
+                "request",
+                false
+              ],
+              [
+                2,
+                3,
+                "alert",
+                true
+              ]
+            ],
+            "notice": [
+              "danger",
+              "Il secondo lettore rischia un viaggio inutile."
+            ]
+          },
+          {
+            "label": "Proposta",
+            "caption": "La prima richiesta ottiene la prenotazione. La seconda può attendere.",
+            "columns": [
+              [
+                "me",
+                "human"
+              ],
+              [
+                "queue"
+              ],
+              [
+                "cat"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "ticket",
+                false
+              ],
+              [
+                1,
+                2,
+                "ticket",
+                false
+              ],
+              [
+                2,
+                3,
+                "file",
+                false
+              ]
+            ],
+            "notice": [
+              "ok",
+              "Il risultato è simulato."
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Guida",
+        "title": "La guida aspetta la tua decisione",
+        "text": "Il registro dice che la copia è riservata. Nei panni della bibliotecaria puoi confermare il ritiro o proporre l’attesa. Apri la biblioteca dalle fonti per provare.",
+        "why": "Quali interazioni sono già disponibili?",
+        "detail": "Avanzamento manuale o automatico, pausa, ispezione, ritorno e riavvio. La regia si ferma sulla decisione e ricostruisce il registro tornando indietro. Ogni scena mostra uno scambio. La scelta corretta è una sola, le altre danno feedback e permettono di riprovare.",
+        "refs": [
+          "demo",
+          "js",
+          "bp"
+        ],
+        "variants": [
+          {
+            "label": "Prometti il ritiro",
+            "caption": "La scelta contraddice il registro. La guida spiega il problema e consente di riprovare.",
+            "columns": [
+              [
+                "cat"
+              ],
+              [
+                "human"
+              ],
+              [
+                "warn"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "alert",
+                true
+              ]
+            ],
+            "notice": [
+              "danger",
+              "Non si avanza."
+            ]
+          },
+          {
+            "label": "Proponi l’attesa",
+            "caption": "Il registro conserva la prenotazione di A e registra la proposta a B.",
+            "columns": [
+              [
+                "cat"
+              ],
+              [
+                "human"
+              ],
+              [
+                "me"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "chat",
+                false
+              ]
+            ],
+            "notice": [
+              "ok",
+              "La guida consente di continuare."
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Versioni",
+        "title": "Tre numeri, tre domande",
+        "text": "Apri la sezione in fondo alla guida della biblioteca. Motore, edizione e servizi possono evolvere con tempi diversi.",
+        "why": "Chi assegna le versioni?",
+        "detail": "Il motore legge engine/VERSION. Chi cura la guida indica release.version e l’elenco release.services usando fonti attendibili. L’elenco services della scena richiama nomi già dichiarati. Si possono omettere i dati sconosciuti. I valori della biblioteca sono dimostrativi.",
+        "refs": [
+          "ver",
+          "json",
+          "demo",
+          "bp"
+        ],
+        "variants": [
+          {
+            "label": "Chi ha generato la pagina?",
+            "caption": "Motore 1.8.0. Il dato viene incorporato quando si genera la guida.",
+            "columns": [
+              [
+                "ver"
+              ],
+              [
+                "bp"
+              ],
+              [
+                "hp"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "git",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Quale guida sto leggendo?",
+            "caption": "Edizione 1.0.0 della guida. Il numero non deriva dal motore.",
+            "columns": [
+              [
+                "guide"
+              ],
+              [
+                "jp"
+              ],
+              [
+                "hp"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "git",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Quali servizi descrive?",
+            "caption": "Nella scena 3 compaiono Catalogo 2.3.0 e Coda 1.1.0-beta.2. In altre scene cambia il sottoinsieme.",
+            "columns": [
+              [
+                "cat",
+                "queue"
+              ],
+              [
+                "book"
+              ],
+              [
+                "hp"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "git",
+                false
+              ],
+              [
+                1,
+                2,
+                "git",
+                false
+              ],
+              [
+                2,
+                3,
+                "file",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Versioni",
+        "title": "Cambia la regola del catalogo",
+        "text": "Esempio ipotetico. Ora due copie possono essere prenotate. Il file supera i controlli tecnici, ma la vecchia conclusione potrebbe essere falsa.",
+        "why": "Come si corregge una guida?",
+        "detail": "Confronta le condizioni effettive e lo stato distribuito. Rivedi le scene interessate, aggiorna i riferimenti verificati e riprova ogni scelta. Conserva sorgente e pagina nel progetto. Una semplice ottimizzazione senza effetti sul comportamento potrebbe non richiedere alcuna modifica visiva.",
+        "refs": [
+          "ver",
+          "bp",
+          "test"
+        ],
+        "variants": [
+          {
+            "label": "Controllo formale",
+            "caption": "--check convalida i dati senza scrivere. Non legge il codice del catalogo.",
+            "columns": [
+              [
+                "jp"
+              ],
+              [
+                "check"
+              ],
+              [
+                "hp"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "test",
+                false
+              ]
+            ],
+            "notice": [
+              "wait",
+              "Una guida valida può raccontare una regola superata."
+            ]
+          },
+          {
+            "label": "Revisione del significato",
+            "caption": "Il revisore verifica cosa cambia per il lettore e corregge l’esito se necessario.",
+            "columns": [
+              [
+                "src"
+              ],
+              [
+                "human"
+              ],
+              [
+                "jp"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "review",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Versioni",
+        "title": "Chi decide quando intervenire?",
+        "text": "Il team può includere l’impatto su test, documenti, changelog e guide nei criteri condivisi di completamento. Le skill personali restano strumenti facoltativi.",
+        "why": "Chi stabilisce quando aggiornare le guide?",
+        "detail": "Ogni gruppo decide come verificare le guide e quali modifiche includere nella revisione. Le skill forniscono gli strumenti per rappresentare i cambiamenti.",
+        "refs": [
+          "ver",
+          "pilot",
+          "p"
+        ],
+        "variants": [
+          {
+            "label": "Governance",
+            "caption": "Il team stabilisce le responsabilità e conserva la storia del progetto.",
+            "columns": [
+              [
+                "rules"
+              ],
+              [
+                "human"
+              ],
+              [
+                "repo"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "review",
+                false
+              ],
+              [
+                1,
+                2,
+                "git",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Strumento",
+            "caption": "Il collega può usare questa skill, una propria o intervenire sul sorgente.",
+            "columns": [
+              [
+                "human"
+              ],
+              [
+                "p"
+              ],
+              [
+                "hp"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "request",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Evidenze",
+        "title": "Che cosa abbiamo verificato?",
+        "text": "La 1.2 ha estratto il motore. La 1.3 ha integrato le guide. La 1.4 ha aggiunto le versioni. Per sapere cosa è rimasto intatto servono prove diverse.",
+        "why": "Cosa misurano i test?",
+        "detail": "Il test confronta la copia del festival con la pagina rigenerata a 1280 e 360 pixel. Verifica 7 capitoli, 12 mappe e 38 viste. Per valutare la chiarezza serve anche il giudizio del lettore.",
+        "refs": [
+          "history",
+          "par",
+          "test",
+          "full"
+        ],
+        "variants": [
+          {
+            "label": "Contenuto",
+            "caption": "Il confronto automatico intercetta scene o messaggi persi. Il lettore valuta la chiarezza.",
+            "columns": [
+              [
+                "hc"
+              ],
+              [
+                "check"
+              ],
+              [
+                "human"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "test",
+                false
+              ],
+              [
+                1,
+                2,
+                "review",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Interazioni",
+            "caption": "La guida della biblioteca prova errore, recupero, cronologia e pausa. Non copre un gioco multi-ruolo.",
+            "columns": [
+              [
+                "hp"
+              ],
+              [
+                "check"
+              ],
+              [
+                "human"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "test",
+                false
+              ],
+              [
+                1,
+                2,
+                "review",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Evidenze",
+        "title": "Cosa resta da fare?",
+        "text": "Oggi puoi comprendere una review e costruire una guida separata. Il passaggio tra le due richiede ancora lavoro editoriale.",
+        "why": "Che cosa resta da dimostrare?",
+        "detail": "La conversione richiede una selezione delle fonti adatte al pubblico. Per validare le esperienze più complesse servono prove con più ruoli e percorsi alternativi.",
+        "refs": [
+          "full",
+          "festival",
+          "demo",
+          "p"
+        ],
+        "variants": [
+          {
+            "label": "Conversione proposta",
+            "caption": "Rivedere fonti, nomi, autorizzazioni e contesto prima di realizzare una guida per il team.",
+            "columns": [
+              [
+                "hc"
+              ],
+              [
+                "human"
+              ],
+              [
+                "hp"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "review",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ]
+            ],
+            "notice": [
+              "wait",
+              "Conversione non ancora disponibile."
+            ]
+          },
+          {
+            "label": "2.0 proposta",
+            "caption": "Confrontare la review personale e la guida della biblioteca con le rispettive esperienze di riferimento.",
+            "columns": [
+              [
+                "hc",
+                "hp"
+              ],
+              [
+                "check"
+              ],
+              [
+                "future"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "test",
+                false
+              ],
+              [
+                1,
+                2,
+                "test",
+                false
+              ],
+              [
+                2,
+                3,
+                "wait",
+                false
+              ]
+            ],
+            "notice": [
+              "wait",
+              "La parità completa con le missioni a più ruoli resta da verificare."
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Raccolta",
+        "title": "Chi scopre il limite?",
+        "text": "Prova le due versioni. Vuoi cambiare un campo JSON e vedere subito l’effetto sulla pagina. In entrambi i casi funziona. Che cosa rimane dopo?",
+        "why": "Perché serve codice aggiuntivo?",
+        "detail": "Il profilo review non offre un campo per sincronizzare il codice e la sua anteprima. La guida usa un adattamento locale. Il disegno animato mostra cosa succede durante la generazione. Leggere la pagina non produce osservazioni.",
+        "refs": [
+          "generator",
+          "first",
+          "protocol"
+        ],
+        "variants": [
+          {
+            "label": "Prima · 1.4",
+            "caption": "La pagina funziona. Per capire che hai pagato il costo di una personalizzazione devi indagare tu.",
+            "columns": [
+              [
+                "preview"
+              ],
+              [
+                "adapt"
+              ],
+              [
+                "gap"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "request",
+                false
+              ],
+              [
+                1,
+                2,
+                "alert",
+                true
+              ]
+            ],
+            "notice": [
+              "danger",
+              "Il prossimo autore rischia di rifare lo stesso lavoro."
+            ]
+          },
+          {
+            "label": "Ora · 1.5",
+            "caption": "Se chiedi di registrare il limite, l’agente lo annota con --observe. Poi ritrovi il caso senza leggere il codice.",
+            "columns": [
+              [
+                "preview"
+              ],
+              [
+                "adapt"
+              ],
+              [
+                "log"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "request",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ]
+            ],
+            "notice": [
+              "ok",
+              "La scheda resta sul tuo dispositivo, fuori da git."
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Raccolta",
+        "title": "Che cosa viene salvato?",
+        "text": "La skill riconosce un segnale e lo traduce in una descrizione tecnica. Prova a generare la stessa pagina una seconda volta.",
+        "why": "Chi riconosce i segnali?",
+        "detail": "Su tua richiesta l’agente annota feedback espliciti, contenuti persi, regressioni e dubbi sulle istruzioni. Il generatore non registra nulla da solo. Nessun programma legge la conversazione in background. La scheda è indicizzata per tema.",
+        "refs": [
+          "collector",
+          "protocol",
+          "first"
+        ],
+        "variants": [
+          {
+            "label": "1 · Individua",
+            "caption": "Dal Companion o dalle presentazioni, l’agente riconosce un limite oppure un dettaglio utile da preservare.",
+            "columns": [
+              [
+                "c",
+                "p"
+              ],
+              [
+                "ai"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "review",
+                false
+              ],
+              [
+                1,
+                2,
+                "review",
+                false
+              ]
+            ],
+            "notice": [
+              "ok",
+              "Le due skill usano lo stesso protocollo."
+            ]
+          },
+          {
+            "label": "2 · Filtra",
+            "caption": "Restano esigenza, limite, motore, skill, soluzione e possibilità di riuso. Chat e dati del progetto restano fuori.",
+            "columns": [
+              [
+                "ai"
+              ],
+              [
+                "filter"
+              ],
+              [
+                "log"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "review",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ]
+            ],
+            "notice": [
+              "ok",
+              "Per questo caso il riuso è possibile in entrambe le skill."
+            ]
+          },
+          {
+            "label": "3 · Ripeti",
+            "caption": "La chiave json-preview porta direttamente alla scheda. Se le evidenze coincidono il file resta invariato.",
+            "columns": [
+              [
+                "adapt"
+              ],
+              [
+                "filter"
+              ],
+              [
+                "log"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "test",
+                false
+              ],
+              [
+                1,
+                2,
+                "ok",
+                false
+              ]
+            ],
+            "notice": [
+              "ok",
+              "Sempre una scheda, anche dopo più prove."
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Raccolta",
+        "title": "Chi cambia il motore?",
+        "text": "La raccolta si ferma alla scheda. La proposta di anteprima nasce dalla tua richiesta di valutarla. Apri le fonti per confrontare i due documenti.",
+        "why": "Quando diventa una funzione?",
+        "detail": "Una proposta richiede valutazione e una decisione esplicita. Servono autorizzazioni per cambiare il motore e per rilasciarlo. Le regole di lavoro dei team restano nei rispettivi progetti. La 1.6 aggiunge l’analisi su richiesta. Il catalogo dei componenti è previsto in una versione futura.",
+        "refs": [
+          "first",
+          "candidate",
+          "decisions",
+          "history"
+        ],
+        "variants": [
+          {
+            "label": "Dal fatto all’idea",
+            "caption": "La soluzione riutilizzabile potrebbe collegare un campo ai suoi effetti visivi in entrambe le skill.",
+            "columns": [
+              [
+                "log"
+              ],
+              [
+                "proposal"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "review",
+                false
+              ]
+            ],
+            "notice": [
+              "wait",
+              "È una candidata, ancora da valutare."
+            ]
+          },
+          {
+            "label": "La tua decisione",
+            "caption": "Puoi chiedere una prova, rimandare o scartare. Questo esempio si ferma prima di qualunque modifica grafica condivisa.",
+            "columns": [
+              [
+                "proposal"
+              ],
+              [
+                "owner"
+              ],
+              [
+                "gate"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "hand",
+                false
+              ],
+              [
+                1,
+                2,
+                "lock",
+                true
+              ]
+            ],
+            "notice": [
+              "wait",
+              "Nessun rilascio automatico."
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Feedback",
+        "title": "Quale parte ti ha aiutato?",
+        "text": "Apri Feedback. Scegli Problema se qualcosa non funziona, Idea per un miglioramento o Da preservare se un elemento ti ha aiutato tanto da volerlo ritrovare.",
+        "why": "Che cosa sa la pagina?",
+        "detail": "La 1.5 affidava la classificazione del giudizio alla skill durante la conversazione. La 1.6 ti permette di indicare il punto mentre lo guardi. Il titolo resta locale. La posizione numerica aiuta a ritrovare il punto nella stessa edizione. Il codice non identifica il file. Se il colore rende subito chiaro un conflitto, puoi indicare Da preservare e scegliere il contrasto. Nessun voto è obbligatorio.",
+        "refs": [
+          "feedback",
+          "widget",
+          "protocol"
+        ],
+        "variants": [
+          {
+            "label": "Prima · 1.5",
+            "caption": "A fine lettura dovevi spiegare in chat dove avevi perso il filo. La skill classificava il messaggio.",
+            "columns": [
+              [
+                "reader"
+              ],
+              [
+                "chat"
+              ],
+              [
+                "ai"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "chat",
+                false
+              ],
+              [
+                1,
+                2,
+                "review",
+                false
+              ]
+            ],
+            "notice": [
+              "wait",
+              "Il contesto dipendeva dal racconto."
+            ]
+          },
+          {
+            "label": "Ora · 1.6",
+            "caption": "Nella mappa il primo motivo riguarda i collegamenti. Nel dettaglio JSON riguarda il rapporto tra il campo e la sua anteprima.",
+            "columns": [
+              [
+                "reader"
+              ],
+              [
+                "view"
+              ],
+              [
+                "code"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "hand",
+                false
+              ],
+              [
+                1,
+                2,
+                "ticket",
+                false
+              ]
+            ],
+            "notice": [
+              "ok",
+              "Puoi controllare il codice prima di condividerlo."
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Feedback",
+        "title": "Quando viene salvato?",
+        "text": "La pagina funziona offline. Copiare il codice non basta per registrarlo. Segui i tre passaggi per capire dove intervieni tu.",
+        "why": "Chi può consegnare il feedback?",
+        "detail": "Per il Companion incolla il codice nella chat della skill. Per una guida di team consegnalo a chi la cura. Il proprietario lo passa alla skill per importarlo nel proprio registro. Nessuna scrittura nel progetto del team. Le pagine precedenti vanno rigenerate per ottenere il pannello.",
+        "refs": [
+          "protocol",
+          "feedback",
+          "collector"
+        ],
+        "variants": [
+          {
+            "label": "1 · Copia",
+            "caption": "Puoi copiare il codice o chiudere il pannello. Il sito non contatta alcun servizio.",
+            "columns": [
+              [
+                "view"
+              ],
+              [
+                "code"
+              ],
+              [
+                "reader"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "ticket",
+                false
+              ],
+              [
+                1,
+                2,
+                "hand",
+                false
+              ]
+            ],
+            "notice": [
+              "wait",
+              "Il codice è ancora nelle tue mani."
+            ]
+          },
+          {
+            "label": "2 · Consegna",
+            "caption": "Quando lo condividi con la skill, il raccoglitore verifica i campi del formato. Un codice non ammesso viene respinto.",
+            "columns": [
+              [
+                "reader"
+              ],
+              [
+                "ai"
+              ],
+              [
+                "filter"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "ticket",
+                false
+              ],
+              [
+                1,
+                2,
+                "review",
+                false
+              ]
+            ],
+            "notice": [
+              "ok",
+              "Il registro accetta solo valori previsti."
+            ]
+          },
+          {
+            "label": "3 · Registra",
+            "caption": "Lo stesso segnale nella stessa posizione tecnica si conserva una volta sola. Una difficoltà diversa aggiunge evidenza.",
+            "columns": [
+              [
+                "filter"
+              ],
+              [
+                "log"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "file",
+                false
+              ]
+            ],
+            "notice": [
+              "ok",
+              "Nessun conteggio di utenti o visite."
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Feedback",
+        "title": "Cosa merita un secondo test?",
+        "text": "L’analisi ordina i temi per rischio, difficoltà di comprensione, possibilità di evoluzione e aspetti da preservare. Confronta il caso reale con un esempio simulato.",
+        "why": "Che cosa dimostrano i dati?",
+        "detail": "Una personalizzazione non dimostra che tutti ne abbiano bisogno. L’analisi distingue una possibilità di riuso da un riscontro in entrambe le skill. Tiene separati i motori di versioni diverse. La simulazione non scrive osservazioni. Nessun risultato autorizza una modifica o un rilascio.",
+        "refs": [
+          "analysis",
+          "first",
+          "candidate",
+          "proof"
+        ],
+        "variants": [
+          {
+            "label": "Caso reale · JSON",
+            "caption": "L’anteprima ha richiesto codice locale nel Companion. L’analisi suggerisce una prova nella guida del team e un test sul formato.",
+            "columns": [
+              [
+                "log"
+              ],
+              [
+                "analysis"
+              ],
+              [
+                "trial"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "test",
+                false
+              ]
+            ],
+            "notice": [
+              "wait",
+              "Riutilizzo possibile, evidenza in una sola skill."
+            ]
+          },
+          {
+            "label": "Simulazione · Pareri diversi",
+            "caption": "Esempio fittizio. I collegamenti sono chiari in una mappa, confusi in una scena. Confronta i due contesti e preserva ciò che funziona.",
+            "columns": [
+              [
+                "keep",
+                "issue"
+              ],
+              [
+                "analysis"
+              ],
+              [
+                "owner"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "ok",
+                false
+              ],
+              [
+                1,
+                2,
+                "alert",
+                false
+              ],
+              [
+                2,
+                3,
+                "review",
+                false
+              ]
+            ],
+            "notice": [
+              "wait",
+              "I giudizi restano distinti. Decidi tu cosa approfondire."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,3241 @@
+{
+  "title": "Chi coordina il festival?",
+  "subtitle": "Varchi, inviti e sale · Un caso di collaborazione",
+  "date": "Esempio fittizio · Dati simulati",
+  "actors": {
+    "m": [
+      "user",
+      "Elio",
+      "Sviluppatore",
+      "Segue due attività, una per la gestione degli accessi e una per gli inviti alle sale. Decide obiettivi e rischi."
+    ],
+    "d": [
+      "user",
+      "Nico",
+      "Sviluppatore",
+      "Lavora a una seconda modifica nello stesso progetto di Elio. I due devono sapere quando serve davvero parlarsi."
+    ],
+    "pm": [
+      "personal",
+      "AI di Elio",
+      "Coordinatore",
+      "Nel modello iniziale il coordinatore personale organizza le richieste di uno sviluppatore. Nella proposta può restare come ingresso facoltativo per agenda, priorità e riepiloghi."
+    ],
+    "pd": [
+      "personal",
+      "AI di Nico",
+      "Coordinatore",
+      "Nel modello iniziale il coordinatore personale organizza le richieste di uno sviluppatore. Nella proposta può restare come ingresso facoltativo per agenda, priorità e riepiloghi."
+    ],
+    "job0": [
+      "session",
+      "VAR-12",
+      "Sessione",
+      "Un incarico distinto nel progetto che verifica i pass di ingresso. Ha una propria sessione. La sessione conserva il lavoro e le prove di un incarico."
+    ],
+    "team0": [
+      "specialist",
+      "Specialisti",
+      "+ revisore",
+      "Agenti temporanei che analizzano il problema o preparano una modifica. Si attivano quando il lavoro si può dividere. Esamina la modifica, i criteri e le prove in una sessione separata. Questo riduce il rischio di ripetere le supposizioni di chi ha scritto il codice."
+    ],
+    "job1": [
+      "session",
+      "INV-24",
+      "Sessione",
+      "Prima richiesta nel progetto Inviti. INV è il prefisso del progetto e 24 identifica la scheda di lavoro, chiamata ticket. La sessione conserva il lavoro e le prove di un incarico."
+    ],
+    "job2": [
+      "session",
+      "INV-25",
+      "Sessione",
+      "Seconda richiesta di Inviti, affidata a Nico. Può toccare lo stesso programma pur avendo uno scopo diverso. La sessione conserva il lavoro e le prove di un incarico."
+    ],
+    "gates": [
+      "project",
+      "Varchi",
+      "Progetto",
+      "Varchi verifica i pass di ingresso. Ogni progetto ha persone autorizzate, strumenti, dati e limiti propri. Le informazioni condivise devono rispettare questi confini."
+    ],
+    "invites": [
+      "project",
+      "Inviti",
+      "Progetto",
+      "Inviti assegna i posti nelle sale. Ogni progetto ha persone autorizzate, strumenti, dati e limiti propri. Le informazioni condivise devono rispettare questi confini."
+    ],
+    "pm2": [
+      "personal",
+      "Assistente",
+      "Facoltativo",
+      "Nel modello iniziale il coordinatore personale organizza le richieste di uno sviluppatore. Nella proposta può restare come ingresso facoltativo per agenda, priorità e riepiloghi."
+    ],
+    "job02": [
+      "bot",
+      "VAR-12",
+      "Coordinatore",
+      "Un incarico distinto nel progetto che verifica i pass di ingresso. Ha una propria sessione. Un agente AI organizza un singolo incarico, assegna i compiti e raccoglie prove. La sessione conserva il contesto di quel solo incarico."
+    ],
+    "job12": [
+      "bot",
+      "INV-24",
+      "Coordinatore",
+      "Prima richiesta nel progetto Inviti. INV è il prefisso del progetto e 24 identifica la scheda di lavoro, chiamata ticket. Un agente AI organizza un singolo incarico, assegna i compiti e raccoglie prove. La sessione conserva il contesto di quel solo incarico."
+    ],
+    "job22": [
+      "bot",
+      "INV-25",
+      "Coordinatore",
+      "Seconda richiesta di Inviti, affidata a Nico. Può toccare lo stesso programma pur avendo uno scopo diverso. Un agente AI organizza un singolo incarico, assegna i compiti e raccoglie prove. La sessione conserva il contesto di quel solo incarico."
+    ],
+    "gates2": [
+      "project",
+      "Varchi",
+      "Regole locali",
+      "Varchi verifica i pass di ingresso. Ogni progetto ha persone autorizzate, strumenti, dati e limiti propri. Le informazioni condivise devono rispettare questi confini."
+    ],
+    "invites2": [
+      "project",
+      "Inviti",
+      "Regole locali",
+      "Inviti assegna i posti nelle sale. Ogni progetto ha persone autorizzate, strumenti, dati e limiti propri. Le informazioni condivise devono rispettare questi confini."
+    ],
+    "end": [
+      "rule",
+      "Controlli Inviti",
+      "I controlli lasciano proseguire",
+      "Le modifiche restano su copie separate. Dopo aver unito la prima, si ripetono i test sulla seconda."
+    ],
+    "one": [
+      "global",
+      "AI centrale",
+      "Piano comune",
+      "Un agente pianifica per più persone. Per vedere tutte le priorità può aver bisogno di accessi estesi e diventare un punto di attesa comune."
+    ],
+    "end2": [
+      "queue",
+      "Piano comune",
+      "L’AI propone un ordine",
+      "L’agente esamina entrambe le richieste e propone una sequenza. Anche due lavori compatibili passano dalla stessa regia."
+    ],
+    "end3": [
+      "user",
+      "Responsabile prodotto",
+      "Le regole fermano l’unione",
+      "Se i due incarichi dichiarano la stessa regola del prodotto, il controllo può rilevare l’incompatibilità. Il responsabile sceglie quale comportamento tenere."
+    ],
+    "end4": [
+      "user",
+      "Responsabile prodotto",
+      "L’AI confronta le richieste",
+      "La regia unica può riconoscere il contrasto tra i due obiettivi e segnalarlo. Il responsabile del prodotto conserva la decisione."
+    ],
+    "end5": [
+      "queue",
+      "Coda dei test",
+      "La coda applica le priorità",
+      "La macchina ammette il lavoro con priorità approvata più alta. A parità passa il primo arrivato. L’altro resta in coda."
+    ],
+    "end6": [
+      "queue",
+      "Piano comune",
+      "L’AI pianifica il turno",
+      "L’agente propone cosa rinviare in base alle priorità e ai limiti che conosce. Gli servono informazioni da entrambi i progetti."
+    ],
+    "end7": [
+      "lock",
+      "Unione bloccata",
+      "Il controllo blocca l’unione",
+      "Il sistema sospende solo le modifiche incompatibili. Gli autori risolvono il conflitto e ripetono i test prima di proseguire."
+    ],
+    "end8": [
+      "lock",
+      "Unione bloccata",
+      "L’AI propone una correzione",
+      "La regia unica può proporre una versione combinata. Il lavoro rimane bloccato finché gli autori non la verificano e i test non passano."
+    ],
+    "focus0": [
+      "user",
+      "Elio",
+      "Persona",
+      "Segue due attività, una per la gestione degli accessi e una per gli inviti alle sale. Decide obiettivi e rischi."
+    ],
+    "focus1": [
+      "personal",
+      "Assistente",
+      "AI personale",
+      "Nel modello iniziale il coordinatore personale organizza le richieste di uno sviluppatore. Nella proposta può restare come ingresso facoltativo per agenda, priorità e riepiloghi."
+    ],
+    "focus2": [
+      "ticket",
+      "VAR-12",
+      "Incarico",
+      "Un incarico distinto nel progetto che verifica i pass di ingresso. Ha una propria sessione."
+    ],
+    "focus3": [
+      "ticket",
+      "INV-24",
+      "Incarico",
+      "Prima richiesta nel progetto Inviti. INV è il prefisso del progetto e 24 identifica la scheda di lavoro, chiamata ticket."
+    ],
+    "focus12": [
+      "user",
+      "Nico",
+      "Persona",
+      "Lavora a una seconda modifica nello stesso progetto di Elio. I due devono sapere quando serve davvero parlarsi."
+    ],
+    "focus22": [
+      "bot",
+      "INV-24",
+      "Coordinatore AI",
+      "Prima richiesta nel progetto Inviti. INV è il prefisso del progetto e 24 identifica la scheda di lavoro, chiamata ticket."
+    ],
+    "focus32": [
+      "bot",
+      "INV-25",
+      "Coordinatore AI",
+      "Seconda richiesta di Inviti, affidata a Nico. Può toccare lo stesso programma pur avendo uno scopo diverso."
+    ],
+    "focus4": [
+      "service",
+      "InvitoService",
+      "Servizio",
+      "Il componente che verifica le prenotazioni. Un servizio è una parte del software che svolge una funzione precisa."
+    ],
+    "focus13": [
+      "ticket",
+      "INV-25",
+      "Incarico",
+      "Seconda richiesta di Inviti, affidata a Nico. Può toccare lo stesso programma pur avendo uno scopo diverso."
+    ],
+    "focus03": [
+      "team",
+      "2 persone",
+      "Gruppo",
+      "Due dei quattro partecipanti alla simulazione. Ciascuno deve far verificare e integrare una proposta di modifica prima della scadenza."
+    ],
+    "focus24": [
+      "queue",
+      "In coda",
+      "Coda",
+      "Una modifica pronta attende che si liberi una macchina. L’ordine della fila decide quali modifiche possono rientrare nella scadenza."
+    ],
+    "focus34": [
+      "machine",
+      "Macchina",
+      "Macchina di test",
+      "Un computer esegue le verifiche automatiche. È chiamato runner. Se è occupato, le altre modifiche aspettano."
+    ],
+    "focus35": [
+      "machine",
+      "Test 1",
+      "Macchina di test",
+      "Un computer esegue le verifiche automatiche. È chiamato runner. Se è occupato, le altre modifiche aspettano."
+    ],
+    "focus43": [
+      "machine",
+      "Test 2",
+      "Macchina di test",
+      "Un computer esegue le verifiche automatiche. È chiamato runner. Se è occupato, le altre modifiche aspettano."
+    ],
+    "focus25": [
+      "bot",
+      "VAR-12",
+      "Coordinatore AI",
+      "Un incarico distinto nel progetto che verifica i pass di ingresso. Ha una propria sessione."
+    ],
+    "focus52": [
+      "rule",
+      "Varchi",
+      "Regole software",
+      "La parte del sistema che verifica i pass di ingresso. Il progetto limita le operazioni e le informazioni disponibili agli agenti."
+    ],
+    "focus6": [
+      "rule",
+      "Inviti",
+      "Regole software",
+      "Il progetto che gestisce gli inviti alle sale. Qui i due incarichi condividono controlli e regole di accesso."
+    ],
+    "focus04": [
+      "project",
+      "Varchi",
+      "Progetto",
+      "La parte del sistema che verifica i pass di ingresso. Il progetto limita le operazioni e le informazioni disponibili agli agenti."
+    ],
+    "focus15": [
+      "project",
+      "Inviti",
+      "Progetto",
+      "Il progetto che gestisce gli inviti alle sale. Qui i due incarichi condividono controlli e regole di accesso."
+    ],
+    "focus26": [
+      "queue",
+      "Coda unica",
+      "Coda",
+      "L’ordine si applica alla macchina usata da tutti. Due code separate potrebbero assegnare lo stesso posto a due progetti."
+    ],
+    "focus27": [
+      "bot",
+      "Coordinatore",
+      "Coordinatore AI",
+      "Un agente AI organizza un singolo incarico, assegna i compiti e raccoglie prove. La sessione conserva il contesto di quel solo incarico."
+    ],
+    "focus28": [
+      "specialist",
+      "Specialisti",
+      "Agenti",
+      "Agenti temporanei che analizzano il problema o preparano una modifica. Si attivano quando il lavoro si può dividere."
+    ],
+    "focus17": [
+      "review",
+      "Revisore",
+      "Controllo AI",
+      "Esamina la modifica, i criteri e le prove in una sessione separata. Questo riduce il rischio di ripetere le supposizioni di chi ha scritto il codice."
+    ],
+    "focus29": [
+      "rule",
+      "Controlli",
+      "Regole software",
+      "Software che applica regole esplicite. Può controllare permessi e ordine senza chiedere a un modello AI di decidere ogni volta."
+    ],
+    "focus06": [
+      "session",
+      "Sessione 1",
+      "Sessione",
+      "Il primo spazio di lavoro di Elio. Bacheca lo indica come responsabile, ma non distingue quale sessione sta scrivendo."
+    ],
+    "focus18": [
+      "session",
+      "Sessione 2",
+      "Sessione",
+      "Un secondo spazio di lavoro della stessa persona. La proposta impedisce che entrambe le sessioni possano pubblicare."
+    ],
+    "focus210": [
+      "jira",
+      "Bacheca",
+      "Registro",
+      "Il registro degli incarichi. Indica la persona responsabile, ma due sessioni della stessa persona possono avere la stessa assegnazione."
+    ],
+    "focus37": [
+      "git",
+      "Git",
+      "Versioni",
+      "Registra versioni dei file e linee di lavoro separate, chiamate rami. Pubblicare un ramo rende visibile il lavoro al team."
+    ],
+    "focus211": [
+      "rule",
+      "Verifica",
+      "Regole software",
+      "Software che applica regole esplicite. Può controllare permessi e ordine senza chiedere a un modello AI di decidere ogni volta."
+    ],
+    "focus19": [
+      "hand",
+      "Passaggio",
+      "Trasferimento",
+      "Prima si sospende il vecchio permesso, poi si trasferisce la versione esatta del lavoro e il nuovo titolare conferma."
+    ],
+    "focus38": [
+      "user",
+      "Responsabile",
+      "Persona",
+      "Quando due cambiamenti promettono comportamenti incompatibili, serve qualcuno autorizzato a stabilire la regola del prodotto."
+    ],
+    "focus214": [
+      "file",
+      "Copia 1",
+      "Documento",
+      "Una linea di lavoro separata per il primo incarico. La modifica viene verificata prima di entrare nella versione comune."
+    ],
+    "focus39": [
+      "file",
+      "Copia 2",
+      "Documento",
+      "Dopo la prima integrazione, la seconda copia va ricontrollata sulla versione aggiornata."
+    ],
+    "focus45": [
+      "test",
+      "Nuovi test",
+      "Verifica",
+      "Il secondo autore ripete i controlli sulla versione che include già la prima modifica."
+    ],
+    "focus215": [
+      "alert",
+      "Incompatibili",
+      "Problema",
+      "Le due modifiche applicano definizioni diverse della stessa regola. Solo una decisione sul prodotto può risolvere la contraddizione."
+    ],
+    "focus216": [
+      "machine",
+      "Occupata",
+      "Macchina di test",
+      "Non ci sono posti liberi per i test automatici. Occorre decidere cosa ammettere entro la scadenza."
+    ],
+    "focus217": [
+      "queue",
+      "Priorità",
+      "Coda",
+      "A parità di urgenza passa il primo arrivato. La priorità deve essere concordata prima di entrare in coda."
+    ],
+    "focus07": [
+      "project",
+      "Sale",
+      "Progetto",
+      "Il servizio a monte che fornisce dati a Inviti. Cambiarlo può rendere obsolete le verifiche di entrambi i progetti a valle."
+    ],
+    "focus08": [
+      "git",
+      "Nuova versione",
+      "Versioni",
+      "Una nuova versione del servizio a monte può cambiare ciò che ricevono le applicazioni che lo usano."
+    ],
+    "focus110": [
+      "test",
+      "Da ritestare",
+      "Verifica",
+      "Le verifiche dipendono dalla versione precedente di Sale. Vanno ripetute con quella nuova."
+    ],
+    "focus219": [
+      "wait",
+      "In attesa",
+      "Attesa",
+      "Varchi aspetta prove aggiornate da Inviti prima di considerare valido il risultato."
+    ],
+    "focus111": [
+      "jira",
+      "Assegna",
+      "Registro",
+      "Il registro degli incarichi. Indica la persona responsabile, ma due sessioni della stessa persona possono avere la stessa assegnazione."
+    ],
+    "focus220": [
+      "git",
+      "Verifica",
+      "Versioni",
+      "Registra versioni dei file e linee di lavoro separate, chiamate rami. Pubblicare un ramo rende visibile il lavoro al team."
+    ],
+    "focus09": [
+      "jira",
+      "Libero?",
+      "Registro",
+      "Il registro degli incarichi. Indica la persona responsabile, ma due sessioni della stessa persona possono avere la stessa assegnazione."
+    ],
+    "focus112": [
+      "git",
+      "Pubblica",
+      "Versioni",
+      "Registra versioni dei file e linee di lavoro separate, chiamate rami. Pubblicare un ramo rende visibile il lavoro al team."
+    ],
+    "focus010": [
+      "file",
+      "Profilo Varchi",
+      "Documento",
+      "Ogni progetto ha persone autorizzate, strumenti, dati e limiti propri. Le informazioni condivise devono rispettare questi confini."
+    ],
+    "focus113": [
+      "alert",
+      "Non caricato",
+      "Problema",
+      "Il profilo descrive i limiti previsti, ma il componente che dovrebbe applicarli non lo usa secondo la review."
+    ],
+    "focus223": [
+      "bot",
+      "Agente",
+      "Coordinatore AI",
+      "Un agente AI organizza un singolo incarico, assegna i compiti e raccoglie prove. La sessione conserva il contesto di quel solo incarico."
+    ],
+    "focus224": [
+      "rule",
+      "Permessi",
+      "Regole software",
+      "Software che applica regole esplicite. Può controllare permessi e ordine senza chiedere a un modello AI di decidere ogni volta."
+    ],
+    "focus225": [
+      "file",
+      "Fonte",
+      "Documento",
+      "Per una domanda breve si può indicare il documento e il punto da verificare, senza aprire un gruppo di lavoro."
+    ],
+    "focus227": [
+      "global",
+      "AI unica",
+      "AI centrale",
+      "Un agente pianifica per più persone. Per vedere tutte le priorità può aver bisogno di accessi estesi e diventare un punto di attesa comune."
+    ],
+    "focus311": [
+      "wait",
+      "Attesa",
+      "Attesa",
+      "Se ogni attività passa dallo stesso agente, anche chi lavora su un progetto indipendente può dover aspettare."
+    ],
+    "focus228": [
+      "bot",
+      "Attività 1",
+      "Coordinatore AI",
+      "Un agente AI organizza un singolo incarico, assegna i compiti e raccoglie prove. La sessione conserva il contesto di quel solo incarico."
+    ],
+    "focus312": [
+      "bot",
+      "Attività 2",
+      "Coordinatore AI",
+      "Un agente AI organizza un singolo incarico, assegna i compiti e raccoglie prove. La sessione conserva il contesto di quel solo incarico."
+    ],
+    "focus47": [
+      "rule",
+      "Regole",
+      "Regole software",
+      "I controlli comuni applicano criteri già decisi. Le eccezioni che richiedono giudizio tornano al responsabile."
+    ],
+    "focus115": [
+      "test",
+      "Prove isolate",
+      "Verifica",
+      "Un ambiente separato permette di verificare con due identità diverse che una sessione non autorizzata venga fermata."
+    ],
+    "focus229": [
+      "project",
+      "Estensione?",
+      "Progetto",
+      "Prima di includere altri progetti occorre dimostrare la separazione degli accessi e la validità dei test sulle versioni effettivamente usate."
+    ]
+  },
+  "sources": {
+    "r": [
+      "Obiettivo",
+      "festival.html#r",
+      "Confrontare tre strategie di coordinamento."
+    ],
+    "a": [
+      "Struttura",
+      "festival.html#a",
+      "Sale pubblica la capienza. Inviti la consulta. Varchi verifica i pass."
+    ],
+    "i": [
+      "Simulazione",
+      "festival.html#i",
+      "Prova le due regole di invito con lo stesso indirizzo."
+    ],
+    "t": [
+      "Collaborazione",
+      "festival.html#t",
+      "Due autori possono cambiare parti compatibili del servizio."
+    ],
+    "k": [
+      "Assegnazione",
+      "festival.html#k",
+      "Ordine delle operazioni sulla bacheca e sul ramo di lavoro."
+    ],
+    "c": [
+      "Coordinamento",
+      "festival.html#c",
+      "Un solo responsabile per ogni incarico."
+    ],
+    "p": [
+      "Confini",
+      "festival.html#p",
+      "Controlli sui permessi di lettura e scrittura."
+    ],
+    "d": [
+      "Richieste",
+      "festival.html#d",
+      "Esempio sintetico di quaranta richieste."
+    ],
+    "w": [
+      "Capacità",
+      "festival.html#w",
+      "Due scenari fittizi per la coda dei test."
+    ],
+    "g": [
+      "Priorità",
+      "festival.html#g",
+      "Regole di accesso alla macchina di test."
+    ],
+    "e": [
+      "Dipendenze",
+      "festival.html#e",
+      "Una modifica alla capienza può invalidare due verifiche."
+    ],
+    "h": [
+      "Delega",
+      "festival.html#h",
+      "Quando serve uno specialista."
+    ]
+  },
+  "portraits": {
+    "Nico": "alt"
+  },
+  "profile": "review",
+  "goal": "structure",
+  "views": {
+    "schema": {
+      "title": "Chi coordina il lavoro?",
+      "conclusion": "La review propone di provare B. Il confronto sul team deve ancora essere eseguito.",
+      "layout": [
+        {
+          "label": "A · Attuale",
+          "icon": "team",
+          "heading": "Un coordinatore per persona",
+          "trade": "Poche regole da mantenere. Ogni dubbio può interrompere le persone.",
+          "nodes": [
+            [
+              "m",
+              "m",
+              1,
+              1,
+              4
+            ],
+            [
+              "d",
+              "d",
+              1,
+              5,
+              2
+            ],
+            [
+              "pm",
+              "pm",
+              2,
+              1,
+              4
+            ],
+            [
+              "pd",
+              "pd",
+              2,
+              5,
+              2
+            ],
+            [
+              "job0",
+              "job0",
+              3,
+              1,
+              2
+            ],
+            [
+              "team0",
+              "team0",
+              4,
+              1,
+              2
+            ],
+            [
+              "job1",
+              "job1",
+              3,
+              3,
+              2
+            ],
+            [
+              "team1",
+              "team0",
+              4,
+              3,
+              2
+            ],
+            [
+              "job2",
+              "job2",
+              3,
+              5,
+              2
+            ],
+            [
+              "team2",
+              "team0",
+              4,
+              5,
+              2
+            ],
+            [
+              "gates",
+              "gates",
+              5,
+              1,
+              2
+            ],
+            [
+              "invites",
+              "invites",
+              5,
+              3,
+              4
+            ]
+          ],
+          "links": [
+            [
+              "m",
+              "pm",
+              "ticket"
+            ],
+            [
+              "d",
+              "pd",
+              "ticket"
+            ],
+            [
+              "pm",
+              "job0",
+              "ticket"
+            ],
+            [
+              "job0",
+              "team0",
+              "ticket"
+            ],
+            [
+              "pm",
+              "job1",
+              "ticket"
+            ],
+            [
+              "job1",
+              "team1",
+              "ticket"
+            ],
+            [
+              "pd",
+              "job2",
+              "ticket"
+            ],
+            [
+              "job2",
+              "team2",
+              "ticket"
+            ],
+            [
+              "team0",
+              "gates",
+              "review"
+            ],
+            [
+              "team1",
+              "invites",
+              "review"
+            ],
+            [
+              "team2",
+              "invites",
+              "review"
+            ]
+          ],
+          "columns": 6
+        },
+        {
+          "label": "B · Ibrido",
+          "icon": "rule",
+          "heading": "Un coordinatore per incarico",
+          "trade": "Le eccezioni arrivano alle persone. Servono controlli affidabili e incarichi descritti bene.",
+          "nodes": [
+            [
+              "m",
+              "m",
+              1,
+              1,
+              4
+            ],
+            [
+              "d",
+              "d",
+              1,
+              5,
+              2
+            ],
+            [
+              "pm",
+              "pm2",
+              2,
+              1,
+              4
+            ],
+            [
+              "pd",
+              "pm2",
+              2,
+              5,
+              2
+            ],
+            [
+              "job0",
+              "job02",
+              3,
+              1,
+              2
+            ],
+            [
+              "team0",
+              "team0",
+              4,
+              1,
+              2
+            ],
+            [
+              "job1",
+              "job12",
+              3,
+              3,
+              2
+            ],
+            [
+              "team1",
+              "team0",
+              4,
+              3,
+              2
+            ],
+            [
+              "job2",
+              "job22",
+              3,
+              5,
+              2
+            ],
+            [
+              "team2",
+              "team0",
+              4,
+              5,
+              2
+            ],
+            [
+              "gates",
+              "gates2",
+              5,
+              1,
+              2
+            ],
+            [
+              "invites",
+              "invites2",
+              5,
+              3,
+              4
+            ]
+          ],
+          "links": [
+            [
+              "m",
+              "pm",
+              "request"
+            ],
+            [
+              "d",
+              "pd",
+              "request"
+            ],
+            [
+              "pm",
+              "job0",
+              "ticket"
+            ],
+            [
+              "job0",
+              "team0",
+              "ticket"
+            ],
+            [
+              "pm",
+              "job1",
+              "ticket"
+            ],
+            [
+              "job1",
+              "team1",
+              "ticket"
+            ],
+            [
+              "pd",
+              "job2",
+              "ticket"
+            ],
+            [
+              "job2",
+              "team2",
+              "ticket"
+            ],
+            [
+              "team0",
+              "gates",
+              "review"
+            ],
+            [
+              "team1",
+              "invites",
+              "review"
+            ],
+            [
+              "team2",
+              "invites",
+              "review"
+            ]
+          ],
+          "columns": 6
+        },
+        {
+          "label": "C · AI centrale",
+          "icon": "global",
+          "heading": "Un coordinatore per tutti",
+          "trade": "Un’unica vista delle priorità. Aumentano gli accessi necessari e il rischio di rallentare tutti.",
+          "nodes": [
+            [
+              "m",
+              "m",
+              1,
+              1,
+              4
+            ],
+            [
+              "d",
+              "d",
+              1,
+              5,
+              2
+            ],
+            [
+              "one",
+              "one",
+              2,
+              2,
+              4
+            ],
+            [
+              "job0",
+              "job0",
+              3,
+              1,
+              2
+            ],
+            [
+              "team0",
+              "team0",
+              4,
+              1,
+              2
+            ],
+            [
+              "job1",
+              "job1",
+              3,
+              3,
+              2
+            ],
+            [
+              "team1",
+              "team0",
+              4,
+              3,
+              2
+            ],
+            [
+              "job2",
+              "job2",
+              3,
+              5,
+              2
+            ],
+            [
+              "team2",
+              "team0",
+              4,
+              5,
+              2
+            ],
+            [
+              "gates",
+              "gates",
+              5,
+              1,
+              2
+            ],
+            [
+              "invites",
+              "invites",
+              5,
+              3,
+              4
+            ]
+          ],
+          "links": [
+            [
+              "m",
+              "one",
+              "ticket"
+            ],
+            [
+              "d",
+              "one",
+              "ticket"
+            ],
+            [
+              "one",
+              "job0",
+              "ticket"
+            ],
+            [
+              "job0",
+              "team0",
+              "ticket"
+            ],
+            [
+              "one",
+              "job1",
+              "ticket"
+            ],
+            [
+              "job1",
+              "team1",
+              "ticket"
+            ],
+            [
+              "one",
+              "job2",
+              "ticket"
+            ],
+            [
+              "job2",
+              "team2",
+              "ticket"
+            ],
+            [
+              "team0",
+              "gates",
+              "review"
+            ],
+            [
+              "team1",
+              "invites",
+              "review"
+            ],
+            [
+              "team2",
+              "invites",
+              "review"
+            ]
+          ],
+          "columns": 6
+        }
+      ],
+      "cases": [
+        {
+          "label": "Stesso servizio",
+          "question": "Elio e Nico cambiano parti compatibili dello stesso servizio di Inviti. Devono fermarsi entrambi?",
+          "outcomes": [
+            {
+              "summary": "I colleghi si accordano",
+              "text": "Gli assistenti segnalano la sovrapposizione. Elio e Nico verificano insieme se i due lavori possono proseguire.",
+              "notice": [
+                "wait",
+                "Lavoro sospeso · Elio e Nico devono verificare la compatibilità"
+              ],
+              "status": {
+                "m": "wait",
+                "d": "wait",
+                "job0": "idle",
+                "team0": "idle",
+                "gates": "idle",
+                "invites": "wait"
+              },
+              "inactive": [
+                2,
+                3,
+                8
+              ],
+              "returns": [
+                [
+                  "invites",
+                  "m",
+                  "chat",
+                  "Verificare insieme la compatibilità"
+                ],
+                [
+                  "invites",
+                  "d",
+                  "chat",
+                  "Verificare insieme la compatibilità"
+                ]
+              ]
+            },
+            {
+              "summary": "I controlli lasciano proseguire",
+              "text": "Le modifiche restano su copie separate. Dopo aver unito la prima, si ripetono i test sulla seconda.",
+              "notice": [
+                "ok",
+                "Modifiche compatibili · nessun conflitto rilevato"
+              ],
+              "status": {
+                "job0": "idle",
+                "team0": "idle",
+                "gates": "idle"
+              },
+              "inactive": [
+                2,
+                3,
+                8
+              ],
+              "tail": [
+                [
+                  "end",
+                  "end",
+                  6,
+                  1,
+                  6
+                ]
+              ],
+              "extra": [
+                [
+                  "invites",
+                  "end",
+                  "ok"
+                ]
+              ]
+            },
+            {
+              "summary": "L’AI propone un ordine",
+              "text": "L’agente esamina entrambe le richieste e propone una sequenza. Anche due lavori compatibili passano dalla stessa regia.",
+              "notice": [
+                "ok",
+                "Modifiche compatibili · nessun conflitto rilevato"
+              ],
+              "status": {
+                "job0": "idle",
+                "team0": "idle",
+                "gates": "idle"
+              },
+              "inactive": [
+                2,
+                3,
+                8
+              ],
+              "tail": [
+                [
+                  "end",
+                  "end2",
+                  6,
+                  1,
+                  6
+                ]
+              ],
+              "extra": [
+                [
+                  "invites",
+                  "end",
+                  "queue"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Regole opposte",
+          "question": "Due file diversi definiscono un duplicato in modo diverso. Quale comportamento deve garantire il prodotto?",
+          "outcomes": [
+            {
+              "summary": "I colleghi cercano il conflitto",
+              "text": "Se guardano soltanto i file, i colleghi rischiano di scoprire tardi la contraddizione. Il responsabile deve chiarire la regola.",
+              "notice": [
+                "danger",
+                "Regole incompatibili · serve una decisione sul prodotto"
+              ],
+              "status": {
+                "m": "alert",
+                "d": "alert",
+                "job0": "idle",
+                "team0": "idle",
+                "job1": "alert",
+                "job2": "alert",
+                "gates": "idle",
+                "invites": "alert"
+              },
+              "inactive": [
+                2,
+                3,
+                8
+              ],
+              "returns": [
+                [
+                  "invites",
+                  "m",
+                  "alert",
+                  "Segnalare le regole incompatibili"
+                ],
+                [
+                  "invites",
+                  "d",
+                  "alert",
+                  "Segnalare le regole incompatibili"
+                ]
+              ]
+            },
+            {
+              "summary": "Le regole fermano l’unione",
+              "text": "Se i due incarichi dichiarano la stessa regola del prodotto, il controllo può rilevare l’incompatibilità. Il responsabile sceglie quale comportamento tenere.",
+              "notice": [
+                "danger",
+                "Regole incompatibili · serve una decisione sul prodotto"
+              ],
+              "status": {
+                "job0": "idle",
+                "team0": "idle",
+                "job1": "alert",
+                "job2": "alert",
+                "gates": "idle",
+                "invites": "alert",
+                "end": "alert"
+              },
+              "inactive": [
+                2,
+                3,
+                8
+              ],
+              "tail": [
+                [
+                  "end",
+                  "end3",
+                  6,
+                  1,
+                  6
+                ]
+              ],
+              "extra": [
+                [
+                  "invites",
+                  "end",
+                  "alert"
+                ]
+              ]
+            },
+            {
+              "summary": "L’AI confronta le richieste",
+              "text": "La regia unica può riconoscere il contrasto tra i due obiettivi e segnalarlo. Il responsabile del prodotto conserva la decisione.",
+              "notice": [
+                "danger",
+                "Regole incompatibili · serve una decisione sul prodotto"
+              ],
+              "status": {
+                "job0": "idle",
+                "team0": "idle",
+                "job1": "alert",
+                "job2": "alert",
+                "gates": "idle",
+                "invites": "alert",
+                "end": "alert"
+              },
+              "inactive": [
+                2,
+                3,
+                8
+              ],
+              "tail": [
+                [
+                  "end",
+                  "end4",
+                  6,
+                  1,
+                  6
+                ]
+              ],
+              "extra": [
+                [
+                  "invites",
+                  "end",
+                  "alert"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Un solo posto",
+          "question": "Varchi e Inviti condividono una macchina per i test. Prima della scadenza resta spazio per una sola modifica.",
+          "outcomes": [
+            {
+              "summary": "I colleghi negoziano il turno",
+              "text": "Manca una procedura comune per assegnare il posto. I colleghi concordano chi rinvia la propria modifica.",
+              "notice": [
+                "wait",
+                "Un solo posto · una modifica deve aspettare"
+              ],
+              "status": {
+                "m": "wait",
+                "d": "wait",
+                "job1": "idle",
+                "team1": "idle",
+                "invites": "wait"
+              },
+              "inactive": [
+                4,
+                5,
+                9
+              ],
+              "changes": [
+                [
+                  8,
+                  "test"
+                ],
+                [
+                  9,
+                  "test"
+                ],
+                [
+                  10,
+                  "test"
+                ]
+              ],
+              "returns": [
+                [
+                  "gates",
+                  "m",
+                  "chat",
+                  "Concordare il turno di test"
+                ],
+                [
+                  "invites",
+                  "d",
+                  "chat",
+                  "Concordare il turno di test"
+                ]
+              ]
+            },
+            {
+              "summary": "La coda applica le priorità",
+              "text": "La macchina ammette il lavoro con priorità approvata più alta. A parità passa il primo arrivato. L’altro resta in coda.",
+              "notice": [
+                "wait",
+                "Un solo posto · una modifica deve aspettare"
+              ],
+              "status": {
+                "job1": "idle",
+                "team1": "idle",
+                "invites": "wait",
+                "end": "wait"
+              },
+              "inactive": [
+                4,
+                5,
+                9
+              ],
+              "changes": [
+                [
+                  8,
+                  "test"
+                ],
+                [
+                  9,
+                  "test"
+                ],
+                [
+                  10,
+                  "test"
+                ]
+              ],
+              "tail": [
+                [
+                  "end",
+                  "end5",
+                  6,
+                  1,
+                  6
+                ]
+              ],
+              "extra": [
+                [
+                  "gates",
+                  "end",
+                  "queue"
+                ],
+                [
+                  "invites",
+                  "end",
+                  "queue"
+                ]
+              ]
+            },
+            {
+              "summary": "L’AI pianifica il turno",
+              "text": "L’agente propone cosa rinviare in base alle priorità e ai limiti che conosce. Gli servono informazioni da entrambi i progetti.",
+              "notice": [
+                "wait",
+                "Un solo posto · una modifica deve aspettare"
+              ],
+              "status": {
+                "job1": "idle",
+                "team1": "idle",
+                "invites": "wait",
+                "end": "wait"
+              },
+              "inactive": [
+                4,
+                5,
+                9
+              ],
+              "changes": [
+                [
+                  8,
+                  "test"
+                ],
+                [
+                  9,
+                  "test"
+                ],
+                [
+                  10,
+                  "test"
+                ]
+              ],
+              "tail": [
+                [
+                  "end",
+                  "end6",
+                  6,
+                  1,
+                  6
+                ]
+              ],
+              "extra": [
+                [
+                  "gates",
+                  "end",
+                  "queue"
+                ],
+                [
+                  "invites",
+                  "end",
+                  "queue"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Stessa riga",
+          "question": "Esempio illustrativo · Elio e Nico cambiano la stessa riga in due modi incompatibili.",
+          "outcomes": [
+            {
+              "summary": "Gli autori devono intervenire",
+              "text": "Le copie non si possono unire automaticamente. La segnalazione torna a Elio e Nico. Devono scegliere la versione corretta e ripetere i test.",
+              "notice": [
+                "danger",
+                "Conflitto sulla stessa riga · unione bloccata"
+              ],
+              "status": {
+                "m": "alert",
+                "d": "alert",
+                "job0": "idle",
+                "team0": "idle",
+                "job1": "alert",
+                "job2": "alert",
+                "gates": "idle",
+                "invites": "alert"
+              },
+              "inactive": [
+                2,
+                3,
+                8
+              ],
+              "returns": [
+                [
+                  "invites",
+                  "m",
+                  "alert",
+                  "Risolvere le modifiche in conflitto"
+                ],
+                [
+                  "invites",
+                  "d",
+                  "alert",
+                  "Risolvere le modifiche in conflitto"
+                ]
+              ]
+            },
+            {
+              "summary": "Il controllo blocca l’unione",
+              "text": "Il sistema sospende solo le modifiche incompatibili. Gli autori risolvono il conflitto e ripetono i test prima di proseguire.",
+              "notice": [
+                "danger",
+                "Conflitto sulla stessa riga · unione bloccata"
+              ],
+              "status": {
+                "job0": "idle",
+                "team0": "idle",
+                "job1": "alert",
+                "job2": "alert",
+                "gates": "idle",
+                "invites": "alert",
+                "end": "alert"
+              },
+              "inactive": [
+                2,
+                3,
+                8
+              ],
+              "tail": [
+                [
+                  "end",
+                  "end7",
+                  6,
+                  1,
+                  6
+                ]
+              ],
+              "extra": [
+                [
+                  "invites",
+                  "end",
+                  "alert"
+                ]
+              ]
+            },
+            {
+              "summary": "L’AI propone una correzione",
+              "text": "La regia unica può proporre una versione combinata. Il lavoro rimane bloccato finché gli autori non la verificano e i test non passano.",
+              "notice": [
+                "danger",
+                "Conflitto sulla stessa riga · unione bloccata"
+              ],
+              "status": {
+                "job0": "idle",
+                "team0": "idle",
+                "job1": "alert",
+                "job2": "alert",
+                "gates": "idle",
+                "invites": "alert",
+                "end": "alert"
+              },
+              "inactive": [
+                2,
+                3,
+                8
+              ],
+              "tail": [
+                [
+                  "end",
+                  "end8",
+                  6,
+                  1,
+                  6
+                ]
+              ],
+              "extra": [
+                [
+                  "invites",
+                  "end",
+                  "alert"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "refs": [
+        "r",
+        "i",
+        "w",
+        "t"
+      ],
+      "detail": "Provare lavoro simultaneo, passaggio di consegne, dipendenze e scarsità di macchine. Misurare interruzioni, tempi, qualità, costo e conflitti mancati. Se le collisioni sono rare e gestirle a mano costa meno, mantenere A. Fermarsi per qualsiasi violazione di accessi, titolarità o validità delle prove.",
+      "why": "Come verificare la proposta B"
+    },
+    "simula": {
+      "lines": [
+        [
+          "Elio → Nico",
+          "La pagina accetta Lia per la seconda sala. Perché il registro la blocca?"
+        ],
+        [
+          "Nico → Elio",
+          "Il registro controlla solo l’email. Per lui Lia è già stata invitata."
+        ]
+      ],
+      "work": [
+        [
+          "VAR-12",
+          "Controlla l’accesso",
+          0,
+          "Accesso valido"
+        ],
+        [
+          "INV-24",
+          "Pagina degli inviti",
+          0,
+          "Uno per sala"
+        ],
+        [
+          "INV-25",
+          "Registro degli inviti",
+          1,
+          "Uno per email"
+        ]
+      ],
+      "who": [
+        "Elio",
+        "Nico"
+      ],
+      "parts": [
+        "Consegna",
+        "Prova",
+        "Conflitto",
+        "Scelta",
+        "Verifica"
+      ],
+      "title": "Un indirizzo, due sale",
+      "scenario": 1,
+      "model": 0,
+      "modes": [
+        "A · Attuale",
+        "B · Regole condivise",
+        "C · AI centrale"
+      ],
+      "case": "Regole opposte",
+      "tabs": [
+        "A · Persone",
+        "B · Regole",
+        "C · AI"
+      ],
+      "processors": [
+        [
+          "B · Controllo di progetto",
+          "Regole dichiarate diverse. Unione sospesa."
+        ],
+        [
+          "C · AI centrale",
+          "La pagina conta le sale, il registro conta le email. Serve una decisione."
+        ]
+      ],
+      "explanations": [
+        "A · I due sviluppatori si interrompono per ricostruire il problema. Ora possono chiedere quale regola deve valere.",
+        "B · Se i ticket dichiarano entrambe le regole, il controllo può segnalare la contraddizione senza lo scambio tra colleghi. Se manca un dato, può sfuggirgli.",
+        "C · Se ha accesso a entrambe le richieste, l’AI può confrontarle e preparare la domanda. Non è garantito che colga la contraddizione."
+      ],
+      "options": [
+        "Un invito per sala",
+        "Un invito per email"
+      ],
+      "messages": [
+        "Sala",
+        "Email"
+      ],
+      "copy": {
+        "hypothesis": "Ipotesi · resta da decidere la regola del prodotto.",
+        "agreement": "Elio e Nico hanno trovato la differenza. La decisione resta aperta.",
+        "replySubject": "La regola del registro",
+        "respond": "Nico · Rispondi",
+        "ask": "Elio · Chiedi",
+        "independentDone": "Accesso verificato.",
+        "independentStatus": "Varchi · completato",
+        "leftResult": "Accetta",
+        "rightResult": "Rifiuta",
+        "intro": "Sei tu a distribuire il lavoro",
+        "instructions": "Varchi controlla gli accessi. Inviti assegna i posti nelle sale. Trascina un ticket sulla persona indicata oppure seleziona il ticket e poi il destinatario.",
+        "order": "Scegli tu l’ordine. Le tre attività si svolgono in spazi separati.",
+        "testQuestion": "Lia vuole partecipare a incontri in due sale. Ha già ricevuto un invito per la prima. Cosa succede se usiamo la stessa email per invitarla nella seconda?",
+        "testAction": "Invita Lia nella seconda sala",
+        "testResult": "La pagina accetta il secondo invito. Il registro lo rifiuta.",
+        "progress": "Prova del secondo invito in corso…",
+        "sample": "Invito",
+        "rejection": "Il registro rifiuta il secondo invito. Elio riceve l’errore.",
+        "rejectionBadge": "Rifiutato",
+        "question": "Elio vede un rifiuto inatteso",
+        "questionBody": "Per la pagina il secondo invito è valido. Elio conosce la regola della pagina, ma gli manca quella del registro. Deve interrompere Nico.",
+        "askAction": "Elio → Chiedi a Nico",
+        "answer": "Ora tocca a Nico",
+        "answerBody": "Nico mette in pausa il suo lavoro. Controlla INV-25 e scopre che il registro cerca l’email di Lia senza guardare la sala.",
+        "replyAction": "Nico → Rispondi a Elio",
+        "comparison": "Chi scopre la differenza?",
+        "comparisonBody": "Confronta lo stesso incidente. In tutti e tre i casi la regola finale spetta a chi decide come funziona il prodotto.",
+        "decision": "Riprendi A · Quale regola scegli per gli inviti?",
+        "correctFirst": "Elio modifica la pagina.",
+        "correctSecond": "Nico modifica il registro.",
+        "verify": "Le regole ora coincidono",
+        "firstEffect": "Elio ha aggiornato la pagina. Il secondo invito deve essere rifiutato da entrambi.",
+        "secondEffect": "Nico ha aggiornato il registro. Ora entrambi devono accettare il secondo invito.",
+        "negative": "Secondo invito rifiutato da entrambi.",
+        "positive": "Secondo invito accettato da entrambi.",
+        "retest": "Stessa email, seconda sala. Verifica in corso…",
+        "endFirst": "Un solo invito per Lia",
+        "endSecond": "Lia può ricevere due inviti",
+        "closing": "I due componenti danno la stessa risposta. Il controllo Varchi è rimasto valido. Solo i due incarichi di Inviti hanno richiesto una decisione umana.",
+        "compare": "Confronta A, B e C sulla mappa",
+        "waiting": "Nico ha ricevuto la domanda. I due incarichi di Inviti aspettano."
+      }
+    },
+    "storia": [
+      {
+        "chapter": "Oggi",
+        "title": "Cosa succede quando arriva un collega?",
+        "text": "Elio sviluppa Varchi, il controllo dei pass di un festival immaginario. Il suo assistente organizza le verifiche di ingresso. Ora anche Nico deve lavorare sugli inviti.",
+        "why": "Il punto di partenza",
+        "detail": "Il festival ha tre moduli. Sale pubblica la capienza, Inviti associa i partecipanti alle sale e Varchi controlla i pass. Per iniziare, gli assistenti possono solo leggere i dati di prova.",
+        "refs": [
+          "a",
+          "r",
+          "i"
+        ],
+        "variants": [
+          {
+            "label": "Un incarico",
+            "caption": "Elio assegna un compito. L’assistente apre uno spazio di lavoro dedicato.",
+            "columns": [
+              [
+                "focus0"
+              ],
+              [
+                "focus1"
+              ],
+              [
+                "focus2"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "ticket",
+                false
+              ],
+              [
+                1,
+                2,
+                "ticket",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Due progetti",
+            "caption": "Elio segue anche Inviti, il modulo che assegna i posti nelle sale.",
+            "columns": [
+              [
+                "focus0"
+              ],
+              [
+                "focus1"
+              ],
+              [
+                "focus2",
+                "focus3"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "ticket",
+                false
+              ],
+              [
+                1,
+                2,
+                "ticket",
+                false
+              ],
+              [
+                1,
+                3,
+                "ticket",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Oggi",
+        "title": "Due assistenti vedono lo stesso ostacolo",
+        "text": "Nico entra in Inviti. Le schede di lavoro INV-24 e INV-25 descrivono due richieste diverse. Gli assistenti scoprono che entrambe toccano lo stesso componente.",
+        "why": "Dove torna il lavoro manuale",
+        "detail": "Ogni coordinatore può delegare ai propri specialisti e consultare i registri Git e Bacheca. La simulazione ferma Nico su InvitoService. Le persone devono ancora capire se il lavoro è davvero incompatibile.",
+        "refs": [
+          "i",
+          "t",
+          "c"
+        ],
+        "variants": [
+          {
+            "label": "La sovrapposizione",
+            "caption": "Due strade arrivano a InvitoService, il programma che gestisce gli inviti.",
+            "notice": [
+              "wait",
+              "Sovrapposizione · compatibilità da verificare"
+            ],
+            "columns": [
+              [
+                "focus0",
+                "focus12"
+              ],
+              [
+                "focus22",
+                "focus32"
+              ],
+              [
+                "focus4"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "ticket",
+                false
+              ],
+              [
+                1,
+                3,
+                "ticket",
+                false
+              ],
+              [
+                2,
+                4,
+                "file",
+                true
+              ],
+              [
+                3,
+                4,
+                "file",
+                true
+              ]
+            ]
+          },
+          {
+            "label": "Chi interviene",
+            "caption": "Gli assistenti sospendono il lavoro. Elio e Nico devono accordarsi.",
+            "notice": [
+              "wait",
+              "Lavoro sospeso · Elio e Nico devono accordarsi"
+            ],
+            "columns": [
+              [
+                "focus3",
+                "focus13"
+              ],
+              [
+                "focus1",
+                "focus1"
+              ],
+              [
+                "focus0",
+                "focus12"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "alert",
+                false
+              ],
+              [
+                1,
+                3,
+                "alert",
+                false
+              ],
+              [
+                2,
+                4,
+                "chat",
+                false
+              ],
+              [
+                3,
+                5,
+                "chat",
+                false
+              ],
+              [
+                4,
+                5,
+                "chat",
+                true
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Simulazione",
+        "title": "Quando non c’è tempo per tutto",
+        "text": "Prima dell’apertura del festival quattro persone devono verificare le modifiche. Simula due scenari con una o due macchine disponibili.",
+        "why": "Come funziona la coda dei test?",
+        "detail": "Una proposta di modifica è una pull request (PR). La merge queue è la fila per unirle. L’integrazione continua (CI) esegue i test automaticamente. Se tutte le macchine sono occupate, si dice che la CI è satura. La scadenza oltre cui non entrano modifiche è il release freeze.",
+        "refs": [
+          "w",
+          "r"
+        ],
+        "variants": [
+          {
+            "label": "Una macchina",
+            "caption": "Una sola macchina può eseguire una verifica alla volta. Chi passa per primo?",
+            "notice": [
+              "wait",
+              "Capacità limitata · una sola verifica alla volta"
+            ],
+            "columns": [
+              [
+                "focus03",
+                "focus03"
+              ],
+              [
+                "focus24"
+              ],
+              [
+                "focus34"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ],
+              [
+                2,
+                3,
+                "test",
+                true
+              ]
+            ]
+          },
+          {
+            "label": "Due macchine",
+            "caption": "Due verifiche possono partire insieme. La scadenza resta la stessa.",
+            "columns": [
+              [
+                "focus03",
+                "focus03"
+              ],
+              [
+                "focus24"
+              ],
+              [
+                "focus35",
+                "focus43"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ],
+              [
+                2,
+                3,
+                "test",
+                false
+              ],
+              [
+                2,
+                4,
+                "test",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Simulazione",
+        "title": "Quanto valore arriva in tempo?",
+        "text": "Immagina che il miglior piano possibile valga 100 punti. I grafici mostrano quale parte del valore arriva prima dell’apertura, con numeri inventati per questo esercizio.",
+        "why": "Quanto è solida la conclusione?",
+        "detail": "I punteggi illustrano come leggere il confronto. Non provengono da un esperimento. Per scegliere una strategia servono prove ripetute con gli stessi incarichi e le stesse scadenze.",
+        "refs": [
+          "w",
+          "r"
+        ],
+        "variants": [
+          {
+            "label": "Una macchina",
+            "caption": "Simulazione con una risorsa condivisa.",
+            "bars": [
+              [
+                "Agenti alla pari · 60%",
+                60,
+                "Gli agenti si accordano direttamente tra loro. Il valore è rapportato al miglior piano fattibile."
+              ],
+              [
+                "Coordinatore unico · 70%",
+                70,
+                "Un coordinatore organizza tutto il gruppo. Il valore è rapportato al miglior piano fattibile."
+              ],
+              [
+                "Priorità e limite con responsabile · 80%",
+                80,
+                "Il gruppo riceve priorità esplicite e sa quali attività lasciare fuori. Un responsabile guida il lavoro. Il valore è rapportato al miglior piano fattibile."
+              ]
+            ]
+          },
+          {
+            "label": "Due macchine",
+            "caption": "Simulazione con due verifiche in parallelo.",
+            "bars": [
+              [
+                "Agenti alla pari · 75%",
+                75,
+                "Gli agenti si accordano direttamente tra loro. Il valore è rapportato al miglior piano fattibile."
+              ],
+              [
+                "Coordinatore unico · 85%",
+                85,
+                "Un coordinatore organizza tutto il gruppo. Il valore è rapportato al miglior piano fattibile."
+              ],
+              [
+                "Priorità e limite con responsabile · 90%",
+                90,
+                "Il gruppo riceve priorità esplicite e sa quali attività lasciare fuori. Un responsabile guida il lavoro. Il valore è rapportato al miglior piano fattibile."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Proposta",
+        "title": "Una regola comune, più attività indipendenti",
+        "text": "La review propone di affidare ogni incarico al suo coordinatore. Il progetto controlla chi può scrivere. Se due progetti usano la stessa macchina, decidono l’ordine con una sola coda.",
+        "why": "Perché separare le responsabilità",
+        "detail": "Una regola software può applicare priorità e limiti in modo ripetibile. Un grande modello linguistico, spesso chiamato LLM, serve per interpretare richieste e pianificare. Non ogni controllo richiede un altro agente.",
+        "refs": [
+          "r",
+          "g",
+          "e",
+          "w"
+        ],
+        "variants": [
+          {
+            "label": "Per attività",
+            "caption": "Elio segue due incarichi e Nico uno. Le due attività di Inviti passano dagli stessi controlli.",
+            "columns": [
+              [
+                "focus0",
+                "focus12"
+              ],
+              [
+                "focus25",
+                "focus22",
+                "focus32"
+              ],
+              [
+                "focus52",
+                "focus6"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "ticket",
+                false
+              ],
+              [
+                0,
+                3,
+                "ticket",
+                false
+              ],
+              [
+                1,
+                4,
+                "ticket",
+                false
+              ],
+              [
+                2,
+                5,
+                "file",
+                false
+              ],
+              [
+                3,
+                6,
+                "file",
+                false
+              ],
+              [
+                4,
+                6,
+                "file",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Tra progetti",
+            "caption": "Una risorsa condivisa richiede un limite comune per capacità, costi e priorità.",
+            "columns": [
+              [
+                "focus04",
+                "focus15"
+              ],
+              [
+                "focus26"
+              ],
+              [
+                "focus34"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "test",
+                false
+              ],
+              [
+                1,
+                2,
+                "test",
+                false
+              ],
+              [
+                2,
+                3,
+                "queue",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Proposta",
+        "title": "Chi fa cosa dentro un incarico?",
+        "text": "La persona sceglie l’obiettivo e decide sui rischi. Può chiedere al suo assistente di aprire il lavoro giusto oppure entrare direttamente.",
+        "why": "Cosa vede ogni ruolo",
+        "detail": "L’assistente personale organizza l’agenda. Il coordinatore della singola attività pianifica e tiene traccia dei progressi. Gli specialisti eseguono. Il revisore verifica in modo indipendente. I controlli di progetto applicano permessi, titolarità e dipendenze anche se l’agente vorrebbe proseguire.",
+        "refs": [
+          "r",
+          "a"
+        ],
+        "variants": [
+          {
+            "label": "Con assistente",
+            "caption": "L’assistente può indicare a Elio quali decisioni lo aspettano.",
+            "columns": [
+              [
+                "focus0"
+              ],
+              [
+                "focus1"
+              ],
+              [
+                "focus27"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "request",
+                false
+              ],
+              [
+                1,
+                2,
+                "ticket",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Accesso diretto",
+            "caption": "Elio entra direttamente nella sessione. Il coordinatore delega solo se utile.",
+            "columns": [
+              [
+                "focus0"
+              ],
+              [
+                "focus27"
+              ],
+              [
+                "focus28"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "ticket",
+                false
+              ],
+              [
+                1,
+                2,
+                "ticket",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Revisione",
+            "caption": "Chi verifica riceve la modifica e le prove in un contesto separato.",
+            "columns": [
+              [
+                "focus28"
+              ],
+              [
+                "focus17"
+              ],
+              [
+                "focus29"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "review",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Prima e dopo",
+        "title": "Due sessioni aprono lo stesso incarico",
+        "text": "Bacheca registra chi è responsabile. Git conserva le versioni del lavoro. Se Elio apre due sessioni, entrambe possono riconoscerlo come titolare. Quale può pubblicare?",
+        "why": "Come funziona il passaggio",
+        "detail": "La proposta associa alla sessione un identificativo e una versione. Il server li ricontrolla quando riceve il lavoro. Per passarlo a Nico si sospende la pubblicazione, si salva la versione e si attende la sua accettazione. Se il passaggio si interrompe, il blocco rimane. Le approvazioni personali non si trasferiscono.",
+        "refs": [
+          "r",
+          "k",
+          "t"
+        ],
+        "variants": [
+          {
+            "label": "Oggi",
+            "caption": "Controllare Git e Bacheca lascia aperta la possibilità di due autori per lo stesso incarico.",
+            "notice": [
+              "danger",
+              "Rischio di doppia pubblicazione"
+            ],
+            "columns": [
+              [
+                "focus06",
+                "focus18"
+              ],
+              [
+                "focus210"
+              ],
+              [
+                "focus37"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "user",
+                false
+              ],
+              [
+                1,
+                2,
+                "user",
+                false
+              ],
+              [
+                2,
+                3,
+                "alert",
+                true
+              ]
+            ]
+          },
+          {
+            "label": "Proposta",
+            "caption": "Il server accetta una sola sessione autorizzata. L’altra può leggere.",
+            "notice": [
+              "wait",
+              "Seconda sessione bloccata · può solo leggere"
+            ],
+            "columns": [
+              [
+                "focus06",
+                "focus18"
+              ],
+              [
+                "focus211"
+              ],
+              [
+                "focus37"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "key",
+                false
+              ],
+              [
+                1,
+                2,
+                "lock",
+                true
+              ],
+              [
+                2,
+                3,
+                "ok",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Cambio collega",
+            "caption": "Oggi si aggiornano a mano i due registri. La proposta revoca alla vecchia sessione il permesso di pubblicare.",
+            "columns": [
+              [
+                "focus0"
+              ],
+              [
+                "focus19"
+              ],
+              [
+                "focus12"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "hand",
+                false
+              ],
+              [
+                1,
+                2,
+                "key",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Prima e dopo",
+        "title": "Stesso file significa conflitto?",
+        "text": "Due incarichi possono modificare righe diverse dello stesso file senza ostacolarsi. Al contrario, file diversi possono imporre regole opposte allo stesso prodotto.",
+        "why": "Il confine da controllare",
+        "detail": "Un contratto è una promessa sul comportamento del software. Esempio illustrativo: un componente accetta una richiesta per sala, l’altro una per email. Chi partecipa in due sale potrebbe vedersi rifiutare la seconda richiesta. Per intercettarlo occorre dichiarare quale regola si sta cambiando.",
+        "refs": [
+          "r",
+          "t",
+          "c",
+          "i"
+        ],
+        "variants": [
+          {
+            "label": "Oggi",
+            "caption": "Anche una semplice sovrapposizione sul servizio può interrompere le persone.",
+            "notice": [
+              "wait",
+              "Verifica manuale · due modifiche sullo stesso servizio"
+            ],
+            "columns": [
+              [
+                "focus3",
+                "focus13"
+              ],
+              [
+                "focus4"
+              ],
+              [
+                "focus38"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ],
+              [
+                2,
+                3,
+                "chat",
+                true
+              ]
+            ]
+          },
+          {
+            "label": "Stesso file",
+            "caption": "Se compatibili, le modifiche avanzano su copie separate. Dopo aver unito la prima, si ricontrolla la seconda.",
+            "columns": [
+              [
+                "focus3",
+                "focus13"
+              ],
+              [
+                "focus214",
+                "focus39"
+              ],
+              [
+                "focus45"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "file",
+                false
+              ],
+              [
+                1,
+                3,
+                "file",
+                false
+              ],
+              [
+                2,
+                4,
+                "git",
+                false
+              ],
+              [
+                3,
+                4,
+                "git",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Regole opposte",
+            "caption": "Si ferma l’unione delle modifiche. Chi decide le regole del prodotto deve chiarire quale promessa mantenere.",
+            "notice": [
+              "danger",
+              "Conflitto · regole incompatibili, integrazione sospesa"
+            ],
+            "columns": [
+              [
+                "focus3",
+                "focus13"
+              ],
+              [
+                "focus215"
+              ],
+              [
+                "focus38"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ],
+              [
+                2,
+                3,
+                "alert",
+                true
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Prima e dopo",
+        "title": "Chi deve aspettare?",
+        "text": "Quando la macchina dei test è occupata, la proposta ordina il lavoro per priorità già approvate. A parità passa chi è arrivato prima.",
+        "why": "Cosa non può decidere la coda",
+        "detail": "Solo un lavoro già autorizzato può entrare in coda. Restano necessari i permessi per unire il codice e pubblicarlo. Il team deve stabilire un limite massimo di attesa e dichiarare cosa rimane fuori dal rilascio.",
+        "refs": [
+          "r",
+          "w"
+        ],
+        "variants": [
+          {
+            "label": "Oggi",
+            "caption": "La procedura attuale lascia da definire come risolvere la contesa.",
+            "notice": [
+              "wait",
+              "Macchina occupata · manca un ordine di priorità"
+            ],
+            "columns": [
+              [
+                "focus04",
+                "focus15"
+              ],
+              [
+                "focus216"
+              ],
+              [
+                "focus38"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "test",
+                false
+              ],
+              [
+                1,
+                2,
+                "test",
+                false
+              ],
+              [
+                2,
+                3,
+                "chat",
+                true
+              ]
+            ]
+          },
+          {
+            "label": "Proposta",
+            "caption": "La stessa regola vale per tutti i progetti che usano la macchina.",
+            "columns": [
+              [
+                "focus04",
+                "focus15"
+              ],
+              [
+                "focus217"
+              ],
+              [
+                "focus34"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "test",
+                false
+              ],
+              [
+                1,
+                2,
+                "test",
+                false
+              ],
+              [
+                2,
+                3,
+                "queue",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Prima e dopo",
+        "title": "Una prova può scadere",
+        "text": "Sale invia la capienza a Inviti. Varchi usa gli inviti confermati. Se la sala cambia capienza, le verifiche già superate potrebbero non valere più.",
+        "why": "Come evitare un via libera obsoleto",
+        "detail": "Per SAL-17 → INV-30 → VAR-18 si registrano versioni, dipendenze ed esiti. Una notifica vecchia o duplicata non deve ripristinare il via libera. Il responsabile umano mantiene la decisione sul rilascio e verifica come tornare indietro.",
+        "refs": [
+          "r",
+          "a"
+        ],
+        "variants": [
+          {
+            "label": "Oggi",
+            "caption": "Una persona coordina i passaggi tra i progetti.",
+            "columns": [
+              [
+                "focus07"
+              ],
+              [
+                "focus15"
+              ],
+              [
+                "focus04"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "git",
+                false
+              ],
+              [
+                1,
+                2,
+                "git",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Cambia Sale",
+            "caption": "La proposta invalida automaticamente le prove dipendenti e chiede nuovi test.",
+            "notice": [
+              "danger",
+              "Prove scadute · ripetere i test prima del rilascio"
+            ],
+            "columns": [
+              [
+                "focus08"
+              ],
+              [
+                "focus110"
+              ],
+              [
+                "focus219"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "git",
+                true
+              ],
+              [
+                1,
+                2,
+                "alert",
+                true
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Problemi",
+        "title": "Due istruzioni si contraddicono",
+        "text": "La guida dice di assegnare prima il lavoro in Bacheca. Le istruzioni dell’agente chiedono di trovare l’incarico ancora libero sulla bacheca. Seguendo la guida, l’agente può quindi trovare già occupato il proprio incarico.",
+        "why": "Cosa succede se un passaggio fallisce",
+        "detail": "Se il ramo Git viene pubblicato ma Bacheca non si aggiorna, i registri divergono. Serve una procedura unica e recuperabile. Se il server non sa imporre il controllo, limitare l’automazione a bozze locali.",
+        "refs": [
+          "a",
+          "k",
+          "t",
+          "r"
+        ],
+        "variants": [
+          {
+            "label": "Guida",
+            "caption": "Prima l’assegnazione, poi il controllo della versione.",
+            "columns": [
+              [
+                "focus0"
+              ],
+              [
+                "focus111"
+              ],
+              [
+                "focus220"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "user",
+                false
+              ],
+              [
+                1,
+                2,
+                "review",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Agente",
+            "caption": "Prima il controllo, poi la pubblicazione, infine l’assegnazione.",
+            "notice": [
+              "danger",
+              "Ordine incoerente · Git e Bacheca possono divergere"
+            ],
+            "columns": [
+              [
+                "focus09"
+              ],
+              [
+                "focus112"
+              ],
+              [
+                "focus111"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "ok",
+                false
+              ],
+              [
+                1,
+                2,
+                "user",
+                true
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Problemi",
+        "title": "A cosa si applica il blocco?",
+        "text": "Le istruzioni del coordinatore prevedono un autore per servizio. La guida di squadra ammette più persone sullo stesso servizio. Manca una regola comune sull’ambito del blocco.",
+        "why": "Quattro domande distinte",
+        "detail": "Chi è titolare del singolo incarico? Quali file si sovrappongono? I comportamenti promessi sono compatibili? In quale ordine si possono unire le modifiche? Solo la prima domanda richiede sempre un unico titolare.",
+        "refs": [
+          "c",
+          "t",
+          "r",
+          "i"
+        ],
+        "variants": [
+          {
+            "label": "Coordinatore",
+            "caption": "Il secondo autore rischia di fermarsi anche per modifiche indipendenti.",
+            "notice": [
+              "wait",
+              "Secondo autore fermo · ambito del blocco da chiarire"
+            ],
+            "columns": [
+              [
+                "focus0",
+                "focus12"
+              ],
+              [
+                "focus4"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "file",
+                false
+              ],
+              [
+                1,
+                2,
+                "lock",
+                true
+              ]
+            ]
+          },
+          {
+            "label": "Guida del team",
+            "caption": "Più persone possono contribuire allo stesso servizio attraverso incarichi distinti.",
+            "columns": [
+              [
+                "focus0",
+                "focus12"
+              ],
+              [
+                "focus3",
+                "focus13"
+              ],
+              [
+                "focus4"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "ticket",
+                false
+              ],
+              [
+                1,
+                3,
+                "ticket",
+                false
+              ],
+              [
+                2,
+                4,
+                "file",
+                false
+              ],
+              [
+                3,
+                4,
+                "file",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Problemi",
+        "title": "Un elenco di permessi non basta",
+        "text": "Il profilo Varchi elenca strumenti e confini. Secondo la review, il componente che esegue gli agenti non carica quel profilo. La separazione tra progetti rimane da dimostrare.",
+        "why": "Cosa deve restare separato",
+        "detail": "Prima di aggiungere Inviti e Sale, verificare credenziali, memoria, strumenti, cartelle e metadati come nomi e assegnatari. Un progetto può sapere di essere in attesa senza vedere il titolo di un incarico riservato.",
+        "refs": [
+          "p",
+          "r",
+          "a"
+        ],
+        "variants": [
+          {
+            "label": "Configurazione",
+            "caption": "Scrivere una configurazione non dimostra che venga applicata.",
+            "notice": [
+              "danger",
+              "Configurazione ignorata · isolamento da verificare"
+            ],
+            "columns": [
+              [
+                "focus010"
+              ],
+              [
+                "focus113"
+              ],
+              [
+                "focus223"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "file",
+                true
+              ]
+            ]
+          },
+          {
+            "label": "Prova richiesta",
+            "caption": "Revoca un accesso e verifica che spariscano anche i dettagli riservati.",
+            "columns": [
+              [
+                "focus04",
+                "focus15"
+              ],
+              [
+                "focus224"
+              ],
+              [
+                "focus1"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "key",
+                false
+              ],
+              [
+                1,
+                2,
+                "key",
+                false
+              ],
+              [
+                2,
+                3,
+                "ok",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Problemi",
+        "title": "Quanto lavoro richiede una domanda?",
+        "text": "Nel nostro esempio arrivano 40 richieste. Per le domande semplici basta una risposta diretta. Ogni agente aggiuntivo richiede tempo e risorse.",
+        "why": "Limiti del conteggio",
+        "detail": "Le quantità sono inventate. Le barre confrontano conteggi e la più lunga corrisponde a 20 richieste. Per scegliere quando delegare bisogna valutare anche difficoltà e indipendenza dei compiti.",
+        "refs": [
+          "d",
+          "h"
+        ],
+        "variants": [
+          {
+            "label": "Richieste simulate",
+            "caption": "Su 40 richieste, 20 riguardano verifiche, 12 domande e 8 modifiche.",
+            "bars": [
+              [
+                "Verifiche · 20",
+                100,
+                "Controllare capienza e validità dei pass."
+              ],
+              [
+                "Domande · 12",
+                60,
+                "Chiarire gli orari delle sale."
+              ],
+              [
+                "Modifiche · 8",
+                40,
+                "Cambiare una regola di prenotazione."
+              ]
+            ]
+          },
+          {
+            "label": "Domanda breve",
+            "caption": "Per una risposta semplice basta il coordinatore con una fonte verificabile.",
+            "columns": [
+              [
+                "focus0"
+              ],
+              [
+                "focus27"
+              ],
+              [
+                "focus225"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "chat",
+                false
+              ],
+              [
+                1,
+                2,
+                "review",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Scelte",
+        "title": "Cosa resta, cosa cambia?",
+        "text": "Conservare il lavoro che funziona dentro ogni incarico. Aggiungere i controlli comuni prima di affidare più autonomia agli agenti.",
+        "why": "Il piano completo",
+        "detail": "Restano il kit condiviso e versionato, la conoscenza separata per progetto, Git e Bacheca, l’assistente facoltativo, le sessioni isolate, gli specialisti temporanei e il revisore indipendente. Si separano agenda personale e coordinamento del lavoro. Prima le regole di progetto, poi i limiti tra progetti.",
+        "refs": [
+          "r",
+          "a",
+          "g",
+          "e"
+        ],
+        "variants": [
+          {
+            "label": "Conservare",
+            "caption": "Una sessione per incarico, specialisti quando servono e una verifica indipendente.",
+            "columns": [
+              [
+                "focus27"
+              ],
+              [
+                "focus28"
+              ],
+              [
+                "focus17"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "ticket",
+                false
+              ],
+              [
+                1,
+                2,
+                "file",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Cambiare",
+            "caption": "Separare la guida personale dal lavoro e automatizzare le decisioni ripetibili.",
+            "columns": [
+              [
+                "focus1"
+              ],
+              [
+                "focus27"
+              ],
+              [
+                "focus29"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "ticket",
+                false
+              ],
+              [
+                1,
+                2,
+                "review",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "Rimandare",
+            "caption": "Una sola AI globale concentra costi e accessi. Anche una rete dedicata allo scambio di messaggi può attendere un bisogno concreto.",
+            "notice": [
+              "wait",
+              "Rischio di attesa · tutti dipendono da una sola AI"
+            ],
+            "columns": [
+              [
+                "focus04",
+                "focus15"
+              ],
+              [
+                "focus227"
+              ],
+              [
+                "focus311"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "ticket",
+                false
+              ],
+              [
+                1,
+                2,
+                "ticket",
+                false
+              ],
+              [
+                2,
+                3,
+                "wait",
+                true
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Verifica",
+        "title": "Quale modello conviene davvero?",
+        "text": "La review preferisce B, il modello con regole condivise. Per decidere, propone di far affrontare alle stesse coppie di sviluppatori gli stessi casi, alternando l’ordine delle prove.",
+        "why": "Come scegliere senza favorire B",
+        "detail": "Provare lavoro simultaneo, passaggio di consegne, dipendenze e scarsità di macchine. Misurare interruzioni, tempi, qualità, costo e conflitti mancati. Se le collisioni sono rare e gestirle a mano costa meno, mantenere A. Fermarsi per qualsiasi violazione di accessi, titolarità o validità delle prove.",
+        "refs": [
+          "r",
+          "w",
+          "e"
+        ],
+        "variants": [
+          {
+            "label": "A · Attuale",
+            "caption": "Due coordinatori personali. I colleghi risolvono le sovrapposizioni.",
+            "columns": [
+              [
+                "focus3",
+                "focus13"
+              ],
+              [
+                "focus1",
+                "focus1"
+              ],
+              [
+                "focus38"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "ticket",
+                false
+              ],
+              [
+                1,
+                3,
+                "ticket",
+                false
+              ],
+              [
+                2,
+                4,
+                "chat",
+                false
+              ],
+              [
+                3,
+                4,
+                "chat",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "B · Ibrido",
+            "caption": "Ogni incarico ha un coordinatore. Le regole condivise distinguono attese ed eccezioni.",
+            "columns": [
+              [
+                "focus3",
+                "focus13"
+              ],
+              [
+                "focus228",
+                "focus312"
+              ],
+              [
+                "focus47"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "ticket",
+                false
+              ],
+              [
+                1,
+                3,
+                "ticket",
+                false
+              ],
+              [
+                2,
+                4,
+                "file",
+                false
+              ],
+              [
+                3,
+                4,
+                "file",
+                false
+              ]
+            ]
+          },
+          {
+            "label": "C · Centrale",
+            "caption": "Un solo agente pianifica per tutti. Bisogna misurare anche il costo di concentrare le decisioni.",
+            "columns": [
+              [
+                "focus3",
+                "focus13"
+              ],
+              [
+                "focus227"
+              ],
+              [
+                "focus34"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                2,
+                "ticket",
+                false
+              ],
+              [
+                1,
+                2,
+                "ticket",
+                false
+              ],
+              [
+                2,
+                3,
+                "queue",
+                false
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "chapter": "Verifica",
+        "title": "Il prossimo passo è una prova limitata",
+        "text": "Continuare la prova di Varchi in sola lettura. Prima delle scritture simultanee chiarire chi può pubblicare. Prima di altri progetti dimostrare che gli accessi restano separati.",
+        "why": "Cosa è stato verificato",
+        "detail": "Simula le due scelte senza modificare dati reali. Confronta gli esiti e verifica che sia possibile tornare indietro. Le prove sul software sono parte dello scenario immaginario.",
+        "refs": [
+          "r",
+          "a",
+          "p"
+        ],
+        "variants": [
+          {
+            "label": "Raccomandazione",
+            "caption": "Buona base per il singolo. Per il team la proposta resta da validare.",
+            "notice": [
+              "wait",
+              "Estensione subordinata alle prove"
+            ],
+            "columns": [
+              [
+                "focus04"
+              ],
+              [
+                "focus115"
+              ],
+              [
+                "focus229"
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1,
+                "test",
+                false
+              ],
+              [
+                1,
+                2,
+                "review",
+                true
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

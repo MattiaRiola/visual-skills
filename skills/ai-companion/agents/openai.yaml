@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Companion"
+  short_description: "Esplora una revisione o una chat nel browser"
+  default_prompt: "Usa la skill ai-companion per aprire nel browser una pagina che spieghi questa conversazione e le alternative."

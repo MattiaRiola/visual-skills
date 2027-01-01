@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Companion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+header,.row,nav,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{padding:12px 4%;background:var(--card);border-bottom:1px solid var(--line)}header strong{font-size:19px;letter-spacing:-.7px;margin-right:auto}header strong:before{content:'◈';margin-right:8px;color:var(--pine)}
+small{color:var(--muted);font-size:14px}.push{margin-left:auto}
+main{width:min(94%,1220px);margin:22px auto}button,a{font:inherit;font-weight:550;font-size:15px;cursor:pointer;background:var(--card);color:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:11px;text-decoration:none}
+button:hover,a:hover,[aria-pressed=true],[aria-current]{background:var(--mint);color:var(--pine)}button:disabled{opacity:.42;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.primary,header [aria-pressed=true]{background:var(--solid);color:var(--on-solid)}.primary:hover{background:var(--solid-hover);color:var(--on-solid)}
+[hidden]{display:none!important}h1,h2,p{margin:0}h1,h2{letter-spacing:-.035em;line-height:1.16;text-wrap:balance}h1{font-size:clamp(26px,3vw,36px)}h2{font-size:clamp(23px,2.1vw,30px)}
+#intro{max-width:80ch;color:var(--text);font-size:17px;margin-top:8px}#tabs{margin:18px 0;align-items:stretch}#tabs:empty{margin:8px}
+#tabs button{flex:1;min-width:min(165px,100%);text-align:left}#tabs button small{display:block;margin-top:5px}#tabs [aria-current]{box-shadow:inset 0 0 0 2px var(--pine)}
+#layout{display:grid;grid-template-columns:1.8fr 1fr;gap:15px}#layout.plain{display:block;max-width:810px}
+article,aside,dialog{background:var(--card);border:1px solid var(--line);border-radius:19px;overflow:hidden;min-width:0}
+article{display:flex;flex-direction:column}aside,#zoom{display:flex;flex-direction:column;gap:17px;padding:24px}aside p,dialog p{font-size:18px;color:var(--text);white-space:pre-line}
+#marker{font-size:13px;font-weight:650;color:var(--pine)}#actions{display:grid;gap:8px}#actions:empty{display:none}#actions button{text-align:left}
+#inspect{margin-top:auto}footer{margin-top:14px}.strip{padding:10px 16px;border-bottom:1px solid var(--line)}
+#board{position:relative;display:grid;gap:40px;padding:20px 34px;flex:1;background:radial-gradient(var(--line) .95px,transparent 1px) center/18px 18px,var(--soft)}
+.lane{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center;gap:8px;pointer-events:none}
+.actor{justify-self:center;z-index:1;max-width:100%;padding:0 3px;display:grid;justify-items:center;line-height:1.25;gap:2px;border:none;background:transparent;pointer-events:auto}
+.actor svg{width:clamp(74px,8vw,104px);max-width:100%}.actor b,.actor small{background:var(--soft);padding:1px 5px;border-radius:6px}.actor span{border-radius:7px;padding:3px 6px;font-size:13px}
+.actor.idle{opacity:.52}.actor.ok span{background:var(--ok-bg);color:var(--ok-ink)}.actor.wait span{background:var(--wait-bg);color:var(--wait-ink)}.actor.alert span{background:var(--bad-bg);color:var(--bad-ink)}
+.actor.alert svg{filter:drop-shadow(0 0 5px #ce281c88)}.actor.ok svg,.actor.alert svg{animation:land .6s ease-out}
+.actor.trigger{outline:2px dashed var(--pine);outline-offset:3px}.actor.trigger b{background:var(--mint)}
+@keyframes land{40%{transform:translateY(-7px) scale(1.09)}}@keyframes idle{50%{transform:translateY(-4px)}}
+#board.loop .bot,#board.loop .breath{animation:idle 3s ease-in-out infinite}
+.wires{position:absolute;inset:0;pointer-events:none}.target{pointer-events:stroke;cursor:help}.target:focus,.target:hover{stroke:#17867a29;outline:none}
+#hint{position:fixed;z-index:99;max-width:min(310px,92vw);font:500 14px/1.45 system-ui;background:var(--tip);color:var(--tip-ink);padding:10px 14px;border-radius:10px;pointer-events:none}
+#chart{display:grid;gap:15px;padding:20px}#chart:empty{display:none}#chart i{display:block;height:13px;background:var(--bar);border-radius:5px;margin-top:6px;transform-origin:left;animation:grow .65s ease-out}
+@keyframes grow{from{transform:scaleX(0)}}dialog{width:min(93vw,680px);padding:0;max-height:88dvh;overflow:auto;color:inherit}dialog::backdrop{background:#102e36a1;backdrop-filter:blur(4px)}
+#zoom svg{width:100px}#zoom a small{display:block}
+@media(max-width:850px){#layout{grid-template-columns:1fr}#board{padding:14px 23px;gap:34px}.actor{font-size:13px;min-width:0}.actor small,.actor span{font-size:11px}.actor svg{width:64px}header{padding:9px}header button,footer button{padding:8px;font-size:13px}#tabs button{min-width:110px;padding:8px;font-size:14px}#tabs{gap:4px}aside,#zoom{padding:17px;gap:12px}.lane{gap:3px}main{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.actor.drop{background:var(--ok-bg);outline:3px dashed var(--pine)}
+.actor[draggable=true]{cursor:grab}
+@media(min-width:851px) and (max-height:900px){
+ main{margin:12px auto}header{padding-block:7px}#tabs{margin:10px 0}
+ .actor svg{width:72px}#board{gap:33px;padding-block:16px}
+ .actor{font-size:14px}.actor small{font-size:12px}
+ #tabs button{padding:7px 12px}
+}
+#board{overflow-x:auto}
+#board .lane{min-width:calc(var(--size,1) * 112px)}
+@media(max-width:850px){#board .lane{min-width:calc(var(--size,1) * 84px)}}
+</style>
+<header><strong>AI Companion</strong><nav id="modes" aria-label="Viste"></nav></header>
+<main><h1 id="title"></h1><p id="intro"></p>
+<nav id="tabs" aria-label="Scenari"></nav>
+<div id="layout">
+<article id="figure"><div class="strip"><small id="guide"></small></div><div id="board"></div><div id="chart"></div></article>
+<div class="tell"><aside aria-live="polite"><div id="marker"></div><h2 id="heading"></h2><p id="body"></p><div id="actions"></div><div class="row" id="inspect"></div></aside>
+<div class="deck"><footer id="controls"></footer></div></div></div></main>
+<dialog id="lens" aria-labelledby="zoomTitle"><div class="strip row"><button id="back">← Indietro</button><button id="close" class="push">Chiudi</button></div><div id="zoom"></div></dialog>
+<script id="data" type="application/json"><!--CONTENT--></script>
+<script>
+/*ENGINE*/
+</script></html>
